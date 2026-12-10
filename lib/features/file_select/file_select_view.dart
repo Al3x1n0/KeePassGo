@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:document_access/document_access.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -289,7 +290,9 @@ class _FileSelectViewState extends ConsumerState<FileSelectView>
   Future<void> _openFile() async {
     final l10n = AppLocalizations.of(context);
     try {
-      final picked = await ref.read(filePickerServiceProvider).pick();
+      final picked = await ref
+          .read(filePickerServiceProvider)
+          .pick(extension: DocumentExtension.kdbx);
       if (picked == null || !mounted) return;
       if (!picked.persistent) {
         ScaffoldMessenger.of(context).showAppSnackBar(

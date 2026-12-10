@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:document_access/document_access.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,10 +22,15 @@ const _pickedFile = FileRef(uri: 'file:///scelto.kdbx', name: 'scelto.kdbx');
 
 class _Picker extends FilePickerService {
   int calls = 0;
+  DocumentExtension? lastExtension;
 
   @override
-  Future<PickedFile?> pick({bool imagesOnly = false}) async {
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async {
     calls++;
+    lastExtension = extension;
     return const PickedFile(ref: _pickedFile);
   }
 }
@@ -471,6 +477,7 @@ void main() {
           await tester.tap(_fab(l10n.fileSelectOpenFile));
           await tester.pumpAndSettle();
           expect(harness.picker.calls, 1);
+          expect(harness.picker.lastExtension, DocumentExtension.kdbx);
           expect(
             find.text(
               'Destinazione ${additional ? AppRoutes.additionalUnlock : AppRoutes.unlock}',

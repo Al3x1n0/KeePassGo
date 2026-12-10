@@ -1,3 +1,4 @@
+import 'package:document_access/document_access.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -90,7 +91,9 @@ class _MasterKeyFormState extends ConsumerState<MasterKeyForm> {
     try {
       final picked = generate
           ? await createKeyFile(ref.read(fileStorageProvider))
-          : await ref.read(filePickerServiceProvider).pick();
+          : await ref
+                .read(filePickerServiceProvider)
+                .pick(extension: DocumentExtension.key);
       if (picked != null && mounted) setState(() => _keyFile = picked);
     } on Exception {
       if (!mounted) return;

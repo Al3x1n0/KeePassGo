@@ -26,6 +26,35 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string></array>
+			<key>UTTypeDescription</key>
+			<string>KeePass database</string>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.al3x1n0.keepassmobile.kdbx</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key><array><string>kdbx</string></array>
+				<key>public.mime-type</key><string>application/octet-stream</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string></array>
+			<key>UTTypeDescription</key>
+			<string>KeePass key file</string>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.al3x1n0.keepassmobile.keyfile</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key><array><string>key</string></array>
+				<key>public.mime-type</key><string>application/octet-stream</string>
+			</dict>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>KPMSharedKeychainGroup</key>

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:document_access/document_access.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +22,10 @@ class _NotPersistentPicker extends FilePickerService {
   final File file;
 
   @override
-  Future<PickedFile?> pick({bool imagesOnly = false}) async => PickedFile(
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async => PickedFile(
     ref: fileRefOf(file),
     bytes: file.readAsBytesSync(),
     persistent: false,

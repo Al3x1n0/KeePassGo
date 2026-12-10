@@ -101,6 +101,41 @@ void main() {
     },
   );
 
+  test('pick database/keyfile inoltra la categoria richiesta', () async {
+    reply((_) => null);
+    await access.pick(extension: DocumentExtension.kdbx);
+    expect(calls.single.arguments, {'extension': 'kdbx'});
+    calls.clear();
+    await access.pick(extension: DocumentExtension.key);
+    expect(calls.single.arguments, {'extension': 'key'});
+  });
+
+  test('pick rifiuta una risposta con estensione incoerente senza esporre URI o nome', () async {
+    reply(
+      (_) => throw PlatformException(
+        code: 'invalid_extension',
+        message: 'private-name.pdf content://private/document',
+      ),
+    );
+    await expectLater(
+      access.pick(extension: DocumentExtension.kdbx),
+      throwsA(
+        isA<DocumentAccessException>()
+            .having((error) => error.code, 'code', 'invalid_extension')
+            .having(
+              (error) => error.toString(),
+              'message',
+              isNot(contains('private-name')),
+            )
+            .having(
+              (error) => error.toString(),
+              'message',
+              isNot(contains('content://')),
+            ),
+      ),
+    );
+  });
+
   test('pick immagini: conserva la categoria too_large del plugin', () async {
     reply((_) => throw PlatformException(code: 'too_large'));
     await expectLater(

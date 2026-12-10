@@ -13,7 +13,10 @@ class _Documents extends DocumentAccess {
   final created = Completer<CreatedDocument?>();
 
   @override
-  Future<PickedDocument?> pick({bool imagesOnly = false}) => picked.future;
+  Future<PickedDocument?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) => picked.future;
 
   @override
   Future<CreatedDocument?> create({

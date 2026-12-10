@@ -83,12 +83,15 @@ final class DocumentUnavailableException implements Exception {
 final class DocumentAccessException implements Exception {
   const DocumentAccessException(this.code);
 
-  /// `io`, `busy` (una scelta è già in corso), `no_activity` o `too_large`.
+  /// `io`, `busy`, `no_activity`, `too_large` o `invalid_extension`.
   final String code;
 
   @override
   String toString() => 'DocumentAccessException: $code';
 }
+
+/// Categoria di estensione richiesta dal selettore nativo.
+enum DocumentExtension { kdbx, key }
 
 /// Scelta, lettura e scrittura di documenti tramite il codice nativo.
 class DocumentAccess {
@@ -107,10 +110,20 @@ class DocumentAccess {
   /// [imagesOnly] filtra le immagini e limita la lettura a 15 MB;
   /// gli altri documenti mantengono il limite di 128 MB.
   /// `null` se l'utente annulla.
-  Future<PickedDocument?> pick({bool imagesOnly = false}) async {
+  Future<PickedDocument?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async {
+    if (imagesOnly && extension != null) {
+      throw const DocumentAccessException('io');
+    }
+    final arguments = <String, Object>{
+      if (imagesOnly) 'imagesOnly': true,
+      if (extension case final value?) 'extension': value.name,
+    };
     final result = await _invoke<Map<Object?, Object?>>(
       'pick',
-      imagesOnly ? {'imagesOnly': true} : null,
+      arguments.isEmpty ? null : arguments,
     );
     if (result == null) return null;
     return switch (result) {

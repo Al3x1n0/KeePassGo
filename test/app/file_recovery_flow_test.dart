@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:document_access/document_access.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +41,10 @@ class ReplacementPicker extends FilePickerService {
   ReplacementPicker(this.file);
   final PickedFile file;
   @override
-  Future<PickedFile?> pick({bool imagesOnly = false}) async => file;
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async => file;
 }
 
 void main() {

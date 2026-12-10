@@ -43,6 +43,7 @@ class DocumentAccessPlugin :
     private var activityBinding: ActivityPluginBinding? = null
     private var pendingPick: Result? = null
     private var pendingPickImagesOnly = false
+    private var pendingPickExtension: String? = null
     private var pendingCreate: Pair<Result, ByteArray>? = null
     private var heldDemoLeases = 0
 
@@ -87,7 +88,11 @@ class DocumentAccessPlugin :
 
     override fun onMethodCall(call: MethodCall, result: Result) {
         when (call.method) {
-            "pick" -> pick(result, call.argument<Boolean>("imagesOnly") == true)
+            "pick" -> pick(
+                result,
+                call.argument<Boolean>("imagesOnly") == true,
+                call.argument<String>("extension"),
+            )
             "create" -> {
                 val name = call.argument<String>("name") ?: return result.error(IO, null, null)
                 val bytes = call.argument<ByteArray>("bytes") ?: return result.error(IO, null, null)
@@ -329,7 +334,11 @@ class DocumentAccessPlugin :
         return true
     }
 
-    private fun pick(result: Result, imagesOnly: Boolean) {
+    private fun pick(result: Result, imagesOnly: Boolean, extension: String?) {
+        if (extension != null && extension !in setOf("kdbx", "key")) {
+            return result.error(IO, null, null)
+        }
+        if (imagesOnly && extension != null) return result.error(IO, null, null)
         if (pendingPick != null || pendingCreate != null) return result.error(BUSY, null, null)
         val activity = activityBinding?.activity ?: return result.error(NO_ACTIVITY, null, null)
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -342,6 +351,7 @@ class DocumentAccessPlugin :
             )
         }
         pendingPickImagesOnly = imagesOnly
+        pendingPickExtension = extension
         pendingPick = result
         try {
             activity.startActivityForResult(intent, REQUEST_PICK)
@@ -393,9 +403,21 @@ class DocumentAccessPlugin :
         val result = pendingPick ?: return true
         val limit = if (pendingPickImagesOnly) 15 * 1024 * 1024 else MAX_DOCUMENT_BYTES
         pendingPick = null
+        val requiredExtension = pendingPickExtension
+        pendingPickExtension = null
         val uri = data?.data
         if (resultCode != Activity.RESULT_OK || uri == null) {
             result.success(null)
+            return true
+        }
+        if (requiredExtension != null) {
+            runIo(result) {
+                val name = displayName(uri)
+                if (!hasRequiredExtension(name, requiredExtension)) throw InvalidDocumentExtension()
+                val bytes = readBytes(uri, limit)
+                val persistent = persist(uri)
+                mapOf("uri" to uri.toString(), "name" to name, "bytes" to bytes, "persistent" to persistent)
+            }
             return true
         }
         runIo(result) {
@@ -411,6 +433,11 @@ class DocumentAccessPlugin :
         }
         return true
     }
+
+    private class InvalidDocumentExtension : Exception()
+
+    private fun hasRequiredExtension(name: String, extension: String): Boolean =
+        name.substringAfterLast('.', "").equals(extension, ignoreCase = true)
 
     private fun onCreated(resultCode: Int, data: Intent?) {
         val (result, bytes) = pendingCreate ?: return
@@ -570,6 +597,8 @@ class DocumentAccessPlugin :
                 UNAVAILABLE to null
             } catch (e: DocumentTooLarge) {
                 TOO_LARGE to null
+            } catch (e: InvalidDocumentExtension) {
+                INVALID_EXTENSION to null
             } catch (e: Exception) {
                 IO to null
             }
@@ -595,6 +624,7 @@ class DocumentAccessPlugin :
         const val WRITE = Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         const val UNAVAILABLE = "unavailable"
         const val TOO_LARGE = "too_large"
+        const val INVALID_EXTENSION = "invalid_extension"
         const val MAX_DOCUMENT_BYTES = 128 * 1024 * 1024
         const val DOCUMENT_CHUNK_BYTES = 64 * 1024
         const val IO = "io"

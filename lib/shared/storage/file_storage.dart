@@ -13,6 +13,11 @@ import 'remote_storage.dart';
 import 'sftp_client.dart';
 import 'webdav_client.dart';
 
+/// Il provider ha restituito un documento con estensione diversa da quella richiesta.
+final class FileExtensionMismatchException implements Exception {
+  const FileExtensionMismatchException();
+}
+
 /// Riferimento a un file scelto dall'utente (database o file chiave).
 @immutable
 class FileRef {
@@ -525,18 +530,28 @@ class FilePickerService {
   final ExternalActivity? _externalActivity;
 
   /// [imagesOnly] abilita il filtro immagini e il limite sorgente di 15 MB.
+  /// [extension] limita la scelta ai documenti KDBX o keyfile.
   /// `null` se l'utente annulla.
-  Future<PickedFile?> pick({bool imagesOnly = false}) async {
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async {
     final PickedDocument? picked;
     try {
       picked =
           await (_externalActivity?.run(
-                () => _documents.pick(imagesOnly: imagesOnly),
+                () => _documents.pick(
+                  imagesOnly: imagesOnly,
+                  extension: extension,
+                ),
               ) ??
-              _documents.pick(imagesOnly: imagesOnly));
+              _documents.pick(imagesOnly: imagesOnly, extension: extension));
     } on DocumentAccessException catch (error) {
       if (error.code == 'too_large') {
         throw const KdbxResourceLimitError(KdbxResourceLimit.fileSize);
+      }
+      if (error.code == 'invalid_extension') {
+        throw const FileExtensionMismatchException();
       }
       rethrow;
     }

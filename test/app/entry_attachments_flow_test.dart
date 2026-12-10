@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:document_access/document_access.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,8 +24,10 @@ class _Picker extends FilePickerService {
   final files = <PickedFile>[];
 
   @override
-  Future<PickedFile?> pick({bool imagesOnly = false}) async =>
-      files.isEmpty ? null : files.removeAt(0);
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async => files.isEmpty ? null : files.removeAt(0);
 }
 
 class _Storage extends FileStorage {
