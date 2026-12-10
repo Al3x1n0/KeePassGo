@@ -1,7 +1,7 @@
 import 'package:document_access/document_access.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -95,6 +95,11 @@ class _MasterKeyFormState extends ConsumerState<MasterKeyForm> {
                 .read(filePickerServiceProvider)
                 .pick(extension: DocumentExtension.key);
       if (picked != null && mounted) setState(() => _keyFile = picked);
+    } on FileExtensionMismatchException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showAppSnackBar(
+        SnackBar(content: Text(l10n.errorKeyFileExtensionMismatch)),
+      );
     } on Exception {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showAppSnackBar(

@@ -1803,4 +1803,12 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'মূল ফাইলটি অসম্পূর্ণ বা ক্ষতিগ্রস্ত হতে পারে। বন্ধ করার আগে যাচাইকৃত এনক্রিপ্ট করা কপিটি এখনই রপ্তানি করুন। সংরক্ষণ যাচাই না হওয়া পর্যন্ত একটি ব্যক্তিগত পুনরুদ্ধার কপি রাখা হয়।';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx এক্সটেনশনের KeePass ডেটাবেস ফাইল বেছে নিন।';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      '.key এক্সটেনশনের কী ফাইল বেছে নিন।';
 }

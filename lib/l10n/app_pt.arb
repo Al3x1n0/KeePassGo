@@ -532,5 +532,7 @@
   "recycleBinEmpty": "Esvaziar lixeira",
   "recycleBinEmptyDescription": "Todas as entradas e todos os subgrupos da lixeira serão excluídos permanentemente. Esta ação não pode ser desfeita.",
   "recycleBinEmptyConfirm": "Esvaziar",
-  "errorSaveRecovery": "O arquivo original pode estar incompleto ou danificado. Exporte agora a cópia criptografada verificada antes de fechar. Uma cópia privada de recuperação é mantida até que um salvamento seja verificado."
+  "errorSaveRecovery": "O arquivo original pode estar incompleto ou danificado. Exporte agora a cópia criptografada verificada antes de fechar. Uma cópia privada de recuperação é mantida até que um salvamento seja verificado.",
+  "errorDatabaseExtensionMismatch": "Selecione uma base de dados KeePass com a extensão .kdbx.",
+  "errorKeyFileExtensionMismatch": "Selecione um arquivo de chave com a extensão .key."
 }

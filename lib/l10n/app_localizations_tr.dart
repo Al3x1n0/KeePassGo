@@ -1807,4 +1807,12 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Asıl dosya eksik veya hasarlı olabilir. Kapatmadan önce doğrulanmış şifreli kopyayı şimdi dışa aktarın. Özel kurtarma kopyası, bir kayıt doğrulanana kadar saklanır.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx uzantılı bir KeePass veritabanı dosyası seçin.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      '.key uzantılı bir anahtar dosyası seçin.';
 }

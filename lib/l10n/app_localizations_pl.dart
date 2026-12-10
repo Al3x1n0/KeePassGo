@@ -1828,4 +1828,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Oryginalny plik może być niekompletny lub uszkodzony. Przed zamknięciem wyeksportuj sprawdzoną zaszyfrowaną kopię. Prywatna kopia odzyskiwania jest zachowywana do zweryfikowania zapisu.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Wybierz bazę danych KeePass z rozszerzeniem .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Wybierz plik klucza z rozszerzeniem .key.';
 }

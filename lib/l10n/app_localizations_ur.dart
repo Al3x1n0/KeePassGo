@@ -1808,4 +1808,12 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'اصل فائل نامکمل یا خراب ہو سکتی ہے۔ بند کرنے سے پہلے تصدیق شدہ خفیہ نقل ابھی برآمد کریں۔ نجی بازیابی نقل محفوظ رہتی ہے جب تک محفوظ کرنے کی تصدیق نہ ہو جائے۔';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx ایکسٹینشن والی KeePass ڈیٹابیس فائل منتخب کریں۔';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      '.key ایکسٹینشن والی کلید فائل منتخب کریں۔';
 }

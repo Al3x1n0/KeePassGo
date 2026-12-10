@@ -22,12 +22,16 @@ import '../helpers/test_database.dart';
 /// Selettore che restituisce un file in memoria, a turno.
 class _Picker extends FilePickerService {
   final files = <PickedFile>[];
+  final calls = <({bool imagesOnly, DocumentExtension? extension})>[];
 
   @override
   Future<PickedFile?> pick({
     bool imagesOnly = false,
     DocumentExtension? extension,
-  }) async => files.isEmpty ? null : files.removeAt(0);
+  }) async {
+    calls.add((imagesOnly: imagesOnly, extension: extension));
+    return files.isEmpty ? null : files.removeAt(0);
+  }
 }
 
 class _Storage extends FileStorage {
@@ -156,6 +160,10 @@ void main() {
       await tester.tap(find.text(l10n.entryEditAttachmentRename));
       await tester.pumpAndSettle();
       expect(find.text('nota (1).txt'), findsOneWidget);
+      expect(
+        picker.calls,
+        List.filled(3, (imagesOnly: false, extension: null)),
+      );
 
       await tester.tap(find.byTooltip(l10n.entryEditSave));
       // Il menu Altre azioni compare al ritorno nel dettaglio.

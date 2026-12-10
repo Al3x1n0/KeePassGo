@@ -1825,4 +1825,12 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Исходный файл может быть неполным или повреждённым. Экспортируйте проверенную зашифрованную копию перед закрытием. Личная копия для восстановления сохраняется до подтверждённого сохранения.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Выберите базу данных KeePass с расширением .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Выберите файл ключа с расширением .key.';
 }

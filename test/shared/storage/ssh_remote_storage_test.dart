@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:document_access/document_access.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepass_mobile/features/remote_open/remote_open_view_model.dart';
 import 'package:keepass_mobile/shared/storage/file_storage.dart';
@@ -9,6 +12,27 @@ import 'package:keepass_mobile/shared/storage/webdav_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_secure_storage.dart';
+
+class _SshKeyPicker extends FilePickerService {
+  final calls = <({bool imagesOnly, DocumentExtension? extension})>[];
+  PickedFile? nextPick;
+
+  @override
+  Future<PickedFile?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async {
+    calls.add((imagesOnly: imagesOnly, extension: extension));
+    return nextPick;
+  }
+}
+
+class _ReleaseTrackingStorage extends FileStorage {
+  final released = <FileRef>[];
+
+  @override
+  Future<void> release(FileRef ref) async => released.add(ref);
+}
 
 class VerifiedSftp extends SftpStorageClient {
   String hostKey = 'SHA256:synthetic';
@@ -180,6 +204,30 @@ void main() {
       await remote.read(file);
       await remote.commit(file);
       expect(await remote.store.read(file), isNull);
+    },
+  );
+
+  test(
+    'sshKeyPickerProvider legge la chiave senza filtro estensione e rilascia il file',
+    () async {
+      const ref = FileRef(uri: 'content://docs/id_ed25519', name: 'id_ed25519');
+      final picker = _SshKeyPicker()
+        ..nextPick = PickedFile(
+          ref: ref,
+          bytes: Uint8List.fromList(utf8.encode('chiave-privata-ssh')),
+        );
+      final storage = _ReleaseTrackingStorage();
+      final container = ProviderContainer.test(
+        overrides: [
+          filePickerServiceProvider.overrideWithValue(picker),
+          fileStorageProvider.overrideWithValue(storage),
+        ],
+      );
+
+      final result = await container.read(sshKeyPickerProvider)();
+      expect(result, 'chiave-privata-ssh');
+      expect(picker.calls, [(imagesOnly: false, extension: null)]);
+      expect(storage.released, [ref]);
     },
   );
 }

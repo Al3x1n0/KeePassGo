@@ -532,5 +532,7 @@
   "recycleBinEmpty": "Vider la corbeille",
   "recycleBinEmptyDescription": "Toutes les entrées et tous les sous-groupes de la corbeille seront définitivement supprimés. Cette action est irréversible.",
   "recycleBinEmptyConfirm": "Vider",
-  "errorSaveRecovery": "Le fichier original peut être incomplet ou endommagé. Exportez la copie chiffrée vérifiée avant de fermer. Une copie privée de récupération est conservée jusqu’à la vérification d’un enregistrement."
+  "errorSaveRecovery": "Le fichier original peut être incomplet ou endommagé. Exportez la copie chiffrée vérifiée avant de fermer. Une copie privée de récupération est conservée jusqu’à la vérification d’un enregistrement.",
+  "errorDatabaseExtensionMismatch": "Sélectionnez une base de données KeePass avec l’extension .kdbx.",
+  "errorKeyFileExtensionMismatch": "Sélectionnez un fichier clé avec l’extension .key."
 }

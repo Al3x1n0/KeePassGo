@@ -149,6 +149,11 @@ class _UnlockViewState extends ConsumerState<UnlockView> {
           .read(filePickerServiceProvider)
           .pick(extension: DocumentExtension.key);
       if (picked != null && mounted) setState(() => _keyFile = picked);
+    } on FileExtensionMismatchException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showAppSnackBar(
+        SnackBar(content: Text(l10n.errorKeyFileExtensionMismatch)),
+      );
     } on Exception {
       if (!mounted) return;
       ScaffoldMessenger.of(

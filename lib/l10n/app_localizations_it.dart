@@ -1820,4 +1820,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Il file originale potrebbe essere incompleto o danneggiato. Esporta subito la copia cifrata verificata prima di chiudere. Una copia privata di recupero viene conservata fino a un salvataggio verificato.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Seleziona un database KeePass con estensione .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Seleziona un file chiave con estensione .key.';
 }

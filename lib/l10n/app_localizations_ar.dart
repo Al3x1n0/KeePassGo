@@ -1814,4 +1814,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'قد يكون الملف الأصلي غير مكتمل أو تالفًا. صدّر النسخة المشفرة التي تم التحقق منها الآن قبل الإغلاق. يتم الاحتفاظ بنسخة استرداد خاصة حتى يتم التحقق من الحفظ.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'اختر قاعدة بيانات KeePass بامتداد .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch => 'اختر ملف مفتاح بامتداد .key.';
 }

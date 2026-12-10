@@ -23,6 +23,7 @@ const _pickedFile = FileRef(uri: 'file:///scelto.kdbx', name: 'scelto.kdbx');
 class _Picker extends FilePickerService {
   int calls = 0;
   DocumentExtension? lastExtension;
+  Object? errorToThrow;
 
   @override
   Future<PickedFile?> pick({
@@ -31,6 +32,7 @@ class _Picker extends FilePickerService {
   }) async {
     calls++;
     lastExtension = extension;
+    if (errorToThrow case final error?) throw error;
     return const PickedFile(ref: _pickedFile);
   }
 }
@@ -491,5 +493,27 @@ void main() {
         },
       );
     }
+
+    testWidgets(
+      '${locale.languageCode}: FileExtensionMismatchException mostra messaggio dedicato e resta in schermata',
+      (tester) async {
+        // given
+        final harness = await _pumpSelection(tester, locale: locale);
+        harness.picker.errorToThrow = const FileExtensionMismatchException();
+
+        // when
+        await tester.tap(find.byTooltip(l10n.fileSelectOpenMenu));
+        await tester.pumpAndSettle();
+        await tester.tap(_fab(l10n.fileSelectOpenFile));
+        await tester.pumpAndSettle();
+
+        // then
+        expect(harness.picker.calls, 1);
+        expect(harness.picker.lastExtension, DocumentExtension.kdbx);
+        expect(find.text(l10n.errorDatabaseExtensionMismatch), findsOneWidget);
+        expect(harness.lastExtra, isNull);
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }

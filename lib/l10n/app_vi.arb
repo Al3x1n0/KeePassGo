@@ -532,5 +532,7 @@
   "recycleBinEmpty": "Dọn sạch thùng rác",
   "recycleBinEmptyDescription": "Tất cả các mục và nhóm con trong thùng rác sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.",
   "recycleBinEmptyConfirm": "Dọn sạch",
-  "errorSaveRecovery": "Tệp gốc có thể chưa hoàn chỉnh hoặc bị hỏng. Hãy xuất bản sao được mã hóa đã xác minh trước khi đóng. Bản sao khôi phục riêng tư được giữ lại cho đến khi xác minh lần lưu."
+  "errorSaveRecovery": "Tệp gốc có thể chưa hoàn chỉnh hoặc bị hỏng. Hãy xuất bản sao được mã hóa đã xác minh trước khi đóng. Bản sao khôi phục riêng tư được giữ lại cho đến khi xác minh lần lưu.",
+  "errorDatabaseExtensionMismatch": "Hãy chọn tệp cơ sở dữ liệu KeePass có phần mở rộng .kdbx.",
+  "errorKeyFileExtensionMismatch": "Hãy chọn tệp khóa có phần mở rộng .key."
 }

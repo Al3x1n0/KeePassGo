@@ -1808,4 +1808,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'The original file may be incomplete or damaged. Export the verified encrypted copy now before closing. A private recovery copy is retained until a save is verified.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Select a KeePass database file with the .kdbx extension.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Select a key file with the .key extension.';
 }

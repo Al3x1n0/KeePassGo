@@ -1805,4 +1805,12 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Tệp gốc có thể chưa hoàn chỉnh hoặc bị hỏng. Hãy xuất bản sao được mã hóa đã xác minh trước khi đóng. Bản sao khôi phục riêng tư được giữ lại cho đến khi xác minh lần lưu.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Hãy chọn tệp cơ sở dữ liệu KeePass có phần mở rộng .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Hãy chọn tệp khóa có phần mở rộng .key.';
 }

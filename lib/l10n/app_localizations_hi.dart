@@ -1810,4 +1810,12 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'मूल फ़ाइल अधूरी या क्षतिग्रस्त हो सकती है। बंद करने से पहले सत्यापित एन्क्रिप्टेड प्रति अभी निर्यात करें। निजी पुनर्प्राप्ति प्रति सहेजने का सत्यापन होने तक रखी जाती है।';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx एक्सटेंशन वाली KeePass डेटाबेस फ़ाइल चुनें।';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      '.key एक्सटेंशन वाली कुंजी फ़ाइल चुनें।';
 }

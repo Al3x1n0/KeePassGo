@@ -1748,4 +1748,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       '元のファイルが不完全または破損している可能性があります。閉じる前に、検証済みの暗号化されたコピーを今すぐエクスポートしてください。保存が検証されるまで非公開の復元用コピーが保持されます。';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '拡張子が .kdbx の KeePass データベースを選択してください。';
+
+  @override
+  String get errorKeyFileExtensionMismatch => '拡張子が .key のキーファイルを選択してください。';
 }

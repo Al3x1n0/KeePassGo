@@ -1828,4 +1828,12 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'O arquivo original pode estar incompleto ou danificado. Exporte agora a cópia criptografada verificada antes de fechar. Uma cópia privada de recuperação é mantida até que um salvamento seja verificado.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Selecione uma base de dados KeePass com a extensão .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Selecione um arquivo de chave com a extensão .key.';
 }

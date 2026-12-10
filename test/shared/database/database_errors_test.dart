@@ -49,4 +49,25 @@ void main() {
       expect(message, isNot(contains('dettaglio')));
     },
   );
+
+  test(
+    'describeFilePickError distingue estensione errata e limite dimensione',
+    () {
+      expect(
+        describeFilePickError(l10n, const FileExtensionMismatchException()),
+        l10n.errorDatabaseExtensionMismatch,
+      );
+      expect(
+        describeFilePickError(
+          l10n,
+          const KdbxResourceLimitError(KdbxResourceLimit.fileSize),
+        ),
+        l10n.errorFileTooLarge,
+      );
+      expect(
+        describeFilePickError(l10n, const FileUnavailableException()),
+        l10n.errorFileUnavailable,
+      );
+    },
+  );
 }

@@ -3332,6 +3332,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The original file may be incomplete or damaged. Export the verified encrypted copy now before closing. A private recovery copy is retained until a save is verified.'**
   String get errorSaveRecovery;
+
+  /// No description provided for @errorDatabaseExtensionMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a KeePass database file with the .kdbx extension.'**
+  String get errorDatabaseExtensionMismatch;
+
+  /// No description provided for @errorKeyFileExtensionMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a key file with the .key extension.'**
+  String get errorKeyFileExtensionMismatch;
 }
 
 class _AppLocalizationsDelegate

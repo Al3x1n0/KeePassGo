@@ -23,9 +23,14 @@ final class KeyFileUnavailableException implements Exception {
 
 /// Messaggio per un errore durante la scelta del database.
 String describeFilePickError(AppLocalizations l10n, Object error) =>
-    error is KdbxResourceLimitError
-    ? _describeResourceLimit(l10n, error.limit)
-    : l10n.errorFileUnavailable;
+    switch (error) {
+      KdbxResourceLimitError(:final limit) => _describeResourceLimit(
+        l10n,
+        limit,
+      ),
+      FileExtensionMismatchException() => l10n.errorDatabaseExtensionMismatch,
+      _ => l10n.errorFileUnavailable,
+    };
 
 /// Messaggio per l'utente scelto per tipo di errore, mai dal testo
 /// dell'eccezione (SEC-01).

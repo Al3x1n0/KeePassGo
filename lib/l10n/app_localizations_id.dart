@@ -1812,4 +1812,12 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'File asli mungkin tidak lengkap atau rusak. Ekspor salinan terenkripsi yang telah diverifikasi sebelum menutup. Salinan pemulihan pribadi disimpan hingga penyimpanan diverifikasi.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Pilih berkas basis data KeePass dengan ekstensi .kdbx.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Pilih berkas kunci dengan ekstensi .key.';
 }

@@ -1830,4 +1830,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'Die Originaldatei ist möglicherweise unvollständig oder beschädigt. Exportiere jetzt vor dem Schließen die geprüfte verschlüsselte Kopie. Eine private Wiederherstellungskopie bleibt bis zum nächsten geprüften Speichern erhalten.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'Wähle eine KeePass-Datenbankdatei mit der Endung .kdbx aus.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'Wähle eine Schlüsseldatei mit der Endung .key aus.';
 }

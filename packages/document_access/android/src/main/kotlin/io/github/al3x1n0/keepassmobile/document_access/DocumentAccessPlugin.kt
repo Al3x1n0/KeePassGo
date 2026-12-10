@@ -357,6 +357,8 @@ class DocumentAccessPlugin :
             activity.startActivityForResult(intent, REQUEST_PICK)
         } catch (e: ActivityNotFoundException) {
             pendingPick = null
+            pendingPickImagesOnly = false
+            pendingPickExtension = null
             result.error(UNAVAILABLE, null, null)
         }
     }
@@ -403,6 +405,7 @@ class DocumentAccessPlugin :
         val result = pendingPick ?: return true
         val limit = if (pendingPickImagesOnly) 15 * 1024 * 1024 else MAX_DOCUMENT_BYTES
         pendingPick = null
+        pendingPickImagesOnly = false
         val requiredExtension = pendingPickExtension
         pendingPickExtension = null
         val uri = data?.data
@@ -412,7 +415,7 @@ class DocumentAccessPlugin :
         }
         if (requiredExtension != null) {
             runIo(result) {
-                val name = displayName(uri)
+                val name = resolveDisplayName(uri) ?: throw InvalidDocumentExtension()
                 if (!hasRequiredExtension(name, requiredExtension)) throw InvalidDocumentExtension()
                 val bytes = readBytes(uri, limit)
                 val persistent = persist(uri)
@@ -497,14 +500,20 @@ class DocumentAccessPlugin :
         }
     }
 
-    private fun displayName(uri: Uri): String {
+    private fun displayName(uri: Uri): String = resolveDisplayName(uri) ?: "database.kdbx"
+
+    private fun resolveDisplayName(uri: Uri): String? {
         val name = context.contentResolver
             .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { cursor ->
                 val column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
                 if (column >= 0 && cursor.moveToFirst()) cursor.getString(column) else null
             }
-        return name ?: uri.lastPathSegment ?: "database.kdbx"
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+        if (name != null) return name
+        val segment = uri.lastPathSegment?.substringAfterLast('/')?.trim()
+        return segment?.takeIf { it.isNotEmpty() }
     }
 
     private fun readBytes(uri: Uri, limit: Int = MAX_DOCUMENT_BYTES): ByteArray {

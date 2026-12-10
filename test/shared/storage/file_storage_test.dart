@@ -16,6 +16,8 @@ class _FakeDocuments extends DocumentAccess {
   final writeDatabaseCalls =
       <({String uri, Uint8List bytes, String? expectedHash, String? recoveryHash})>[];
   final confirmCalls = <({String uri, String hash})>[];
+  final pickCalls = <({bool imagesOnly, DocumentExtension? extension})>[];
+  PickedDocument? nextPick;
   String? refreshTo;
   Exception? failWith;
   bool demoRemoved = false;
@@ -109,6 +111,16 @@ class _FakeDocuments extends DocumentAccess {
     confirmCalls.add((uri: uri, hash: hash));
     if (failWith case final e?) throw e;
     recoveryFiles.remove(uri);
+  }
+
+  @override
+  Future<PickedDocument?> pick({
+    bool imagesOnly = false,
+    DocumentExtension? extension,
+  }) async {
+    pickCalls.add((imagesOnly: imagesOnly, extension: extension));
+    if (failWith case final e?) throw e;
+    return nextPick;
   }
 
   @override
@@ -391,6 +403,60 @@ void main() {
       await storage.confirmDatabase(remote, bytes);
       await storage.confirmDatabase(demo, bytes);
       expect(documents.confirmCalls, isEmpty);
+    });
+  });
+
+  group('FilePickerService', () {
+    test(
+      'inoltra la categoria e traduce invalid_extension in FileExtensionMismatchException',
+      () async {
+        final picker = FilePickerService(documents);
+        documents.failWith = const DocumentAccessException('invalid_extension');
+
+        await expectLater(
+          picker.pick(extension: DocumentExtension.kdbx),
+          throwsA(isA<FileExtensionMismatchException>()),
+        );
+        expect(documents.pickCalls, [
+          (imagesOnly: false, extension: DocumentExtension.kdbx),
+        ]);
+      },
+    );
+
+    test('traduce too_large in KdbxResourceLimitError', () async {
+      final picker = FilePickerService(documents);
+      documents.failWith = const DocumentAccessException('too_large');
+
+      await expectLater(
+        picker.pick(extension: DocumentExtension.key),
+        throwsA(
+          isA<KdbxResourceLimitError>().having(
+            (e) => e.limit,
+            'limit',
+            KdbxResourceLimit.fileSize,
+          ),
+        ),
+      );
+      expect(documents.pickCalls, [
+        (imagesOnly: false, extension: DocumentExtension.key),
+      ]);
+    });
+
+    test('restituisce PickedFile quando la scelta riesce', () async {
+      final picker = FilePickerService(documents);
+      final bytes = Uint8List.fromList([1, 2, 3]);
+      documents.nextPick = PickedDocument(
+        uri: 'content://docs/key',
+        name: 'vault.key',
+        bytes: bytes,
+        persistent: true,
+      );
+
+      final picked = await picker.pick(extension: DocumentExtension.key);
+      expect(picked?.ref.uri, 'content://docs/key');
+      expect(picked?.ref.name, 'vault.key');
+      expect(picked?.bytes, bytes);
+      expect(picked?.persistent, isTrue);
     });
   });
 }

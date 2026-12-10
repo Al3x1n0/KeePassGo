@@ -1808,4 +1808,12 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'ممکن است فایل اصلی ناقص یا آسیب‌دیده باشد. پیش از بستن، نسخهٔ رمزگذاری‌شدهٔ تأییدشده را صادر کنید. یک نسخهٔ خصوصی بازیابی تا تأیید ذخیره‌سازی نگه داشته می‌شود.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      'یک پایگاه داده KeePass با پسوند .kdbx انتخاب کنید.';
+
+  @override
+  String get errorKeyFileExtensionMismatch =>
+      'یک فایل کلید با پسوند .key انتخاب کنید.';
 }

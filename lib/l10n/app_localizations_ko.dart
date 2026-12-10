@@ -1749,4 +1749,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       '원본 파일이 불완전하거나 손상되었을 수 있습니다. 닫기 전에 검증된 암호화 사본을 지금 내보내세요. 저장이 검증될 때까지 비공개 복구 사본이 유지됩니다.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx 확장자의 KeePass 데이터베이스 파일을 선택하세요.';
+
+  @override
+  String get errorKeyFileExtensionMismatch => '.key 확장자의 키 파일을 선택하세요.';
 }

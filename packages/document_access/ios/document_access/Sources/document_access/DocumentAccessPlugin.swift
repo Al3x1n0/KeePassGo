@@ -35,7 +35,6 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
   private var pendingPick: FlutterResult?
   private var pendingPickImagesOnly = false
   private var pendingPickExtension: String?
-  private var pendingPickInvalidExtension = false
   /// Creazione in corso: risultato e cartella temporanea del file da esportare.
   private var pendingCreate: (result: FlutterResult, folder: URL)?
   private var heldDemoLeases = 0
@@ -316,11 +315,21 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
     if imagesOnly {
       contentTypes = [.image]
     } else if let requiredExtension {
-      let identifier = requiredExtension == "kdbx"
+      let importedIdentifier = requiredExtension == "kdbx"
         ? "io.github.al3x1n0.keepassmobile.kdbx"
         : "io.github.al3x1n0.keepassmobile.keyfile"
-      let type = UTType(identifier) ?? UTType(filenameExtension: requiredExtension)
-      contentTypes = [type ?? .data]
+      let matchingTypes = UTType.types(
+        tag: requiredExtension,
+        tagClass: .filenameExtension,
+        conformingTo: nil)
+      var types = matchingTypes
+      if let importedType = UTType(importedIdentifier), !types.contains(importedType) {
+        types.append(importedType)
+      }
+      if types.isEmpty {
+        types = [UTType(filenameExtension: requiredExtension) ?? .data]
+      }
+      contentTypes = types
     } else {
       contentTypes = [.item]
     }
@@ -331,7 +340,6 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
     picker.presentationController?.delegate = self
     pendingPickImagesOnly = imagesOnly
     pendingPickExtension = requiredExtension
-    pendingPickInvalidExtension = false
     pendingPick = result
     presenter.present(picker, animated: true)
   }
@@ -388,15 +396,13 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
       pendingCreate = nil
       return finishCreate(create.result, folder: create.folder, url: urls.first)
     }
-    guard let result = takePendingPick() else { return }
-    guard let url = urls.first else { return result(nil) }
-    let requiredExtension = pendingPickExtension
-    let invalidExtension = pendingPickInvalidExtension || (requiredExtension != nil &&
-      url.pathExtension.caseInsensitiveCompare(requiredExtension!) != .orderedSame)
-    let limit = pendingPickImagesOnly ? 15 * 1024 * 1024 : Self.maxDocumentBytes
-    runIo(result) {
-      if invalidExtension || (requiredExtension != nil &&
-        url.pathExtension.caseInsensitiveCompare(requiredExtension!) != .orderedSame) {
+    guard let pending = takePendingPick() else { return }
+    guard let url = urls.first else { return pending.result(nil) }
+    let requiredExtension = pending.requiredExtension
+    let limit = pending.imagesOnly ? 15 * 1024 * 1024 : Self.maxDocumentBytes
+    runIo(pending.result) {
+      if let requiredExtension,
+        url.pathExtension.caseInsensitiveCompare(requiredExtension) != .orderedSame {
         throw Self.invalidExtensionError()
       }
       let accessing = url.startAccessingSecurityScopedResource()
@@ -431,54 +437,21 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
       pendingCreate = nil
       return finishCreate(create.result, folder: create.folder, url: nil)
     }
-    takePendingPick()?(nil)
+    takePendingPick()?.result(nil)
   }
 
-  private func takePendingPick() -> FlutterResult? {
-    let result = pendingPick
-    pendingPick = nil
-    pendingPickExtension = nil
-    pendingPickInvalidExtension = false
-    return result
-  }
-
-  public func documentPicker(
-    _ controller: UIDocumentPickerViewController,
-    didPickDocumentAt url: URL
-  ) {
-    guard let result = pendingPick else {
-      if let create = pendingCreate {
-        pendingCreate = nil
-        return finishCreate(create.result, folder: create.folder, url: url)
-      }
-      return
-    }
-    if let requiredExtension = pendingPickExtension,
-      url.pathExtension.caseInsensitiveCompare(requiredExtension) != .orderedSame
-    {
-      pendingPickInvalidExtension = true
-    }
-    let invalidExtension = pendingPickInvalidExtension
+  private func takePendingPick() -> (
+    result: FlutterResult,
+    imagesOnly: Bool,
+    requiredExtension: String?
+  )? {
+    guard let result = pendingPick else { return nil }
+    let imagesOnly = pendingPickImagesOnly
     let requiredExtension = pendingPickExtension
-    let limit = pendingPickImagesOnly ? 15 * 1024 * 1024 : Self.maxDocumentBytes
-    _ = takePendingPick()
-    runIo(result) {
-      if invalidExtension || (requiredExtension != nil &&
-        url.pathExtension.caseInsensitiveCompare(requiredExtension!) != .orderedSame) {
-        throw Self.invalidExtensionError()
-      }
-      let accessing = url.startAccessingSecurityScopedResource()
-      defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-      let data = try self.coordinatedRead(url, limit: limit)
-      let bookmark = try url.bookmarkData(
-        options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
-      return [
-        "uri": Self.bookmarkPrefix + bookmark.base64EncodedString(),
-        "name": url.lastPathComponent,
-        "bytes": FlutterStandardTypedData(bytes: data),
-        "persistent": true,
-      ]
-    }
+    pendingPick = nil
+    pendingPickImagesOnly = false
+    pendingPickExtension = nil
+    return (result, imagesOnly, requiredExtension)
   }
 
   private static func invalidExtensionError() -> NSError {

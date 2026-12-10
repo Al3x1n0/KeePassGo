@@ -1808,4 +1808,11 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       'मूळ फाइल अपूर्ण किंवा खराब असू शकते. बंद करण्यापूर्वी पडताळलेली कूटबद्ध प्रत आत्ताच निर्यात करा. जतन पडताळले जाईपर्यंत खाजगी पुनर्प्राप्ती प्रत ठेवली जाते.';
+
+  @override
+  String get errorDatabaseExtensionMismatch =>
+      '.kdbx विस्ताराची KeePass डेटाबेस फाइल निवडा.';
+
+  @override
+  String get errorKeyFileExtensionMismatch => '.key विस्ताराची की फाइल निवडा.';
 }

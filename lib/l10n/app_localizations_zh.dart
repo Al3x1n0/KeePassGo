@@ -1716,6 +1716,12 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get errorSaveRecovery =>
       '原文件可能不完整或已损坏。关闭前请立即导出经过验证的加密副本。系统会保留私有恢复副本，直到保存通过验证。';
+
+  @override
+  String get errorDatabaseExtensionMismatch => '请选择扩展名为 .kdbx 的 KeePass 数据库文件。';
+
+  @override
+  String get errorKeyFileExtensionMismatch => '请选择扩展名为 .key 的密钥文件。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3430,4 +3436,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get errorSaveRecovery =>
       '原始檔案可能不完整或已損毀。關閉前請立即匯出已驗證的加密副本。系統會保留私有復原副本，直到儲存通過驗證。';
+
+  @override
+  String get errorDatabaseExtensionMismatch => '請選擇副檔名為 .kdbx 的 KeePass 資料庫檔案。';
+
+  @override
+  String get errorKeyFileExtensionMismatch => '請選擇副檔名為 .key 的金鑰檔案。';
 }

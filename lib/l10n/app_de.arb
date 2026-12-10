@@ -532,5 +532,7 @@
   "recycleBinEmpty": "Papierkorb leeren",
   "recycleBinEmptyDescription": "Alle Einträge und Untergruppen im Papierkorb werden endgültig gelöscht. Dies lässt sich nicht rückgängig machen.",
   "recycleBinEmptyConfirm": "Leeren",
-  "errorSaveRecovery": "Die Originaldatei ist möglicherweise unvollständig oder beschädigt. Exportiere jetzt vor dem Schließen die geprüfte verschlüsselte Kopie. Eine private Wiederherstellungskopie bleibt bis zum nächsten geprüften Speichern erhalten."
+  "errorSaveRecovery": "Die Originaldatei ist möglicherweise unvollständig oder beschädigt. Exportiere jetzt vor dem Schließen die geprüfte verschlüsselte Kopie. Eine private Wiederherstellungskopie bleibt bis zum nächsten geprüften Speichern erhalten.",
+  "errorDatabaseExtensionMismatch": "Wähle eine KeePass-Datenbankdatei mit der Endung .kdbx aus.",
+  "errorKeyFileExtensionMismatch": "Wähle eine Schlüsseldatei mit der Endung .key aus."
 }

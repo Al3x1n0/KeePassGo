@@ -38,7 +38,6 @@
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key><array><string>kdbx</string></array>
-				<key>public.mime-type</key><string>application/octet-stream</string>
 			</dict>
 		</dict>
 		<dict>
@@ -51,7 +50,6 @@
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key><array><string>key</string></array>
-				<key>public.mime-type</key><string>application/octet-stream</string>
 			</dict>
 		</dict>
 	</array>
