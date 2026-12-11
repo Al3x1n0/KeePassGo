@@ -208,6 +208,8 @@
   "openNotificationText": "Cơ sở dữ liệu đang mở",
   "openNotificationLock": "Khóa",
   "settingsMaskPassword": "Ẩn mật khẩu",
+  "settingsSingleProtectedField": "Chỉ hiển thị một trường được bảo vệ mỗi lần",
+  "settingsSingleProtectedFieldHint": "Hiển thị một trường được bảo vệ hoặc mã TOTP sẽ ẩn mục đang hiển thị khác.",
   "settingsMaskTotp": "Ẩn mã TOTP",
   "settingsShowGroupNameInSearch": "Hiện tên nhóm trong kết quả tìm kiếm",
   "settingsShowGroupInEntry": "Hiện nhóm trong chi tiết mục",

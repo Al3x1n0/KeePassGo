@@ -40,6 +40,9 @@ class SettingsViewModel extends Notifier<AppSettings> {
   /// loro permessi; quelli del database aperto restano finché è aperto. Senza
   /// file recenti si disattiva anche lo sblocco biometrico di tutti i file.
   Future<void> update(AppSettings next) async {
+    final normalized = next.maskPassword
+        ? next
+        : next.copyWith(singleProtectedField: false);
     final previous = state;
     final recents = ref.read(recentFilesRepositoryProvider);
     final keep = <FileRef>{
@@ -52,15 +55,15 @@ class SettingsViewModel extends Notifier<AppSettings> {
     final settings = ref.read(appSettingsProvider.notifier);
     final biometrics = ref.read(biometricKeyStoreProvider);
 
-    if (previous.rememberRecentFiles && !next.rememberRecentFiles) {
+    if (previous.rememberRecentFiles && !normalized.rememberRecentFiles) {
       final demo = ref.read(demoDatabaseRepositoryProvider);
       if (demo.isPresent) await demo.remove(keep: keep);
     }
-    await settings.update(next);
-    if (previous.rememberRecentFiles && !next.rememberRecentFiles) {
+    await settings.update(normalized);
+    if (previous.rememberRecentFiles && !normalized.rememberRecentFiles) {
       await recents.clear(keep: keep);
       await biometrics.removeAll();
-    } else if (previous.rememberKeyFile && !next.rememberKeyFile) {
+    } else if (previous.rememberKeyFile && !normalized.rememberKeyFile) {
       await recents.forgetKeyFiles(keep: keep);
     } else {
       return;

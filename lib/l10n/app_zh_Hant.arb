@@ -208,6 +208,8 @@
   "openNotificationText": "資料庫已開啟",
   "openNotificationLock": "鎖定",
   "settingsMaskPassword": "隱藏密碼",
+  "settingsSingleProtectedField": "一次僅顯示一個受保護欄位",
+  "settingsSingleProtectedFieldHint": "顯示受保護欄位或 TOTP 驗證碼時，會隱藏其他已顯示的內容。",
   "settingsMaskTotp": "隱藏 TOTP 驗證碼",
   "settingsShowGroupNameInSearch": "在搜尋結果中顯示群組名稱",
   "settingsShowGroupInEntry": "在項目詳細資料中顯示群組",

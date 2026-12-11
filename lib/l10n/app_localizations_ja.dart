@@ -694,6 +694,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsMaskPassword => 'パスワードを隠す';
 
   @override
+  String get settingsSingleProtectedField => '保護フィールドを一度に 1 つだけ表示';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      '保護フィールドまたは TOTP コードを表示すると、表示中の他の項目が隠れます。';
+
+  @override
   String get settingsMaskTotp => 'TOTP コードを隠す';
 
   @override

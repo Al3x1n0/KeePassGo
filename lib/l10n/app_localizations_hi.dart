@@ -720,6 +720,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsMaskPassword => 'पासवर्ड छिपाएँ';
 
   @override
+  String get settingsSingleProtectedField =>
+      'एक बार में केवल एक सुरक्षित फ़ील्ड दिखाएँ';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'किसी सुरक्षित फ़ील्ड या TOTP कोड को दिखाने पर पहले से दिख रहा दूसरा मान छिप जाता है।';
+
+  @override
   String get settingsMaskTotp => 'TOTP कोड छिपाएँ';
 
   @override

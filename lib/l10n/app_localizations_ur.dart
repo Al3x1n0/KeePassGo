@@ -719,6 +719,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsMaskPassword => 'پاس ورڈ چھپائیں';
 
   @override
+  String get settingsSingleProtectedField =>
+      'ایک وقت میں صرف ایک محفوظ فیلڈ دکھائیں';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'کسی محفوظ فیلڈ یا TOTP کوڈ کو ظاہر کرنے سے دوسرا نظر آنے والا فیلڈ چھپ جاتا ہے۔';
+
+  @override
   String get settingsMaskTotp => 'TOTP کوڈ چھپائیں';
 
   @override

@@ -727,6 +727,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsMaskPassword => 'Passwörter ausblenden';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Nur ein geschütztes Feld gleichzeitig anzeigen';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Wenn ein geschütztes Feld oder ein TOTP-Code angezeigt wird, werden andere sichtbare ausgeblendet.';
+
+  @override
   String get settingsMaskTotp => 'TOTP-Codes ausblenden';
 
   @override

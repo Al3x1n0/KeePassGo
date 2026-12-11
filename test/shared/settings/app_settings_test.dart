@@ -58,6 +58,7 @@ void main() {
       expect(settings.secureScreen, isTrue);
       expect(settings.openNotification, isTrue);
       expect(settings.maskPassword, isTrue);
+      expect(settings.singleProtectedField, isFalse);
       expect(settings.maskTotp, isTrue);
       expect(settings.expireTanOnOpen, isTrue);
       expect(settings.showUserNameInList, isTrue);
@@ -210,6 +211,23 @@ void main() {
       await repo.save(repo.load());
 
       expect(prefs.getKeys().where((k) => k.contains('quick_unlock')), isEmpty);
+    },
+  );
+
+  test(
+    'campo protetto singolo: salva, rilegge e copia senza alterare gli altri flag',
+    () async {
+      final repo = await repository();
+      final enabled = repo.load().copyWith(singleProtectedField: true);
+
+      await repo.save(enabled);
+
+      expect(repo.load().singleProtectedField, isTrue);
+      expect(repo.load().maskPassword, isTrue);
+      expect(enabled, isNot(const AppSettings()));
+
+      await repo.save(enabled.copyWith(singleProtectedField: false));
+      expect(repo.load().singleProtectedField, isFalse);
     },
   );
 }

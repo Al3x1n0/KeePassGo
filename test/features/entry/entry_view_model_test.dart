@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepass_mobile/shared/database/field_references.dart';
 import 'package:keepass_mobile/features/entry/entry_view_model.dart';
+import 'package:keepass_mobile/shared/settings/app_settings.dart';
 import 'package:keepass_mobile/shared/database/database_session.dart';
 import 'package:keepass_mobile/shared/database/kdbx_items.dart';
 
@@ -157,6 +158,91 @@ void main() {
       expect(clipboard.text, 'segreto-test');
       expect(findEntry(opened, id)!.fields['alias']!.text, '{PASSWORD}');
       container.dispose();
+    },
+  );
+
+  test(
+    'toggleProtectedTarget: un solo campo protetto o TOTP visibile alla volta',
+    () {
+      const password = ProtectedRevealTarget.field(EntryFields.password);
+      const pin = ProtectedRevealTarget.field('PIN');
+      const totp = ProtectedRevealTarget.totpTile();
+      const all = [password, pin, totp];
+
+      // Con opzione spenta: si possono rivelare più campi insieme.
+      var toggled = <ProtectedRevealTarget>{};
+      toggled = toggleProtectedTarget(
+        settings: const AppSettings(singleProtectedField: false),
+        toggled: toggled,
+        target: password,
+        allTargets: all,
+      );
+      toggled = toggleProtectedTarget(
+        settings: const AppSettings(singleProtectedField: false),
+        toggled: toggled,
+        target: totp,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(const AppSettings(), toggled, password), isFalse);
+      expect(isProtectedTargetMasked(const AppSettings(), toggled, totp), isFalse);
+
+      // Con opzione attiva: mostrare un campo o il TOTP nasconde l'altro.
+      const single = AppSettings(singleProtectedField: true);
+      toggled = <ProtectedRevealTarget>{};
+      toggled = toggleProtectedTarget(
+        settings: single,
+        toggled: toggled,
+        target: password,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(single, toggled, password), isFalse);
+      expect(isProtectedTargetMasked(single, toggled, pin), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, totp), isTrue);
+
+      toggled = toggleProtectedTarget(
+        settings: single,
+        toggled: toggled,
+        target: totp,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(single, toggled, password), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, pin), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, totp), isFalse);
+
+      toggled = toggleProtectedTarget(
+        settings: single,
+        toggled: toggled,
+        target: pin,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(single, toggled, password), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, pin), isFalse);
+      expect(isProtectedTargetMasked(single, toggled, totp), isTrue);
+
+      // Richiudere il campo attivo lascia tutto oscurato.
+      toggled = toggleProtectedTarget(
+        settings: single,
+        toggled: toggled,
+        target: pin,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(single, toggled, password), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, pin), isTrue);
+      expect(isProtectedTargetMasked(single, toggled, totp), isTrue);
+
+      // Con maskTotp disattivato, rivelare la password oscura comunque il TOTP.
+      const totpVisible = AppSettings(
+        singleProtectedField: true,
+        maskTotp: false,
+      );
+      toggled = toggleProtectedTarget(
+        settings: totpVisible,
+        toggled: const <ProtectedRevealTarget>{},
+        target: password,
+        allTargets: all,
+      );
+      expect(isProtectedTargetMasked(totpVisible, toggled, password), isFalse);
+      expect(isProtectedTargetMasked(totpVisible, toggled, totp), isTrue);
     },
   );
 }

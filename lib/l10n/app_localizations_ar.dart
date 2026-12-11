@@ -729,6 +729,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsMaskPassword => 'إخفاء كلمات المرور';
 
   @override
+  String get settingsSingleProtectedField => 'إظهار حقل محمي واحد في كل مرة';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'إظهار حقل محمي أو رمز TOTP يخفي أي حقل آخر ظاهر.';
+
+  @override
   String get settingsMaskTotp => 'إخفاء رموز TOTP';
 
   @override

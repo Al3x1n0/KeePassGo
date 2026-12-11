@@ -208,6 +208,8 @@
   "openNotificationText": "ڈیٹابیس کھلا ہے",
   "openNotificationLock": "مقفل کریں",
   "settingsMaskPassword": "پاس ورڈ چھپائیں",
+  "settingsSingleProtectedField": "ایک وقت میں صرف ایک محفوظ فیلڈ دکھائیں",
+  "settingsSingleProtectedFieldHint": "کسی محفوظ فیلڈ یا TOTP کوڈ کو ظاہر کرنے سے دوسرا نظر آنے والا فیلڈ چھپ جاتا ہے۔",
   "settingsMaskTotp": "TOTP کوڈ چھپائیں",
   "settingsShowGroupNameInSearch": "تلاش کے نتائج میں گروپ کا نام دکھائیں",
   "settingsShowGroupInEntry": "اندراج کی تفصیل میں گروپ دکھائیں",

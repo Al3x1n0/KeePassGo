@@ -208,6 +208,8 @@
   "openNotificationText": "پایگاه داده باز است",
   "openNotificationLock": "قفل",
   "settingsMaskPassword": "پنهان کردن گذرواژه‌ها",
+  "settingsSingleProtectedField": "نمایش تنها یک فیلد محافظت‌شده در هر زمان",
+  "settingsSingleProtectedFieldHint": "نمایش یک فیلد محافظت‌شده یا کد TOTP، مورد آشکار دیگر را پنهان می‌کند.",
   "settingsMaskTotp": "پنهان کردن کدهای TOTP",
   "settingsShowGroupNameInSearch": "نمایش نام گروه در نتایج جستجو",
   "settingsShowGroupInEntry": "نمایش گروه در جزئیات ورودی",

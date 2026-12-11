@@ -208,6 +208,8 @@
   "openNotificationText": "Veritabanı açık",
   "openNotificationLock": "Kilitle",
   "settingsMaskPassword": "Parolaları gizle",
+  "settingsSingleProtectedField": "Aynı anda yalnızca bir korumalı alan göster",
+  "settingsSingleProtectedFieldHint": "Korumalı bir alanı veya TOTP kodunu göstermek diğer görünür alanı gizler.",
   "settingsMaskTotp": "TOTP kodlarını gizle",
   "settingsShowGroupNameInSearch": "Arama sonuçlarında grup adını göster",
   "settingsShowGroupInEntry": "Kayıt ayrıntılarında grubu göster",

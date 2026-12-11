@@ -208,6 +208,8 @@
   "openNotificationText": "データベースを開いています",
   "openNotificationLock": "ロック",
   "settingsMaskPassword": "パスワードを隠す",
+  "settingsSingleProtectedField": "保護フィールドを一度に 1 つだけ表示",
+  "settingsSingleProtectedFieldHint": "保護フィールドまたは TOTP コードを表示すると、表示中の他の項目が隠れます。",
   "settingsMaskTotp": "TOTP コードを隠す",
   "settingsShowGroupNameInSearch": "検索結果にグループ名を表示",
   "settingsShowGroupInEntry": "エントリーの詳細にグループを表示",

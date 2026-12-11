@@ -727,6 +727,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsMaskPassword => 'Ukrywaj hasła';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Pokazuj jedno chronione pole naraz';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Odsłonięcie chronionego pola lub kodu TOTP ukrywa inne widoczne.';
+
+  @override
   String get settingsMaskTotp => 'Ukrywaj kody TOTP';
 
   @override

@@ -721,6 +721,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsMaskPassword => 'Nascondi le password';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Mostra un campo protetto alla volta';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Mostrare un campo protetto o un codice TOTP nasconde l’altro eventualmente visibile.';
+
+  @override
   String get settingsMaskTotp => 'Nascondi i codici TOTP';
 
   @override

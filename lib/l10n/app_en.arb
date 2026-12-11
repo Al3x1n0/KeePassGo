@@ -338,6 +338,8 @@
   "openNotificationText": "Database open",
   "openNotificationLock": "Lock",
   "settingsMaskPassword": "Hide passwords",
+  "settingsSingleProtectedField": "Show one protected field at a time",
+  "settingsSingleProtectedFieldHint": "Revealing a protected field or TOTP code hides any other visible one.",
   "settingsMaskTotp": "Hide TOTP codes",
   "settingsShowGroupNameInSearch": "Show group name in search results",
   "settingsShowGroupInEntry": "Show group in entry details",

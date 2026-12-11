@@ -728,6 +728,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsMaskPassword => 'Скрывать пароли';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Показывать по одному защищённому полю';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Раскрытие защищённого поля или кода TOTP скрывает другие видимые значения.';
+
+  @override
   String get settingsMaskTotp => 'Скрывать коды TOTP';
 
   @override

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:keepass_mobile/app/routes.dart';
 import 'package:keepass_mobile/app/theme.dart';
 import 'package:keepass_mobile/features/entry/entry_view.dart';
+import 'package:keepass_mobile/features/entry/totp_tile.dart';
 import 'package:keepass_mobile/l10n/app_localizations.dart';
 import 'package:keepass_mobile/shared/database/database_session.dart';
 import 'package:keepass_mobile/shared/database/item_edits.dart';
@@ -475,4 +476,100 @@ void main() {
       expect(clipboard.clearAfter, const Duration(seconds: 60));
     },
   );
+
+  for (final single in [false, true]) {
+    testWidgets(
+      'visibilità campi protetti e TOTP con flag singolo $single',
+      (tester) async {
+        // given
+        final now = DateTime.fromMillisecondsSinceEpoch(59000, isUtc: true);
+        final db = newTestDatabase();
+        final entry = addTestEntry(
+          db,
+          db.root,
+          {
+            EntryFields.title: 'Voce',
+            EntryFields.password: 'pw-segreta',
+            'Segreto': 'valore-segreto',
+            'otp': 'otpauth://totp/x?secret=JBSWY3DPEHPK3PXP',
+          },
+          protectedKeys: {EntryFields.password, 'Segreto'},
+        );
+        final container = await newTestContainer(
+          overrides: [totpClockProvider.overrideWithValue(() => now)],
+        );
+        container
+            .read(databaseSessionProvider.notifier)
+            .open(
+              DatabaseSession(
+                file: const FileRef(
+                  uri: 'file:///prova.kdbx',
+                  name: 'prova.kdbx',
+                ),
+                database: db,
+              ),
+            );
+        await container
+            .read(appSettingsProvider.notifier)
+            .update(AppSettings(singleProtectedField: single));
+
+        await _pumpEntry(tester, container, itemIdOf(entry));
+
+        final passwordTile = find.widgetWithText(ListTile, l10n.entryPassword);
+        final secretTile = find.widgetWithText(ListTile, 'Segreto');
+        final totpTile = find.byType(TotpTile);
+
+        Future<void> tapEye(Finder tile, String tooltip) async {
+          await tester.scrollUntilVisible(tile, 150);
+          await tester.ensureVisible(tile);
+          await tester.pumpAndSettle();
+          await tester.tap(
+            find.descendant(of: tile, matching: find.byTooltip(tooltip)),
+          );
+          await tester.pumpAndSettle();
+        }
+
+        expect(find.text('pw-segreta'), findsNothing);
+        expect(find.text('valore-segreto'), findsNothing);
+        expect(find.text('996554'), findsNothing);
+
+        // when: rivela Password -> Segreto -> TOTP -> Password
+        await tapEye(passwordTile, l10n.entryShow);
+        expect(find.text('pw-segreta'), findsOneWidget);
+        expect(find.text('valore-segreto'), findsNothing);
+        expect(find.text('996554'), findsNothing);
+
+        await tapEye(secretTile, l10n.entryShow);
+        expect(find.text('valore-segreto'), findsOneWidget);
+        expect(
+          find.text('pw-segreta'),
+          single ? findsNothing : findsOneWidget,
+        );
+        expect(find.text('996554'), findsNothing);
+
+        await tapEye(totpTile, l10n.entryShow);
+        expect(find.text('996554'), findsOneWidget);
+        expect(
+          find.text('pw-segreta'),
+          single ? findsNothing : findsOneWidget,
+        );
+        expect(
+          find.text('valore-segreto'),
+          single ? findsNothing : findsOneWidget,
+        );
+
+        await tapEye(passwordTile, single ? l10n.entryShow : l10n.entryHide);
+        expect(
+          find.text('pw-segreta'),
+          single ? findsOneWidget : findsNothing,
+        );
+        expect(
+          find.text('996554'),
+          single ? findsNothing : findsOneWidget,
+        );
+
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
 }

@@ -18,6 +18,7 @@ class TotpTile extends ConsumerStatefulWidget {
     required this.config,
     required this.onCopy,
     this.masked = true,
+    this.onToggle,
   });
 
   final TotpConfig config;
@@ -25,6 +26,9 @@ class TotpTile extends ConsumerStatefulWidget {
 
   /// Codice nascosto all'apertura (masktotp di Keepass2Android).
   final bool masked;
+
+  /// Callback opzionale per controllare dall'esterno visibilità e oscuramento.
+  final VoidCallback? onToggle;
 
   @override
   ConsumerState<TotpTile> createState() => _TotpTileState();
@@ -45,6 +49,14 @@ class _TotpTileState extends ConsumerState<TotpTile> {
   }
 
   @override
+  void didUpdateWidget(covariant TotpTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onToggle == null && oldWidget.masked != widget.masked) {
+      _revealed = !widget.masked;
+    }
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
@@ -57,7 +69,7 @@ class _TotpTileState extends ConsumerState<TotpTile> {
     final now = ref.watch(totpClockProvider)();
     final code = widget.config.codeAt(now);
     final remaining = widget.config.secondsRemaining(now);
-    final masked = !_revealed;
+    final masked = widget.onToggle != null ? widget.masked : !_revealed;
 
     return Semantics(
       onTapHint: l10n.entryCopy(l10n.entryTotp),
@@ -102,7 +114,8 @@ class _TotpTileState extends ConsumerState<TotpTile> {
         trailing: IconButton(
           tooltip: masked ? l10n.entryShow : l10n.entryHide,
           icon: Icon(masked ? Icons.visibility : Icons.visibility_off),
-          onPressed: () => setState(() => _revealed = !_revealed),
+          onPressed:
+              widget.onToggle ?? () => setState(() => _revealed = !_revealed),
         ),
       ),
     );

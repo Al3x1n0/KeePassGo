@@ -719,6 +719,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsMaskPassword => 'پنهان کردن گذرواژه‌ها';
 
   @override
+  String get settingsSingleProtectedField =>
+      'نمایش تنها یک فیلد محافظت‌شده در هر زمان';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'نمایش یک فیلد محافظت‌شده یا کد TOTP، مورد آشکار دیگر را پنهان می‌کند.';
+
+  @override
   String get settingsMaskTotp => 'پنهان کردن کدهای TOTP';
 
   @override

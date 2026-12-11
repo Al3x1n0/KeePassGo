@@ -208,6 +208,8 @@
   "openNotificationText": "Basis data sedang terbuka",
   "openNotificationLock": "Kunci",
   "settingsMaskPassword": "Sembunyikan kata sandi",
+  "settingsSingleProtectedField": "Tampilkan satu isian terlindungi sekaligus",
+  "settingsSingleProtectedFieldHint": "Menampilkan isian terlindungi atau kode TOTP akan menyembunyikan yang lain.",
   "settingsMaskTotp": "Sembunyikan kode TOTP",
   "settingsShowGroupNameInSearch": "Tampilkan nama grup di hasil pencarian",
   "settingsShowGroupInEntry": "Tampilkan grup dalam detail entri",

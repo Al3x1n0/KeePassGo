@@ -687,6 +687,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsMaskPassword => '隐藏密码';
 
   @override
+  String get settingsSingleProtectedField => '一次仅显示一个受保护字段';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      '显示受保护字段或 TOTP 验证码时，会隐藏其他已显示的内容。';
+
+  @override
   String get settingsMaskTotp => '隐藏 TOTP 验证码';
 
   @override
@@ -2404,6 +2411,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsMaskPassword => '隱藏密碼';
+
+  @override
+  String get settingsSingleProtectedField => '一次僅顯示一個受保護欄位';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      '顯示受保護欄位或 TOTP 驗證碼時，會隱藏其他已顯示的內容。';
 
   @override
   String get settingsMaskTotp => '隱藏 TOTP 驗證碼';

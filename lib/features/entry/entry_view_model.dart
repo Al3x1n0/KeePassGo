@@ -9,6 +9,7 @@ import '../../shared/database/database_session.dart';
 import '../../shared/database/entry_templates.dart';
 import '../../shared/database/kdbx_items.dart';
 import '../../shared/database/field_references.dart';
+import '../../shared/settings/app_settings.dart';
 import '../../shared/storage/file_storage.dart';
 import '../../shared/storage/recent_passwords_store.dart';
 import '../entry_edit/entry_edit_view_model.dart';
@@ -36,6 +37,80 @@ class EntryFieldView {
   final bool protected;
 
   bool get isStandard => EntryFields.standard.contains(key);
+}
+
+/// Identificatore di un valore protetto nella schermata di dettaglio.
+@immutable
+class ProtectedRevealTarget {
+  const ProtectedRevealTarget.field(String this.fieldKey) : isTotpTile = false;
+
+  const ProtectedRevealTarget.totpTile() : isTotpTile = true, fieldKey = null;
+
+  final bool isTotpTile;
+  final String? fieldKey;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProtectedRevealTarget &&
+      other.isTotpTile == isTotpTile &&
+      other.fieldKey == fieldKey;
+
+  @override
+  int get hashCode => Object.hash(isTotpTile, fieldKey);
+}
+
+/// `true` se [target] è nascosto all'apertura secondo [settings].
+bool isProtectedTargetHiddenByDefault(
+  AppSettings settings,
+  ProtectedRevealTarget target,
+) => target.isTotpTile || isTotpField(target.fieldKey!)
+    ? settings.maskTotp
+    : settings.maskPassword;
+
+/// `true` se [target] risulta attualmente oscurato.
+bool isProtectedTargetMasked(
+  AppSettings settings,
+  Set<ProtectedRevealTarget> toggled,
+  ProtectedRevealTarget target,
+) =>
+    isProtectedTargetHiddenByDefault(settings, target) !=
+    toggled.contains(target);
+
+/// Aggiorna [toggled] al tocco del pulsante di visibilità su [target].
+///
+/// Quando [AppSettings.singleProtectedField] è attivo insieme a
+/// [AppSettings.maskPassword], rivelare [target] nasconde tutti gli altri
+/// elementi in [allTargets], compreso il riquadro TOTP.
+Set<ProtectedRevealTarget> toggleProtectedTarget({
+  required AppSettings settings,
+  required Set<ProtectedRevealTarget> toggled,
+  required ProtectedRevealTarget target,
+  required Iterable<ProtectedRevealTarget> allTargets,
+}) {
+  final next = Set<ProtectedRevealTarget>.of(toggled);
+  final singleMode = settings.maskPassword && settings.singleProtectedField;
+  final currentlyMasked = isProtectedTargetMasked(settings, toggled, target);
+  if (!singleMode || !currentlyMasked) {
+    if (!next.remove(target)) {
+      next.add(target);
+    }
+    return next;
+  }
+
+  if (isProtectedTargetHiddenByDefault(settings, target)) {
+    next.add(target);
+  } else {
+    next.remove(target);
+  }
+  for (final other in allTargets) {
+    if (other == target) continue;
+    if (isProtectedTargetHiddenByDefault(settings, other)) {
+      next.remove(other);
+    } else {
+      next.add(other);
+    }
+  }
+  return next;
 }
 
 /// Voce [entryId] del database aperto; `null` se chiuso o voce inesistente.

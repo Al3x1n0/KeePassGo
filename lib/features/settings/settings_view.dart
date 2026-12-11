@@ -297,7 +297,23 @@ class SettingsView extends ConsumerWidget {
                 SwitchListTile(
                   title: Text(l10n.settingsMaskPassword),
                   value: settings.maskPassword,
-                  onChanged: (v) => update(settings.copyWith(maskPassword: v)),
+                  onChanged: (v) => update(
+                    v
+                        ? settings.copyWith(maskPassword: true)
+                        : settings.copyWith(
+                            maskPassword: false,
+                            singleProtectedField: false,
+                          ),
+                  ),
+                ),
+                SwitchListTile(
+                  title: Text(l10n.settingsSingleProtectedField),
+                  subtitle: Text(l10n.settingsSingleProtectedFieldHint),
+                  value: settings.maskPassword && settings.singleProtectedField,
+                  onChanged: settings.maskPassword
+                      ? (v) =>
+                            update(settings.copyWith(singleProtectedField: v))
+                      : null,
                 ),
                 SwitchListTile(
                   title: Text(l10n.settingsMaskTotp),

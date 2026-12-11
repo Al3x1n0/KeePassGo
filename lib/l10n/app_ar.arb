@@ -208,6 +208,8 @@
   "openNotificationText": "قاعدة البيانات مفتوحة",
   "openNotificationLock": "قفل",
   "settingsMaskPassword": "إخفاء كلمات المرور",
+  "settingsSingleProtectedField": "إظهار حقل محمي واحد في كل مرة",
+  "settingsSingleProtectedFieldHint": "إظهار حقل محمي أو رمز TOTP يخفي أي حقل آخر ظاهر.",
   "settingsMaskTotp": "إخفاء رموز TOTP",
   "settingsShowGroupNameInSearch": "إظهار اسم المجموعة في نتائج البحث",
   "settingsShowGroupInEntry": "إظهار المجموعة في تفاصيل الإدخال",

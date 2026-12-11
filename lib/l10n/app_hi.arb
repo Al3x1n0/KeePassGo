@@ -208,6 +208,8 @@
   "openNotificationText": "डेटाबेस खुला है",
   "openNotificationLock": "लॉक करें",
   "settingsMaskPassword": "पासवर्ड छिपाएँ",
+  "settingsSingleProtectedField": "एक बार में केवल एक सुरक्षित फ़ील्ड दिखाएँ",
+  "settingsSingleProtectedFieldHint": "किसी सुरक्षित फ़ील्ड या TOTP कोड को दिखाने पर पहले से दिख रहा दूसरा मान छिप जाता है।",
   "settingsMaskTotp": "TOTP कोड छिपाएँ",
   "settingsShowGroupNameInSearch": "खोज परिणामों में समूह का नाम दिखाएँ",
   "settingsShowGroupInEntry": "प्रविष्टि के विवरण में समूह दिखाएँ",

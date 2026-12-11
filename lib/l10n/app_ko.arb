@@ -208,6 +208,8 @@
   "openNotificationText": "데이터베이스가 열려 있습니다",
   "openNotificationLock": "잠금",
   "settingsMaskPassword": "비밀번호 숨기기",
+  "settingsSingleProtectedField": "한 번에 하나의 보호된 필드만 표시",
+  "settingsSingleProtectedFieldHint": "보호된 필드나 TOTP 코드를 표시하면 다른 표시된 항목이 숨겨집니다.",
   "settingsMaskTotp": "TOTP 코드 숨기기",
   "settingsShowGroupNameInSearch": "검색 결과에 그룹 이름 표시",
   "settingsShowGroupInEntry": "항목 상세 정보에 그룹 표시",

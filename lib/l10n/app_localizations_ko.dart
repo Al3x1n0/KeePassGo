@@ -695,6 +695,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsMaskPassword => '비밀번호 숨기기';
 
   @override
+  String get settingsSingleProtectedField => '한 번에 하나의 보호된 필드만 표시';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      '보호된 필드나 TOTP 코드를 표시하면 다른 표시된 항목이 숨겨집니다.';
+
+  @override
   String get settingsMaskTotp => 'TOTP 코드 숨기기';
 
   @override

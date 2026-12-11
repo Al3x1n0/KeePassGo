@@ -208,6 +208,8 @@
   "openNotificationText": "数据库已打开",
   "openNotificationLock": "锁定",
   "settingsMaskPassword": "隐藏密码",
+  "settingsSingleProtectedField": "一次仅显示一个受保护字段",
+  "settingsSingleProtectedFieldHint": "显示受保护字段或 TOTP 验证码时，会隐藏其他已显示的内容。",
   "settingsMaskTotp": "隐藏 TOTP 验证码",
   "settingsShowGroupNameInSearch": "在搜索结果中显示群组名称",
   "settingsShowGroupInEntry": "在条目详情中显示群组",

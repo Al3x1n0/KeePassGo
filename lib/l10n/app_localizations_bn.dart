@@ -717,6 +717,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsMaskPassword => 'পাসওয়ার্ড লুকান';
 
   @override
+  String get settingsSingleProtectedField => 'একবারে একটি সুরক্ষিত ফিল্ড দেখান';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'একটি সুরক্ষিত ফিল্ড বা TOTP কোড দেখালে দৃশ্যমান অন্যটি লুকিয়ে যায়।';
+
+  @override
   String get settingsMaskTotp => 'TOTP কোড লুকান';
 
   @override

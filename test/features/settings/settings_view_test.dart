@@ -145,6 +145,7 @@ void main() {
           l10n.settingsLanguage,
           l10n.settingsListTextSize,
           l10n.settingsMaskPassword,
+          l10n.settingsSingleProtectedField,
           l10n.settingsMaskTotp,
           l10n.settingsShowUserName,
           l10n.settingsShowGroupNameInSearch,
@@ -789,4 +790,64 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'campo protetto singolo: si disattiva e blocca quando il mascheramento è spento',
+    (tester) async {
+      // given
+      viewport(tester, const Size(800, 4000));
+      final scope = await container();
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.pumpWidget(app(scope, locale: const Locale('it')));
+      await tester.pumpAndSettle();
+
+      final maskToggle = find.widgetWithText(
+        SwitchListTile,
+        l10n.settingsMaskPassword,
+      );
+      final singleToggle = find.widgetWithText(
+        SwitchListTile,
+        l10n.settingsSingleProtectedField,
+      );
+
+      expect(tester.widget<SwitchListTile>(maskToggle).value, isTrue);
+      expect(tester.widget<SwitchListTile>(singleToggle).value, isFalse);
+      expect(tester.widget<SwitchListTile>(singleToggle).onChanged, isNotNull);
+
+      // when: abilita il flag singolo, poi disattiva il mascheramento password
+      await tester.tap(singleToggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(singleToggle).value, isTrue);
+      expect(
+        scope.read(settingsViewModelProvider).singleProtectedField,
+        isTrue,
+      );
+
+      await tester.tap(maskToggle);
+      await tester.pumpAndSettle();
+
+      // then: lo switch singolo torna spento e non cliccabile
+      expect(tester.widget<SwitchListTile>(maskToggle).value, isFalse);
+      expect(tester.widget<SwitchListTile>(singleToggle).value, isFalse);
+      expect(tester.widget<SwitchListTile>(singleToggle).onChanged, isNull);
+      expect(
+        scope.read(settingsViewModelProvider).singleProtectedField,
+        isFalse,
+      );
+
+      await tester.tap(singleToggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(singleToggle).value, isFalse);
+      expect(
+        scope.read(settingsViewModelProvider).singleProtectedField,
+        isFalse,
+      );
+
+      // when: riattiva il mascheramento password -> torna cliccabile ma spento
+      await tester.tap(maskToggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(singleToggle).value, isFalse);
+      expect(tester.widget<SwitchListTile>(singleToggle).onChanged, isNotNull);
+    },
+  );
 }

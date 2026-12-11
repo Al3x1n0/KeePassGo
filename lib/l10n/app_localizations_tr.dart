@@ -720,6 +720,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsMaskPassword => 'Parolaları gizle';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Aynı anda yalnızca bir korumalı alan göster';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Korumalı bir alanı veya TOTP kodunu göstermek diğer görünür alanı gizler.';
+
+  @override
   String get settingsMaskTotp => 'TOTP kodlarını gizle';
 
   @override

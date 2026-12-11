@@ -208,6 +208,8 @@
   "openNotificationText": "База данных открыта",
   "openNotificationLock": "Заблокировать",
   "settingsMaskPassword": "Скрывать пароли",
+  "settingsSingleProtectedField": "Показывать по одному защищённому полю",
+  "settingsSingleProtectedFieldHint": "Раскрытие защищённого поля или кода TOTP скрывает другие видимые значения.",
   "settingsMaskTotp": "Скрывать коды TOTP",
   "settingsShowGroupNameInSearch": "Показывать имя группы в результатах поиска",
   "settingsShowGroupInEntry": "Показывать группу в сведениях о записи",

@@ -208,6 +208,8 @@
   "openNotificationText": "Baza danych jest otwarta",
   "openNotificationLock": "Zablokuj",
   "settingsMaskPassword": "Ukrywaj hasła",
+  "settingsSingleProtectedField": "Pokazuj jedno chronione pole naraz",
+  "settingsSingleProtectedFieldHint": "Odsłonięcie chronionego pola lub kodu TOTP ukrywa inne widoczne.",
   "settingsMaskTotp": "Ukrywaj kody TOTP",
   "settingsShowGroupNameInSearch": "Pokazuj nazwę grupy w wynikach wyszukiwania",
   "settingsShowGroupInEntry": "Pokazuj grupę w szczegółach wpisu",

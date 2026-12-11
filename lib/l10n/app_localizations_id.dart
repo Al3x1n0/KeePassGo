@@ -718,6 +718,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsMaskPassword => 'Sembunyikan kata sandi';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Tampilkan satu isian terlindungi sekaligus';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Menampilkan isian terlindungi atau kode TOTP akan menyembunyikan yang lain.';
+
+  @override
   String get settingsMaskTotp => 'Sembunyikan kode TOTP';
 
   @override

@@ -720,6 +720,14 @@ class AppLocalizationsMr extends AppLocalizations {
   String get settingsMaskPassword => 'पासवर्ड लपवा';
 
   @override
+  String get settingsSingleProtectedField =>
+      'एका वेळी फक्त एक संरक्षित फील्ड दाखवा';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'संरक्षित फील्ड किंवा TOTP कोड दाखवल्यास इतर दिसणारे मूल्य लपवले जाते.';
+
+  @override
   String get settingsMaskTotp => 'TOTP कोड लपवा';
 
   @override

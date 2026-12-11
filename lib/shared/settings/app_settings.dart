@@ -20,6 +20,7 @@ class AppSettings {
     this.secureScreen = true,
     this.openNotification = true,
     this.maskPassword = true,
+    this.singleProtectedField = false,
     this.maskTotp = true,
     this.expireTanOnOpen = true,
     this.showUserNameInList = true,
@@ -91,6 +92,9 @@ class AppSettings {
   /// Password e campi protetti nascosti all'apertura della voce (`maskpass`).
   final bool maskPassword;
 
+  /// Mostra al massimo un campo protetto o codice TOTP alla volta.
+  final bool singleProtectedField;
+
   /// Codici e segreti TOTP nascosti all'apertura della voce (`masktotp`).
   final bool maskTotp;
 
@@ -143,6 +147,7 @@ class AppSettings {
     bool? secureScreen,
     bool? openNotification,
     bool? maskPassword,
+    bool? singleProtectedField,
     bool? maskTotp,
     bool? expireTanOnOpen,
     bool? showUserNameInList,
@@ -166,6 +171,7 @@ class AppSettings {
     secureScreen: secureScreen ?? this.secureScreen,
     openNotification: openNotification ?? this.openNotification,
     maskPassword: maskPassword ?? this.maskPassword,
+    singleProtectedField: singleProtectedField ?? this.singleProtectedField,
     maskTotp: maskTotp ?? this.maskTotp,
     expireTanOnOpen: expireTanOnOpen ?? this.expireTanOnOpen,
     showUserNameInList: showUserNameInList ?? this.showUserNameInList,
@@ -193,6 +199,7 @@ class AppSettings {
       other.secureScreen == secureScreen &&
       other.openNotification == openNotification &&
       other.maskPassword == maskPassword &&
+      other.singleProtectedField == singleProtectedField &&
       other.maskTotp == maskTotp &&
       other.expireTanOnOpen == expireTanOnOpen &&
       other.showUserNameInList == showUserNameInList &&
@@ -208,7 +215,7 @@ class AppSettings {
       other.languageCode == languageCode;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     clipboardTimeout,
     lockTimeout,
     lockOnScreenOff,
@@ -216,6 +223,7 @@ class AppSettings {
     secureScreen,
     openNotification,
     maskPassword,
+    singleProtectedField,
     maskTotp,
     expireTanOnOpen,
     showUserNameInList,
@@ -229,7 +237,7 @@ class AppSettings {
     cacheRemoteFiles,
     themeMode,
     languageCode,
-  );
+  ]);
 }
 
 /// Lettura e salvataggio delle impostazioni nelle preferenze. Un valore non
@@ -245,6 +253,7 @@ class AppSettingsRepository {
   static const _secureScreen = 'settings.secure_screen';
   static const _openNotification = 'settings.open_notification';
   static const _maskPassword = 'settings.mask_password';
+  static const _singleProtectedField = 'settings.single_protected_field';
   static const _maskTotp = 'settings.mask_totp';
   static const _expireTanOnOpen = 'settings.expire_tan_on_open';
   static const _showUserNameInList = 'settings.show_user_name_in_list';
@@ -298,6 +307,10 @@ class AppSettingsRepository {
       secureScreen: flag(_secureScreen, defaults.secureScreen),
       openNotification: flag(_openNotification, defaults.openNotification),
       maskPassword: flag(_maskPassword, defaults.maskPassword),
+      singleProtectedField: flag(
+        _singleProtectedField,
+        defaults.singleProtectedField,
+      ),
       maskTotp: flag(_maskTotp, defaults.maskTotp),
       expireTanOnOpen: flag(_expireTanOnOpen, defaults.expireTanOnOpen),
       showUserNameInList: flag(
@@ -346,6 +359,10 @@ class AppSettingsRepository {
     await _prefs.setBool(_secureScreen, settings.secureScreen);
     await _prefs.setBool(_openNotification, settings.openNotification);
     await _prefs.setBool(_maskPassword, settings.maskPassword);
+    await _prefs.setBool(
+      _singleProtectedField,
+      settings.singleProtectedField,
+    );
     await _prefs.setBool(_maskTotp, settings.maskTotp);
     await _prefs.setBool(_expireTanOnOpen, settings.expireTanOnOpen);
     await _prefs.setBool(_showUserNameInList, settings.showUserNameInList);

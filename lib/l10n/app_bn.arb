@@ -208,6 +208,8 @@
   "openNotificationText": "ডেটাবেস খোলা আছে",
   "openNotificationLock": "লক করুন",
   "settingsMaskPassword": "পাসওয়ার্ড লুকান",
+  "settingsSingleProtectedField": "একবারে একটি সুরক্ষিত ফিল্ড দেখান",
+  "settingsSingleProtectedFieldHint": "একটি সুরক্ষিত ফিল্ড বা TOTP কোড দেখালে দৃশ্যমান অন্যটি লুকিয়ে যায়।",
   "settingsMaskTotp": "TOTP কোড লুকান",
   "settingsShowGroupNameInSearch": "অনুসন্ধানের ফলাফলে গোষ্ঠীর নাম দেখান",
   "settingsShowGroupInEntry": "ভুক্তির বিবরণে গোষ্ঠী দেখান",

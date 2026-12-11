@@ -717,6 +717,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsMaskPassword => 'Ẩn mật khẩu';
 
   @override
+  String get settingsSingleProtectedField =>
+      'Chỉ hiển thị một trường được bảo vệ mỗi lần';
+
+  @override
+  String get settingsSingleProtectedFieldHint =>
+      'Hiển thị một trường được bảo vệ hoặc mã TOTP sẽ ẩn mục đang hiển thị khác.';
+
+  @override
   String get settingsMaskTotp => 'Ẩn mã TOTP';
 
   @override

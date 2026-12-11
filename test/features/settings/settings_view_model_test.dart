@@ -152,5 +152,37 @@ void main() {
         expect(await store.read(otherKey), [_id(2)]);
       },
     );
+
+    test(
+      'disattivare il mascheramento password disattiva anche il campo singolo',
+      () async {
+        // given
+        final container = await newTestContainer();
+        container.listen(settingsViewModelProvider, (_, _) {});
+        final vm = container.read(settingsViewModelProvider.notifier);
+
+        await vm.update(
+          container
+              .read(settingsViewModelProvider)
+              .copyWith(singleProtectedField: true),
+        );
+        expect(
+          container.read(settingsViewModelProvider).singleProtectedField,
+          isTrue,
+        );
+
+        // when
+        await vm.update(
+          container
+              .read(settingsViewModelProvider)
+              .copyWith(maskPassword: false),
+        );
+
+        // then
+        final current = container.read(settingsViewModelProvider);
+        expect(current.maskPassword, isFalse);
+        expect(current.singleProtectedField, isFalse);
+      },
+    );
   });
 }

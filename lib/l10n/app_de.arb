@@ -208,6 +208,8 @@
   "openNotificationText": "Datenbank geöffnet",
   "openNotificationLock": "Sperren",
   "settingsMaskPassword": "Passwörter ausblenden",
+  "settingsSingleProtectedField": "Nur ein geschütztes Feld gleichzeitig anzeigen",
+  "settingsSingleProtectedFieldHint": "Wenn ein geschütztes Feld oder ein TOTP-Code angezeigt wird, werden andere sichtbare ausgeblendet.",
   "settingsMaskTotp": "TOTP-Codes ausblenden",
   "settingsShowGroupNameInSearch": "Gruppennamen in Suchergebnissen anzeigen",
   "settingsShowGroupInEntry": "Gruppe in Eintragsdetails anzeigen",

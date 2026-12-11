@@ -27,7 +27,6 @@ import '../../shared/ui/size_format.dart';
 import '../../shared/ui/selection_sheet.dart';
 import '../../shared/ui/url_opener.dart';
 import '../favorites/favorites_view_model.dart';
-import '../totp/totp.dart';
 import 'entry_view_model.dart';
 import 'totp_tile.dart';
 
@@ -50,8 +49,8 @@ class EntryView extends ConsumerStatefulWidget {
 }
 
 class _EntryViewState extends ConsumerState<EntryView> {
-  /// Campi mostrati o nascosti dall'utente, al contrario dell'impostazione.
-  final _toggled = <String>{};
+  /// Campi e TOTP mostrati o nascosti dall'utente rispetto al predefinito.
+  var _toggled = <ProtectedRevealTarget>{};
 
   @override
   void initState() {
@@ -79,7 +78,7 @@ class _EntryViewState extends ConsumerState<EntryView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.entryId != widget.entryId ||
         oldWidget.historyIndex != widget.historyIndex) {
-      _toggled.clear();
+      _toggled = <ProtectedRevealTarget>{};
       _scheduleTanExpiration();
     }
   }
@@ -120,6 +119,22 @@ class _EntryViewState extends ConsumerState<EntryView> {
     // Il TOTP va dopo i campi standard, prima di quelli personalizzati.
     final totpIndex = fields.indexWhere((f) => !f.isStandard);
     final totpAt = totpIndex < 0 ? fields.length : totpIndex;
+    final protectedTargets = [
+      for (final field in fields)
+        if (field.issue == null && field.protected)
+          ProtectedRevealTarget.field(field.key),
+      if (totp?.config != null) const ProtectedRevealTarget.totpTile(),
+    ];
+
+    ref.listen(appSettingsProvider, (previous, next) {
+      final wasSingle =
+          (previous?.maskPassword ?? false) &&
+          (previous?.singleProtectedField ?? false);
+      final isSingle = next.maskPassword && next.singleProtectedField;
+      if (!wasSingle && isSingle && _toggled.isNotEmpty) {
+        setState(() => _toggled = <ProtectedRevealTarget>{});
+      }
+    });
 
     ref.listen(entryActionsProvider(widget.entryId), (_, next) {
       if (next case AsyncError(:final error)) {
@@ -260,7 +275,13 @@ class _EntryViewState extends ConsumerState<EntryView> {
               ),
           for (final (index, field) in fields.indexed) ...[
             if (index == totpAt && totp != null)
-              _totpTile(l10n, totp, onCopy: copyValue),
+              _totpTile(
+                l10n,
+                totp,
+                settings: settings,
+                protectedTargets: protectedTargets,
+                onCopy: copyValue,
+              ),
             _FieldTile(
               label: _label(l10n, field.key),
               value: field.issue == null
@@ -269,15 +290,18 @@ class _EntryViewState extends ConsumerState<EntryView> {
               masked:
                   field.issue == null &&
                   field.protected &&
-                  _hiddenByDefault(settings, field.key) !=
-                      _toggled.contains(field.key),
+                  isProtectedTargetMasked(
+                    settings,
+                    _toggled,
+                    ProtectedRevealTarget.field(field.key),
+                  ),
               multiline: field.key == EntryFields.notes,
               onToggle: field.issue == null && field.protected
-                  ? () => setState(() {
-                      if (!_toggled.remove(field.key)) {
-                        _toggled.add(field.key);
-                      }
-                    })
+                  ? () => _toggleProtected(
+                      settings,
+                      ProtectedRevealTarget.field(field.key),
+                      protectedTargets,
+                    )
                   : null,
               onCopy: field.issue == null ? () => copyValue(field.value) : null,
               onOpen:
@@ -289,7 +313,13 @@ class _EntryViewState extends ConsumerState<EntryView> {
             ),
           ],
           if (totpAt == fields.length && totp != null)
-            _totpTile(l10n, totp, onCopy: copyValue),
+            _totpTile(
+              l10n,
+              totp,
+              settings: settings,
+              protectedTargets: protectedTargets,
+              onCopy: copyValue,
+            ),
           if (entry.times.creation.time case final created?)
             ListTile(
               title: Text(l10n.entryCreated),
@@ -365,9 +395,26 @@ class _EntryViewState extends ConsumerState<EntryView> {
     }
   }
 
+  void _toggleProtected(
+    AppSettings settings,
+    ProtectedRevealTarget target,
+    List<ProtectedRevealTarget> allTargets,
+  ) {
+    setState(() {
+      _toggled = toggleProtectedTarget(
+        settings: settings,
+        toggled: _toggled,
+        target: target,
+        allTargets: allTargets,
+      );
+    });
+  }
+
   Widget _totpTile(
     AppLocalizations l10n,
     EntryTotp totp, {
+    required AppSettings settings,
+    required List<ProtectedRevealTarget> protectedTargets,
     required ValueChanged<String> onCopy,
   }) {
     final config = totp.config;
@@ -381,17 +428,14 @@ class _EntryViewState extends ConsumerState<EntryView> {
         ),
       );
     }
+    const target = ProtectedRevealTarget.totpTile();
     return TotpTile(
       config: config,
-      masked: ref.watch(appSettingsProvider.select((s) => s.maskTotp)),
+      masked: isProtectedTargetMasked(settings, _toggled, target),
+      onToggle: () => _toggleProtected(settings, target, protectedTargets),
       onCopy: onCopy,
     );
   }
-
-  /// Come Keepass2Android: masktotp per i campi TOTP, maskpass per la
-  /// password e gli altri campi protetti.
-  static bool _hiddenByDefault(AppSettings settings, String key) =>
-      isTotpField(key) ? settings.maskTotp : settings.maskPassword;
 
   static String _label(AppLocalizations l10n, String key) => switch (key) {
     EntryFields.userName => l10n.entryUserName,

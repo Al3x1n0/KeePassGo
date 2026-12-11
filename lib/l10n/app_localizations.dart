@@ -1383,6 +1383,18 @@ abstract class AppLocalizations {
   /// **'Hide passwords'**
   String get settingsMaskPassword;
 
+  /// No description provided for @settingsSingleProtectedField.
+  ///
+  /// In en, this message translates to:
+  /// **'Show one protected field at a time'**
+  String get settingsSingleProtectedField;
+
+  /// No description provided for @settingsSingleProtectedFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealing a protected field or TOTP code hides any other visible one.'**
+  String get settingsSingleProtectedFieldHint;
+
   /// No description provided for @settingsMaskTotp.
   ///
   /// In en, this message translates to:

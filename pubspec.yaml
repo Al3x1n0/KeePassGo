@@ -1,7 +1,7 @@
 name: keepass_mobile
 description: "KeePassMobile: password manager KeePass (KDBX) per Android e iOS, ricreazione in Flutter di Keepass2Android."
 publish_to: 'none'
-version: 0.4.2+7 #versionName/CFBundleShortVersionString + versionCode/CFBundleVersion
+version: 0.5.0+8 #versionName/CFBundleShortVersionString + versionCode/CFBundleVersion
 
 environment:
   sdk: ^3.14.0

@@ -208,6 +208,8 @@
   "openNotificationText": "Banco de dados aberto",
   "openNotificationLock": "Bloquear",
   "settingsMaskPassword": "Ocultar senhas",
+  "settingsSingleProtectedField": "Mostrar um campo protegido de cada vez",
+  "settingsSingleProtectedFieldHint": "Mostrar um campo protegido ou código TOTP oculta qualquer outro visível.",
   "settingsMaskTotp": "Ocultar códigos TOTP",
   "settingsShowGroupNameInSearch": "Mostrar o nome do grupo nos resultados da pesquisa",
   "settingsShowGroupInEntry": "Mostrar o grupo nos detalhes da entrada",
