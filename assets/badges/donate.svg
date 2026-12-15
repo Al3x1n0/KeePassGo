@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="38" viewBox="0 0 224 38" role="img" aria-label="Support KeePassMobile">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="223" height="37" rx="8" fill="url(#bg)" stroke="#14b8a6" stroke-opacity="0.45" />
+  <path d="M22.5 26.2l-1.15-1.05C17.25 21.44 14.55 18.99 14.55 15.98c0-2.45 1.92-4.38 4.38-4.38 1.38 0 2.71.65 3.57 1.67.86-1.02 2.19-1.67 3.57-1.67 2.46 0 4.38 1.93 4.38 4.38 0 3.01-2.7 5.46-6.8 9.18l-1.15 1.04z" fill="#ffffff" />
+  <text x="41" y="23.5" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.2">Support KeePassMobile</text>
+</svg>

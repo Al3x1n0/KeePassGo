@@ -114,6 +114,12 @@ and features of its own.
 
 KeePassMobile is not affiliated with KeePass or Keepass2Android.
 
+### Support the project
+
+KeePassMobile is free and open source, with no ads or trackers. If you enjoy the app and find it useful, you can support its ongoing development—and help bring it to iOS—with a voluntary donation.
+
+[![Support KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### License
 
 [GPLv3](LICENSE). Third-party components, attributions and licenses are listed in
@@ -234,6 +240,12 @@ riprogettata e funzionalità proprie.
 
 KeePassMobile non è affiliato a KeePass né a Keepass2Android.
 
+### Sostieni il progetto
+
+KeePassMobile è gratuito e open source, senza pubblicità né tracciamento. Se ti piace l’app e apprezzi il lavoro svolto, puoi sostenere lo sviluppo continuo — e contribuire alla pubblicazione su iOS — con una donazione volontaria.
+
+[![Sostieni KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Licenza
 
 [GPLv3](LICENSE). Componenti di terze parti e relative attribuzioni e licenze in
@@ -322,6 +334,12 @@ Proyek ini lahir dari pengerjaan [Keepass2Android](https://github.com/PhilippC/k
 
 KeePassMobile tidak berafiliasi dengan KeePass atau Keepass2Android.
 
+### Dukung proyek ini
+
+KeePassMobile gratis dan sumber terbuka, tanpa iklan maupun pelacak. Jika Anda menyukai aplikasi ini dan merasa terbantu, Anda dapat mendukung pengembangannya—serta membantu menghadirkan versi iOS—melalui donasi sukarela.
+
+[![Dukung KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Lisensi
 
 [GPLv3](LICENSE). Komponen pihak ketiga serta atribusi dan lisensinya di [PEMBERITAHUAN](NOTICE).
@@ -408,6 +426,12 @@ Zum Testen auf Entwicklungsgeräten ist `--dart-define=KPM_DEVICE_TEST=true` ver
 Das Projekt entstand aus der Arbeit von [Philipp Crocoll](https://github.com/PhilippC/keepass2android) und Mitwirkenden an Philipp Crocoll, von der ein Teil des Codes und der Verhaltensweisen abgeleitet ist. KeePassMobile setzt seine Entwicklung mit einer neu gestalteten Benutzeroberfläche und eigenen Funktionen fort.
 
 KeePassMobile ist nicht mit KeePass oder Keepass2Android verbunden.
+
+### Projekt unterstützen
+
+KeePassMobile ist kostenlos und Open Source, ohne Werbung und ohne Tracker. Wenn dir die App gefällt und nützlich ist, kannst du die Weiterentwicklung – und die Veröffentlichung für iOS – mit einer freiwilligen Spende unterstützen.
+
+[![KeePassMobile unterstützen](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Lizenz
 
@@ -496,6 +520,12 @@ El proyecto nació del trabajo en [Keepass2Android](https://github.com/PhilippC/
 
 KeePassMobile no está afiliado a KeePass ni a Keepass2Android.
 
+### Apoya el proyecto
+
+KeePassMobile es gratuito y de código abierto, sin anuncios ni rastreadores. Si te gusta la aplicación y te resulta útil, puedes apoyar su desarrollo continuo —y ayudar a llevarla a iOS— con una donación voluntaria.
+
+[![Apoyar a KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Licencia
 
 [GPLv3](LICENSE). Componentes de terceros y sus atribuciones y licencias en [NOTICE](NOTICE).
@@ -582,6 +612,12 @@ Pour les tests sur les appareils de développement, `--dart-define=KPM_DEVICE_TE
 Le projet est né du travail sur [Keepass2Android](https://github.com/PhilippC/keepass2android), par Philipp Crocoll et des contributeurs, dont sont dérivées une partie du code et des comportements. KeePassMobile poursuit son développement avec une interface repensée et ses propres fonctionnalités.
 
 KeePassMobile n'est pas affilié à KeePass ou Keepass2Android.
+
+### Soutenir le projet
+
+KeePassMobile est gratuit et open source, sans publicité ni suivi. Si vous appréciez l’application et qu’elle vous est utile, vous pouvez soutenir son développement — et contribuer à sa publication sur iOS — par un don volontaire.
+
+[![Soutenir KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licence
 
@@ -670,6 +706,12 @@ Projekt powstał w wyniku pracy [Keepass2Android](https://github.com/PhilippC/ke
 
 KeePassMobile nie jest powiązany z KeePass ani Keepass2Android.
 
+### Wesprzyj projekt
+
+KeePassMobile jest darmowy i otwartoźródłowy, bez reklam i śledzenia. Jeśli aplikacja Ci się podoba i jest pomocna, możesz wesprzeć jej dalszy rozwój — oraz pomóc w wydaniu wersji na iOS — dobrowolną darowizną.
+
+[![Wesprzyj KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Licencja
 
 [GPLv3](LICENSE). Komponenty innych firm oraz ich przypisania i licencje w [UWAGA](NOTICE).
@@ -756,6 +798,12 @@ Para testes em dispositivos de desenvolvimento, `--dart-define=KPM_DEVICE_TEST=t
 O projeto nasceu do trabalho em [Keepass2Android](https://github.com/PhilippC/keepass2android), de Philipp Crocoll e colaboradores, dos quais parte do código e dos comportamentos são derivados. KeePassMobile continua seu desenvolvimento com uma interface redesenhada e recursos próprios.
 
 KeePassMobile não é afiliado ao KeePass ou Keepass2Android.
+
+### Apoie o projeto
+
+O KeePassMobile é gratuito e de código aberto, sem anúncios nem rastreadores. Se você gosta do aplicativo e o considera útil, pode apoiar seu desenvolvimento contínuo — e ajudar a levá-lo ao iOS — com uma doação voluntária.
+
+[![Apoiar o KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licença
 
@@ -844,6 +892,12 @@ Proje, kodun ve davranışların türetildiği [Philipp Crocoll](https://github.
 
 KeePassMobile'ın KeePass veya Keepass2Android ile bağlantısı yoktur.
 
+### Projeyi destekleyin
+
+KeePassMobile ücretsiz ve açık kaynaklıdır; reklam veya izleyici içermez. Uygulamayı beğeniyor ve faydalı buluyorsanız, gönüllü bir bağışla geliştirme sürecine ve iOS sürümünün yayınlanmasına katkıda bulunabilirsiniz.
+
+[![KeePassMobile’ı destekle](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Lisans
 
 [GPLv3](LICENSE). [NOTICE](NOTICE)'da üçüncü taraf bileşenler ve bunların nitelikleri ve lisansları.
@@ -931,6 +985,12 @@ Dự án ra đời từ công việc trên [Keepass2Android](https://github.com/
 
 KeePassMobile không liên kết với KeePass hoặc Keepass2Android.
 
+### Ủng hộ dự án
+
+KeePassMobile hoàn toàn miễn phí và mã nguồn mở, không quảng cáo và không theo dõi. Nếu bạn thích ứng dụng này và thấy hữu ích, bạn có thể đóng góp tự nguyện để hỗ trợ quá trình phát triển và sớm phát hành phiên bản iOS.
+
+[![Ủng hộ KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### Giấy phép
 
 [GPLv3](LICENSE). Các thành phần của bên thứ ba cũng như quyền tác giả và giấy phép của họ trong [NOTICE](NOTICE).
@@ -1017,6 +1077,12 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 Проект родился в результате работы над [Keepass2Android](https://github.com/PhilippC/keepass2android) Philipp Crocoll и его участниками, от которых взята часть кода и поведения. KeePassMobile продолжает развитие, предлагая обновленный интерфейс и собственные функции.
 
 KeePassMobile не связан с KeePass или Keepass2Android.
+
+### Поддержать проект
+
+KeePassMobile бесплатен и имеет открытый исходный код — без рекламы и трекеров. Если приложение вам нравится и приносит пользу, вы можете поддержать его дальнейшую разработку и выход версии для iOS добровольным пожертвованием.
+
+[![Поддержать KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Лицензия
 
@@ -1106,6 +1172,12 @@ iOS کے لیے اپنی ڈیولپمنٹ ٹیم کو Xcode (`ios/Runner.xcworks
 یہ پروجیکٹ [Keepass2Android](https://github.com/PhilippC/keepass2android) پر Philipp Crocoll اور تعاون کنندگان کے کام سے پیدا ہوا تھا، جس سے کوڈ اور طرز عمل کا حصہ اخذ کیا گیا ہے۔ KeePassMobile ایک نئے ڈیزائن کردہ انٹرفیس اور اپنی خصوصیات کے ساتھ اپنی ترقی جاری رکھے ہوئے ہے۔
 
 KeePassMobile KeePass یا Keepass2Android سے وابستہ نہیں ہے۔
+
+### منصوبے کی حمایت کریں
+
+KeePassMobile مفت اور اوپن سورس ہے، بغیر کسی اشتہار یا ٹریکر کے۔ اگر آپ کو یہ ایپ پسند ہے اور مفید لگتی ہے، تو آپ رضاکارانہ عطیہ دے کر اس کی مسلسل ترقی اور iOS پر اشاعت میں مدد کر سکتے ہیں۔
+
+[![KeePassMobile کی حمایت کریں](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### لائسنس
 
@@ -1198,6 +1270,12 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 لا ينتمي KeePassMobile إلى KeePass أو Keepass2Android.
 
+### ادعم المشروع
+
+تطبيق KeePassMobile مجاني ومفتوح المصدر، خالٍ من الإعلانات وأدوات التتبع. إذا أعجبك التطبيق ووجدته مفيدًا، يمكنك دعم تطويره المستمر والمساعدة في إتاحة نسخة iOS عبر تبرع طوعي.
+
+[![ادعم KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### الترخيص
 
 [GPLv3](LICENSE). مكونات الجهات الخارجية وصلاحياتها وتراخيصها في [إشعار](NOTICE).
@@ -1289,6 +1367,12 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 KeePassMobile به KeePass یا Keepass2Android وابسته نیست.
 
+### حمایت از پروژه
+
+KeePassMobile رایگان و متن‌باز است و هیچ تبلیغ یا ردیابی ندارد. اگر از برنامه خوشتان می‌آید و برایتان مفید است، می‌توانید با یک کمک مالی داوطلبانه از ادامه توسعه و انتشار نسخه iOS حمایت کنید.
+
+[![حمایت از KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### مجوز
 
 [GPLv3](LICENSE). اجزای شخص ثالث و اسناد و مجوزهای آنها در [NOTICE](NOTICE).
@@ -1378,6 +1462,12 @@ iOS साठी Xcode (`ios/Runner.xcworkspace`) मध्ये तुमच�
 
 KeePassMobile हे KeePass किंवा Keepass2Android शी संलग्न नाही.
 
+### प्रकल्पाला पाठिंबा द्या
+
+KeePassMobile मोफत आणि मुक्त-स्रोत आहे, कोणत्याही जाहिराती किंवा ट्रॅकरशिवाय. जर तुम्हाला हे अॅप आवडले आणि उपयुक्त वाटले, तर तुम्ही ऐच्छिक देणगी देऊन त्याच्या पुढील विकासास आणि iOS आवृत्तीच्या प्रकाशनास मदत करू शकता.
+
+[![KeePassMobile ला पाठिंबा द्या](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### परवाना
 
 [GPLv3](LICENSE). [सूचना](NOTICE) मधील तृतीय-पक्ष घटक आणि त्यांचे गुणधर्म आणि परवाने.
@@ -1464,6 +1554,12 @@ iOS के लिए Xcode (`ios/Runner.xcworkspace`) में अपनी ड
 प्रोजेक्ट का जन्म [Keepass2Android](https://github.com/PhilippC/keepass2android) पर Philipp Crocoll और योगदानकर्ताओं के काम से हुआ, जिससे कोड और व्यवहार का हिस्सा प्राप्त होता है। KeePassMobile ने पुन: डिज़ाइन किए गए इंटरफ़ेस और अपनी सुविधाओं के साथ अपना विकास जारी रखा है।
 
 KeePassMobile, KeePass या Keepass2Android से संबद्ध नहीं है।
+
+### परियोजना का समर्थन करें
+
+KeePassMobile मुफ़्त और ओपन सोर्स है, बिना किसी विज्ञापन या ट्रैकर के। यदि आपको यह ऐप पसंद है और उपयोगी लगता है, तो आप स्वैच्छिक दान के माध्यम से इसके निरंतर विकास और iOS संस्करण को प्रकाशित करने में सहायता कर सकते हैं।
+
+[![KeePassMobile का समर्थन करें](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### लाइसेंस
 
@@ -1552,6 +1648,12 @@ iOS-এর জন্য Xcode (`ios/Runner.xcworkspace`) এ আপনার ড
 
 KeePassMobile KeePass বা Keepass2Android এর সাথে অনুমোদিত নয়৷
 
+### প্রকল্পটিকে সমর্থন করুন
+
+KeePassMobile বিনামূল্যে এবং ওপেন সোর্স, কোনো বিজ্ঞাপন বা ট্র্যাকার ছাড়াই। অ্যাপটি আপনার ভালো লাগলে এবং উপকারী মনে হলে, স্বেচ্ছায় অনুদানের মাধ্যমে এর ধারাবাহিক উন্নয়ন এবং iOS সংস্করণ প্রকাশে সহায়তা করতে পারেন।
+
+[![KeePassMobile-কে সমর্থন করুন](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### লাইসেন্স
 
 [GPLv3](LICENSE). [NOTICE](NOTICE) এ তৃতীয় পক্ষের উপাদান এবং তাদের বৈশিষ্ট্য এবং লাইসেন্স৷
@@ -1638,6 +1740,12 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 该项目源于 [Philipp Crocoll](https://github.com/PhilippC/keepass2android) 和贡献者在 Philipp Crocoll 上的工作，部分代码和行为均源自该项目。 KeePassMobile 通过重新设计的界面和自己的功能继续发展。
 
 KeePassMobile 不隶属于 KeePass 或 Keepass2Android。
+
+### 支持本项目
+
+KeePassMobile 免费且开源，没有任何广告或追踪器。如果您喜欢这款应用并觉得它有帮助，欢迎通过自愿捐赠支持其持续开发，并助力推出 iOS 版本。
+
+[![支持 KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### 许可证
 
@@ -1726,6 +1834,12 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 KeePassMobile 不隸屬於 KeePass 或 Keepass2Android。
 
+### 支持本專案
+
+KeePassMobile 免費且開源，沒有任何廣告或追蹤器。如果您喜歡這款應用程式並覺得實用，歡迎透過自願捐款支持持續開發，並協助推出 iOS 版本。
+
+[![支持 KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### 許可證
 
 [GPLv3](LICENSE)。 [通知](NOTICE)中的第三方組件及其歸屬和許可。
@@ -1813,6 +1927,12 @@ iOS の場合は、Xcode (`ios/Runner.xcworkspace`) で開発チームをセッ�
 
 KeePassMobile は KeePass または Keepass2Android と提携していません。
 
+### プロジェクトを支援する
+
+KeePassMobile は広告やトラッカーのない、無料のオープンソースアプリです。アプリを気に入っていただきお役に立てている場合は、任意の寄付によって継続的な開発と iOS 版の公開を支援していただけます。
+
+[![KeePassMobile を支援する](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+
 ### ライセンス
 
 [GPLv3](LICENSE)。サードパーティのコンポーネントとその帰属とライセンスについては、[通知](NOTICE)を参照してください。
@@ -1899,6 +2019,12 @@ iOS의 경우 Xcode(`ios/Runner.xcworkspace`)에서 개발팀을 설정하세요
 이 프로젝트는 [Philipp Crocoll](https://github.com/PhilippC/keepass2android)과 기여자들의 Philipp Crocoll 작업을 통해 탄생했으며, 여기에서 코드와 동작의 일부가 파생되었습니다. KeePassMobile은 새롭게 디자인된 인터페이스와 자체 기능으로 계속해서 개발하고 있습니다.
 
 KeePassMobile은 KeePass 또는 Keepass2Android와 제휴되어 있지 않습니다.
+
+### 프로젝트 후원하기
+
+KeePassMobile은 광고나 추적기가 없는 무료 오픈 소스 앱입니다. 앱이 마음에 들고 유용하다면 자발적인 후원을 통해 지속적인 개발과 iOS 버전 출시를 지원해 주실 수 있습니다.
+
+[![KeePassMobile 후원하기](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### 라이센스
 
