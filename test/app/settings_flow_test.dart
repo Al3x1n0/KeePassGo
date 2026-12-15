@@ -147,7 +147,7 @@ void main() {
           expect(calls.single.method, 'launch');
           expect(
             calls.single.arguments['url'],
-            'https://github.com/Al3x1n0/KeePassMobile',
+            'https://github.com/Al3x1n0/KeePassGo',
           );
           expect(container.read(externalActivityProvider).isActive, launched);
           expect(

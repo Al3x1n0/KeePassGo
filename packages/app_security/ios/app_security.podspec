@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.description      = <<-DESC
 Notifica di blocco del dispositivo (protectedDataWillBecomeUnavailable).
                        DESC
-  s.homepage         = 'https://github.com/Al3x1n0/KeePassMobile'
+  s.homepage         = 'https://github.com/Al3x1n0/KeePassGo'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Alex' => 'alexdev479@gmail.com' }
   s.source           = { :path => '.' }

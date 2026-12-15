@@ -432,7 +432,7 @@ class SettingsView extends ConsumerWidget {
                         .read(urlOpenerProvider)
                         .open(
                           Uri.parse(
-                            'https://al3x1n0.github.io/KeePassMobile/privacy/',
+                            'https://al3x1n0.github.io/KeePassGo/privacy/',
                           ),
                         );
                     if (!opened && context.mounted) {
@@ -450,7 +450,7 @@ class SettingsView extends ConsumerWidget {
                     final opened = await ref
                         .read(urlOpenerProvider)
                         .open(
-                          Uri.parse('https://github.com/Al3x1n0/KeePassMobile'),
+                          Uri.parse('https://github.com/Al3x1n0/KeePassGo'),
                         );
                     if (!opened && context.mounted) {
                       ScaffoldMessenger.of(context).showAppSnackBar(

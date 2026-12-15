@@ -244,7 +244,7 @@ void main() {
 
         // then
         expect(opener.opened, [
-          Uri.parse('https://github.com/Al3x1n0/KeePassMobile'),
+          Uri.parse('https://github.com/Al3x1n0/KeePassGo'),
         ]);
         expect(
           find.descendant(
@@ -297,7 +297,7 @@ void main() {
 
         // then
         expect(opener.opened, [
-          Uri.parse('https://al3x1n0.github.io/KeePassMobile/privacy/'),
+          Uri.parse('https://al3x1n0.github.io/KeePassGo/privacy/'),
         ]);
         expect(
           find.descendant(

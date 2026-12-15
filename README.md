@@ -57,7 +57,7 @@ app; iOS distribution and credential autofill are planned for a later phase.
 
 ### Privacy and protection
 
-[Privacy policy](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Privacy policy](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 No telemetry. Network connections are limited to storage chosen by the user.
 
@@ -182,7 +182,7 @@ previste in una fase successiva.
 
 ### Privacy e protezione
 
-[Informativa sulla privacy](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Informativa sulla privacy](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Nessuna telemetria. Le connessioni di rete sono limitate allo storage scelto
 dall’utente.
@@ -288,7 +288,7 @@ Distribusi pertama direncanakan untuk Android. Proyek ini juga mencakup aplikasi
 
 ### Privasi dan perlindungan
 
-[Kebijakan Privasi](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Kebijakan Privasi](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Tidak ada telemetri. Koneksi jaringan dibatasi pada penyimpanan yang dipilih oleh pengguna.
 
@@ -381,7 +381,7 @@ Die erste Veröffentlichung ist für Android geplant. Das Projekt umfasst auch d
 
 ### Datenschutz und Schutz
 
-[Datenschutzerklärung](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Datenschutzerklärung](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Keine Telemetrie. Netzwerkverbindungen sind auf den vom Benutzer gewählten Speicher beschränkt.
 
@@ -474,7 +474,7 @@ La primera distribución está prevista para Android. El proyecto también inclu
 
 ### Privacidad y protección
 
-[Política de privacidad](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Política de privacidad](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Sin telemetría. Las conexiones de red están limitadas al almacenamiento elegido por el usuario.
 
@@ -567,7 +567,7 @@ La première distribution est prévue sur Android. Le projet comprend également
 
 ### Confidentialité et protection
 
-[Politique de confidentialité](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Politique de confidentialité](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Pas de télémétrie. Les connexions réseau sont limitées au stockage choisi par l'utilisateur.
 
@@ -660,7 +660,7 @@ Pierwsza dystrybucja jest planowana na Androida. Projekt obejmuje również apli
 
 ### Prywatność i ochrona
 
-[Polityka prywatności](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Polityka prywatności](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Brak telemetrii. Połączenia sieciowe są ograniczone do pamięci wybranej przez użytkownika.
 
@@ -753,7 +753,7 @@ A primeira distribuição está prevista para Android. O projeto inclui também 
 
 ### Privacidade e proteção
 
-[Política de Privacidade](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Política de Privacidade](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Sem telemetria. As conexões de rede são limitadas ao armazenamento escolhido pelo usuário.
 
@@ -846,7 +846,7 @@ Verileriniz, KeePass, KeePassXC ve Keepass2Android ile uyumlu, şifrelenmiş bir
 
 ### Gizlilik ve koruma
 
-[Gizlilik Politikası](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Gizlilik Politikası](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Telemetri yok. Ağ bağlantıları, kullanıcı tarafından seçilen depolama alanıyla sınırlıdır.
 
@@ -939,7 +939,7 @@ Dữ liệu của bạn vẫn nằm trong cơ sở dữ liệu KDBX được mã
 
 ### Quyền riêng tư và bảo vệ
 
-[Chính sách quyền riêng tư](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Chính sách quyền riêng tư](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Không có phép đo từ xa. Kết nối mạng bị giới hạn ở bộ nhớ do người dùng chọn.
 
@@ -1032,7 +1032,7 @@ KeePassGo — это менеджер паролей для баз данных 
 
 ### Конфиденциальность и защита
 
-[Политика конфиденциальности](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[Политика конфиденциальности](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 Нет телеметрии. Сетевые подключения ограничены объемом памяти, выбранным пользователем.
 
@@ -1127,7 +1127,7 @@ KeePassGo KeePass ڈیٹابیسز کے لیے ایک پاس ورڈ مینیجر
 
 ### رازداری اور تحفظ
 
-[رازداری کی پالیسی](https://al3x1n0.github.io/KeePassMobile/privacy/)۔
+[رازداری کی پالیسی](https://al3x1n0.github.io/KeePassGo/privacy/)۔
 
 کوئی ٹیلی میٹری نہیں۔ نیٹ ورک کنکشن صارف کے منتخب کردہ اسٹوریج تک محدود ہیں۔
 
@@ -1224,7 +1224,7 @@ KeePassGo هو مدير كلمات مرور لقواعد بيانات KeePass، 
 
 ### الخصوصية والحماية
 
-[سياسة الخصوصية](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[سياسة الخصوصية](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 لا يوجد قياس عن بعد. تقتصر اتصالات الشبكة على مساحة التخزين التي يختارها المستخدم.
 
@@ -1321,7 +1321,7 @@ KeePassGo یک مدیر رمز عبور برای پایگاه های داده Ke
 
 ### حریم خصوصی و حفاظت
 
-[خط‌مشی رازداری](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[خط‌مشی رازداری](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 بدون تله متری. اتصالات شبکه به فضای ذخیره سازی انتخاب شده توسط کاربر محدود می شود.
 
@@ -1416,7 +1416,7 @@ KeePassGo हा KeePass डेटाबेससाठी पासवर्ड
 
 ### गोपनीयता आणि संरक्षण
 
-[गोपनीयता धोरण](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[गोपनीयता धोरण](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 कोणतीही टेलिमेट्री नाही. नेटवर्क कनेक्शन वापरकर्त्याने निवडलेल्या स्टोरेजपुरते मर्यादित आहेत.
 
@@ -1509,7 +1509,7 @@ KeePassGo, KeePass डेटाबेस के लिए एक पासवर
 
 ### गोपनीयता और सुरक्षा
 
-[गोपनीयता नीति](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[गोपनीयता नीति](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 कोई टेलीमेट्री नहीं। नेटवर्क कनेक्शन उपयोगकर्ता द्वारा चुने गए स्टोरेज तक सीमित हैं।
 
@@ -1602,7 +1602,7 @@ KeePassGo হল KeePass ডাটাবেসের জন্য একটি �
 
 ### গোপনীয়তা এবং সুরক্ষা
 
-[গোপনীয়তা নীতি](https://al3x1n0.github.io/KeePassMobile/privacy/)।
+[গোপনীয়তা নীতি](https://al3x1n0.github.io/KeePassGo/privacy/)।
 
 কোন টেলিমেট্রি নেই৷ নেটওয়ার্ক সংযোগগুলি ব্যবহারকারীর দ্বারা নির্বাচিত স্টোরেজের মধ্যে সীমাবদ্ধ৷
 
@@ -1695,7 +1695,7 @@ KeePassGo 是一款适用于 KeePass 数据库的密码管理器，采用 Flutte
 
 ### 隐私和保护
 
-[隐私政策](https://al3x1n0.github.io/KeePassMobile/privacy/)。
+[隐私政策](https://al3x1n0.github.io/KeePassGo/privacy/)。
 
 无遥测。网络连接仅限于用户选择的存储。
 
@@ -1788,7 +1788,7 @@ KeePassGo 是一款適用於 KeePass 資料庫的密碼管理器，採用 Flutte
 
 ### 隱私與保護
 
-[隱私權政策](https://al3x1n0.github.io/KeePassMobile/privacy/)。
+[隱私權政策](https://al3x1n0.github.io/KeePassGo/privacy/)。
 
 無遙測。網路連線僅限於使用者選擇的儲存。
 
@@ -1881,7 +1881,7 @@ KeePassGo は、Flutter で開発された KeePass データベース用のパ�
 
 ### プライバシーと保護
 
-[プライバシー ポリシー](https://al3x1n0.github.io/KeePassMobile/privacy/)。
+[プライバシー ポリシー](https://al3x1n0.github.io/KeePassGo/privacy/)。
 
 テレメトリがありません。ネットワーク接続は、ユーザーが選択したストレージに制限されます。
 
@@ -1974,7 +1974,7 @@ KeePassGo은 Flutter에서 개발된 KeePass 데이터베이스용 비밀번호 
 
 ### 개인정보 보호 및 보호
 
-[개인정보 보호정책](https://al3x1n0.github.io/KeePassMobile/privacy/).
+[개인정보 보호정책](https://al3x1n0.github.io/KeePassGo/privacy/).
 
 원격 측정이 없습니다. 네트워크 연결은 사용자가 선택한 저장용량으로 제한됩니다.
 
