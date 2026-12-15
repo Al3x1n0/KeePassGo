@@ -1,4 +1,4 @@
-/// Eventi di sistema per la sicurezza della sessione di KeePassMobile.
+/// Eventi di sistema per la sicurezza della sessione di KeePassGo.
 ///
 /// - Android: `ACTION_SCREEN_OFF`, ricevuto con un receiver registrato solo
 ///   mentre qualcuno ascolta (App.OnScreenOff di Keepass2Android).

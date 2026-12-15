@@ -1,6 +1,6 @@
 # document_access
 
-Plugin Flutter di KeePassMobile per leggere e scrivere **nel file originale** i
+Plugin Flutter di KeePassGo per leggere e scrivere **nel file originale** i
 documenti scelti dall'utente, anche dopo il riavvio dell'app.
 
 | Piattaforma | Scelta | Riferimento salvato | Lettura / scrittura |

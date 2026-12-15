@@ -1,6 +1,6 @@
 # secure_clipboard
 
-Plugin Flutter di KeePassMobile per copiare valori sensibili negli appunti.
+Plugin Flutter di KeePassGo per copiare valori sensibili negli appunti.
 
 | Piattaforma | Sensibile | Pulizia | Solo se è ancora la copia dell'app |
 |---|---|---|---|

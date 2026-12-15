@@ -5,7 +5,7 @@
 Pod::Spec.new do |s|
   s.name             = 'app_security'
   s.version          = '0.0.1'
-  s.summary          = 'Eventi di sicurezza della sessione per KeePassMobile.'
+  s.summary          = 'Eventi di sicurezza della sessione per KeePassGo.'
   s.description      = <<-DESC
 Notifica di blocco del dispositivo (protectedDataWillBecomeUnavailable).
                        DESC

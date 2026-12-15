@@ -1,6 +1,6 @@
 # app_security
 
-Plugin Flutter di KeePassMobile con gli eventi di sistema usati per bloccare
+Plugin Flutter di KeePassGo con gli eventi di sistema usati per bloccare
 il database (impostazione "Blocca a schermo spento", `LockWhenScreenOff` di
 Keepass2Android).
 

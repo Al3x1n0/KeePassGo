@@ -624,8 +624,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsAutofill => 'Autorrelleno';
 
   @override
-  String get settingsAutofillOn =>
-      'KeePassGo es el servicio de autorrelleno';
+  String get settingsAutofillOn => 'KeePassGo es el servicio de autorrelleno';
 
   @override
   String get settingsAutofillOff =>

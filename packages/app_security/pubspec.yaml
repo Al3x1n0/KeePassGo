@@ -1,6 +1,6 @@
 name: app_security
 description: >-
-  Eventi di sistema per la sicurezza della sessione di KeePassMobile: schermo
+  Eventi di sistema per la sicurezza della sessione di KeePassGo: schermo
   spento (Android) e dispositivo bloccato (iOS).
 version: 0.1.0
 publish_to: none

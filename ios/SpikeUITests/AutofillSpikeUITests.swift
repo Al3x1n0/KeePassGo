@@ -35,7 +35,7 @@ final class AutofillSpikeUITests: XCTestCase {
     XCTAssertTrue(app.buttons["Blocca database"].waitForExistence(timeout: 30), app.debugDescription)
   }
 
-  /// Pagina di accesso in Safari, proposta delle Password, KeePassMobile: con la
+  /// Pagina di accesso in Safari, proposta delle Password, KeePassGo: con la
   /// configurazione `autoRun` l'estensione sblocca e risponde da sola.
   func testSafariAutofill() throws {
     let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
@@ -45,7 +45,7 @@ final class AutofillSpikeUITests: XCTestCase {
     tap(user, "campo utente", in: safari)
     let bar = safari.otherElements["Scrittura predittiva"].buttons["Password"]
     tap(bar, "Password nella barra della tastiera", in: safari)
-    tap(safari.sheets.buttons["KeePassMobile"], "KeePassMobile tra i fornitori", in: safari)
+    tap(safari.sheets.buttons["KeePassGo"], "KeePassGo tra i fornitori", in: safari)
     // L'estensione (configurazione autoRun) sblocca, legge la chiave condivisa
     // con Face ID e risponde: il campo del nome utente si compila.
     let filled = NSPredicate(format: "value != nil AND value != '' AND value != 'Username or email address'")

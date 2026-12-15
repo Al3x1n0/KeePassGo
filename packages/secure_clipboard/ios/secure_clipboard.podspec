@@ -5,7 +5,7 @@
 Pod::Spec.new do |s|
   s.name             = 'secure_clipboard'
   s.version          = '0.0.1'
-  s.summary          = 'Copia negli appunti con scadenza nativa per KeePassMobile.'
+  s.summary          = 'Copia negli appunti con scadenza nativa per KeePassGo.'
   s.description      = <<-DESC
 Copia negli appunti con expirationDate e localOnly.
                        DESC

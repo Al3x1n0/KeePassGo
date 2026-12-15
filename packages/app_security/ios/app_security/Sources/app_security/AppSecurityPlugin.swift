@@ -2,7 +2,7 @@ import Flutter
 import LocalAuthentication
 import UIKit
 
-/// Eventi di sicurezza per KeePassMobile: blocco del dispositivo.
+/// Eventi di sicurezza per KeePassGo: blocco del dispositivo.
 ///
 /// iOS non notifica lo spegnimento dello schermo; la notifica più vicina è
 /// `protectedDataWillBecomeUnavailableNotification`, inviata quando il

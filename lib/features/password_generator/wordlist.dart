@@ -1,7 +1,7 @@
 // GENERATO da keepass2android/src/keepass2android-app/Wordlist.cs: non modificare a mano.
 // Origine: https://github.com/PhilippC/keepass2android/blob/8b60a72fc8eb23e8580df053a49ca813a686c838/src/keepass2android-app/Wordlist.cs
 // Copyright 2025 Philipp Crocoll. File originale: GPL versione 3 o successiva,
-// senza garanzia; vedi LICENSE. Convertito da C# a Dart per KeePassMobile nel 2026.
+// senza garanzia; vedi LICENSE. Convertito da C# a Dart per KeePassGo nel 2026.
 //
 // EFF Large Wordlist, Joseph Bonneau / Electronic Frontier Foundation:
 // https://www.eff.org/dice. Attribuzione storica: CC BY 3.0 US;

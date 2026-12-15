@@ -152,7 +152,7 @@ class AutofillServiceStatus {
   /// Il dispositivo ha la compilazione automatica (Android 8+).
   final bool supported;
 
-  /// KeePassMobile è il servizio scelto.
+  /// KeePassGo è il servizio scelto.
   final bool enabled;
 }
 

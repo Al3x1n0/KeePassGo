@@ -1,6 +1,6 @@
 name: secure_clipboard
 description: >-
-  Copia negli appunti per KeePassMobile: contenuto sensibile e pulizia
+  Copia negli appunti per KeePassGo: contenuto sensibile e pulizia
   affidata al sistema (allarme su Android, scadenza nativa su iOS).
 version: 0.1.0
 publish_to: none

@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * Keepass2Android, decisione D26, ADR-013).
  *
  * Il servizio non vede il database: risponde con una sola proposta
- * "Sblocca KeePassMobile" che apre [AutofillActivity]; lì si sblocca, si sceglie
+ * "Sblocca KeePassGo" che apre [AutofillActivity]; lì si sblocca, si sceglie
  * la voce e i valori tornano al sistema. Nessun nome di voce nella proposta,
  * nessun log. Il salvataggio richiede l'approvazione del sistema e una
  * conferma nella schermata protetta prima della creazione della voce.

@@ -19,7 +19,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 
 /**
- * Eventi di sicurezza per KeePassMobile: spegnimento dello schermo, come
+ * Eventi di sicurezza per KeePassGo: spegnimento dello schermo, come
  * `App.OnScreenOff` di Keepass2Android.
  *
  * `ACTION_SCREEN_OFF` si riceve solo con un receiver registrato a runtime:

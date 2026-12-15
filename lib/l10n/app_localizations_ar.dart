@@ -629,8 +629,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAutofillOn => 'KeePassGo هو خدمة الملء التلقائي';
 
   @override
-  String get settingsAutofillOff =>
-      'اضغط لاختيار KeePassGo في إعدادات النظام';
+  String get settingsAutofillOff => 'اضغط لاختيار KeePassGo في إعدادات النظام';
 
   @override
   String get autofillChooseDatabase => 'اختيار قاعدة البيانات';

@@ -622,8 +622,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsAutofill => 'Автозаполнение';
 
   @override
-  String get settingsAutofillOn =>
-      'KeePassGo используется для автозаполнения';
+  String get settingsAutofillOn => 'KeePassGo используется для автозаполнения';
 
   @override
   String get settingsAutofillOff =>
