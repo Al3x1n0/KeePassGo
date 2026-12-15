@@ -27,7 +27,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLanguageSystem => 'Do sistema';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'Início';
@@ -625,18 +625,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAutofillOn =>
-      'O KeePassMobile é o serviço de preenchimento automático';
+      'O KeePassGo é o serviço de preenchimento automático';
 
   @override
   String get settingsAutofillOff =>
-      'Toque para escolher o KeePassMobile nas configurações do sistema';
+      'Toque para escolher o KeePassGo nas configurações do sistema';
 
   @override
   String get autofillChooseDatabase => 'Escolher banco de dados';
 
   @override
   String get autofillNoRecentFiles =>
-      'Nenhum banco de dados recente. Abra primeiro o banco de dados no KeePassMobile.';
+      'Nenhum banco de dados recente. Abra primeiro o banco de dados no KeePassGo.';
 
   @override
   String get autofillClose => 'Fechar';
@@ -990,7 +990,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'O KeePassMobile não pode ser usado em dispositivos com root, jailbreak ou configuração insegura. Para proteger seus bancos de dados, o aplicativo permanece bloqueado.';
+      'O KeePassGo não pode ser usado em dispositivos com root, jailbreak ou configuração insegura. Para proteger seus bancos de dados, o aplicativo permanece bloqueado.';
 
   @override
   String get entryIcon => 'Ícone';

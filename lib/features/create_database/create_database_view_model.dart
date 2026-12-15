@@ -18,7 +18,7 @@ const suggestedDatabaseFileName = 'keepass.kdbx';
 
 /// Nome dei database nuovi (Keepass2Android: "Keepass2Android Password
 /// Database").
-const newDatabaseName = 'KeePassMobile Password Database';
+const newDatabaseName = 'KeePassGo Password Database';
 
 /// KDF dei database nuovi (decisione D1): Argon2id con i valori
 /// di Keepass2Android per Argon2, al posto dell'AES-KDF di CreateDB.cs.
@@ -72,7 +72,7 @@ Future<(KdbxDatabase, Uint8List)> buildNewDatabase({
 String rootGroupName(String fileName) {
   final dot = fileName.lastIndexOf('.');
   final stem = dot > 0 ? fileName.substring(0, dot) : fileName;
-  return stem.isEmpty ? 'KeePassMobile' : stem;
+  return stem.isEmpty ? 'KeePassGo' : stem;
 }
 
 /// Creazione di un database (CreateDatabaseActivity di Keepass2Android).

@@ -25,7 +25,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageSystem => 'システム設定に従う';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'ホーム';
@@ -593,17 +593,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsAutofill => '自動入力';
 
   @override
-  String get settingsAutofillOn => '自動入力サービスは KeePassMobile です';
+  String get settingsAutofillOn => '自動入力サービスは KeePassGo です';
 
   @override
-  String get settingsAutofillOff => 'タップしてシステム設定で KeePassMobile を選んでください';
+  String get settingsAutofillOff => 'タップしてシステム設定で KeePassGo を選んでください';
 
   @override
   String get autofillChooseDatabase => 'データベースを選択';
 
   @override
   String get autofillNoRecentFiles =>
-      '最近使ったデータベースはありません。先に KeePassMobile でデータベースを開いてください。';
+      '最近使ったデータベースはありません。先に KeePassGo でデータベースを開いてください。';
 
   @override
   String get autofillClose => '閉じる';
@@ -947,7 +947,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'root 化や脱獄をした端末、または安全でない設定の端末では KeePassMobile を使用できません。データベース保護のため、アプリはロックされたままになります。';
+      'root 化や脱獄をした端末、または安全でない設定の端末では KeePassGo を使用できません。データベース保護のため、アプリはロックされたままになります。';
 
   @override
   String get entryIcon => 'アイコン';

@@ -26,7 +26,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsLanguageSystem => 'زبان سیستم';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'خانه';
@@ -615,18 +615,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsAutofill => 'تکمیل خودکار';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile سرویس تکمیل خودکار است';
+  String get settingsAutofillOn => 'KeePassGo سرویس تکمیل خودکار است';
 
   @override
   String get settingsAutofillOff =>
-      'برای انتخاب KeePassMobile در تنظیمات سیستم ضربه بزنید';
+      'برای انتخاب KeePassGo در تنظیمات سیستم ضربه بزنید';
 
   @override
   String get autofillChooseDatabase => 'انتخاب پایگاه داده';
 
   @override
   String get autofillNoRecentFiles =>
-      'پایگاه دادهٔ اخیری وجود ندارد. ابتدا پایگاه داده را در KeePassMobile باز کنید.';
+      'پایگاه دادهٔ اخیری وجود ندارد. ابتدا پایگاه داده را در KeePassGo باز کنید.';
 
   @override
   String get autofillClose => 'بستن';
@@ -976,7 +976,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile روی دستگاه‌های روت‌شده، جیل‌بریک‌شده یا دارای تنظیمات ناامن قابل استفاده نیست. برنامه برای محافظت از پایگاه‌های دادهٔ شما قفل می‌ماند.';
+      'KeePassGo روی دستگاه‌های روت‌شده، جیل‌بریک‌شده یا دارای تنظیمات ناامن قابل استفاده نیست. برنامه برای محافظت از پایگاه‌های دادهٔ شما قفل می‌ماند.';
 
   @override
   String get entryIcon => 'آیکون';

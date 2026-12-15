@@ -468,7 +468,7 @@ class SettingsView extends ConsumerWidget {
                     registerBundledLicenses();
                     showLicensePage(
                       context: context,
-                      applicationName: 'KeePassMobile',
+                      applicationName: 'KeePassGo',
                       useRootNavigator: true,
                     );
                   },

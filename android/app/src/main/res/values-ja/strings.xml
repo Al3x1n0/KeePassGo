@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="autofill_unlock">KeePassMobile のロックを解除</string>
+    <string name="autofill_unlock">KeePassGo のロックを解除</string>
 </resources>

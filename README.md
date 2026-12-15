@@ -1,4 +1,4 @@
-# KeePassMobile
+# KeePassGo
 
 [English](#lang-en) | [Italiano](#lang-it) | [Bahasa Indonesia](#lang-id) | [Deutsch](#lang-de) | [Español](#lang-es) | [Français](#lang-fr) | [Polski](#lang-pl) | [Português](#lang-pt) | [Türkçe](#lang-tr) | [Tiếng Việt](#lang-vi) | [Русский](#lang-ru) | [اردو](#lang-ur) | [العربية](#lang-ar) | [فارسی](#lang-fa) | [मराठी](#lang-mr) | [हिन्दी](#lang-hi) | [বাংলা](#lang-bn) | [简体中文](#lang-zh) | [繁體中文](#lang-zh-Hant) | [日本語](#lang-ja) | [한국어](#lang-ko)
 
@@ -6,7 +6,7 @@
 
 ## English
 
-KeePassMobile is a password manager for KeePass databases, built with Flutter,
+KeePassGo is a password manager for KeePass databases, built with Flutter,
 with a redesigned interface and integrated tools to generate, organize and check
 your credentials.
 
@@ -109,16 +109,16 @@ builds. Builds using this flag are not intended for distribution.
 
 The project grew out of work on [Keepass2Android](https://github.com/PhilippC/keepass2android),
 by Philipp Crocoll and contributors, from which parts of the code and behavior
-are derived. KeePassMobile builds on that foundation with a redesigned interface
+are derived. KeePassGo builds on that foundation with a redesigned interface
 and features of its own.
 
-KeePassMobile is not affiliated with KeePass or Keepass2Android.
+KeePassGo is not affiliated with KeePass or Keepass2Android.
 
 ### Support the project
 
-KeePassMobile is free and open source, with no ads or trackers. If you enjoy the app and find it useful, you can support its ongoing development—and help bring it to iOS—with a voluntary donation.
+KeePassGo is free and open source, with no ads or trackers. If you enjoy the app and find it useful, you can support its ongoing development—and help bring it to iOS—with a voluntary donation.
 
-[![Support KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Support KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### License
 
@@ -131,7 +131,7 @@ KeePassMobile is free and open source, with no ads or trackers. If you enjoy the
 
 ## Italiano
 
-KeePassMobile è un gestore di password per database KeePass, sviluppato in Flutter,
+KeePassGo è un gestore di password per database KeePass, sviluppato in Flutter,
 con un’interfaccia rinnovata e strumenti integrati per generare, organizzare e
 controllare le proprie credenziali.
 
@@ -235,16 +235,16 @@ con questo flag non sono destinate alla distribuzione.
 
 Il progetto nasce dal lavoro su [Keepass2Android](https://github.com/PhilippC/keepass2android),
 di Philipp Crocoll e contributori, da cui derivano parte del codice e dei
-comportamenti. KeePassMobile ne prosegue lo sviluppo con un’interfaccia
+comportamenti. KeePassGo ne prosegue lo sviluppo con un’interfaccia
 riprogettata e funzionalità proprie.
 
-KeePassMobile non è affiliato a KeePass né a Keepass2Android.
+KeePassGo non è affiliato a KeePass né a Keepass2Android.
 
 ### Sostieni il progetto
 
-KeePassMobile è gratuito e open source, senza pubblicità né tracciamento. Se ti piace l’app e apprezzi il lavoro svolto, puoi sostenere lo sviluppo continuo — e contribuire alla pubblicazione su iOS — con una donazione volontaria.
+KeePassGo è gratuito e open source, senza pubblicità né tracciamento. Se ti piace l’app e apprezzi il lavoro svolto, puoi sostenere lo sviluppo continuo — e contribuire alla pubblicazione su iOS — con una donazione volontaria.
 
-[![Sostieni KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Sostieni KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licenza
 
@@ -257,7 +257,7 @@ KeePassMobile è gratuito e open source, senza pubblicità né tracciamento. Se 
 
 ## Bahasa Indonesia
 
-KeePassMobile adalah pengelola kata sandi untuk database KeePass, yang dikembangkan di Flutter, dengan antarmuka yang diperbarui dan alat terintegrasi untuk menghasilkan, mengatur, dan mengontrol kredensial Anda.
+KeePassGo adalah pengelola kata sandi untuk database KeePass, yang dikembangkan di Flutter, dengan antarmuka yang diperbarui dan alat terintegrasi untuk menghasilkan, mengatur, dan mengontrol kredensial Anda.
 
 Data Anda tetap berada dalam basis data KDBX terenkripsi, kompatibel dengan KeePass, KeePassXC, dan Keepass2Android. Anda dapat bekerja dengan file lokal atau terhubung ke server WebDAV atau SFTP, dengan ketersediaan dan sinkronisasi offline.
 
@@ -330,15 +330,15 @@ Untuk pengujian pada perangkat pengembangan, `--dart-define=KPM_DEVICE_TEST=true
 
 ### Asal dan kredit
 
-Proyek ini lahir dari pengerjaan [Keepass2Android](https://github.com/PhilippC/keepass2android), oleh Philipp Crocoll dan kontributor, yang merupakan sumber dari bagian kode dan perilaku. KeePassMobile melanjutkan pengembangannya dengan antarmuka yang didesain ulang dan fitur-fiturnya sendiri.
+Proyek ini lahir dari pengerjaan [Keepass2Android](https://github.com/PhilippC/keepass2android), oleh Philipp Crocoll dan kontributor, yang merupakan sumber dari bagian kode dan perilaku. KeePassGo melanjutkan pengembangannya dengan antarmuka yang didesain ulang dan fitur-fiturnya sendiri.
 
-KeePassMobile tidak berafiliasi dengan KeePass atau Keepass2Android.
+KeePassGo tidak berafiliasi dengan KeePass atau Keepass2Android.
 
 ### Dukung proyek ini
 
-KeePassMobile gratis dan sumber terbuka, tanpa iklan maupun pelacak. Jika Anda menyukai aplikasi ini dan merasa terbantu, Anda dapat mendukung pengembangannya—serta membantu menghadirkan versi iOS—melalui donasi sukarela.
+KeePassGo gratis dan sumber terbuka, tanpa iklan maupun pelacak. Jika Anda menyukai aplikasi ini dan merasa terbantu, Anda dapat mendukung pengembangannya—serta membantu menghadirkan versi iOS—melalui donasi sukarela.
 
-[![Dukung KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Dukung KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Lisensi
 
@@ -350,7 +350,7 @@ KeePassMobile gratis dan sumber terbuka, tanpa iklan maupun pelacak. Jika Anda m
 
 ## Deutsch
 
-KeePassMobile ist ein in Flutter entwickelter Passwort-Manager für KeePass-Datenbanken mit einer erneuerten Benutzeroberfläche und integrierten Tools zum Generieren, Organisieren und Steuern Ihrer Anmeldeinformationen.
+KeePassGo ist ein in Flutter entwickelter Passwort-Manager für KeePass-Datenbanken mit einer erneuerten Benutzeroberfläche und integrierten Tools zum Generieren, Organisieren und Steuern Ihrer Anmeldeinformationen.
 
 Ihre Daten bleiben in einer verschlüsselten KDBX-Datenbank, kompatibel mit KeePass, KeePassXC und Keepass2Android. Sie können mit lokalen Dateien arbeiten oder eine Verbindung zu Ihrem WebDAV- oder SFTP-Server herstellen, mit Offline-Verfügbarkeit und Synchronisierung.
 
@@ -423,15 +423,15 @@ Zum Testen auf Entwicklungsgeräten ist `--dart-define=KPM_DEVICE_TEST=true` ver
 
 ### Ursprünge und Credits
 
-Das Projekt entstand aus der Arbeit von [Philipp Crocoll](https://github.com/PhilippC/keepass2android) und Mitwirkenden an Philipp Crocoll, von der ein Teil des Codes und der Verhaltensweisen abgeleitet ist. KeePassMobile setzt seine Entwicklung mit einer neu gestalteten Benutzeroberfläche und eigenen Funktionen fort.
+Das Projekt entstand aus der Arbeit von [Philipp Crocoll](https://github.com/PhilippC/keepass2android) und Mitwirkenden an Philipp Crocoll, von der ein Teil des Codes und der Verhaltensweisen abgeleitet ist. KeePassGo setzt seine Entwicklung mit einer neu gestalteten Benutzeroberfläche und eigenen Funktionen fort.
 
-KeePassMobile ist nicht mit KeePass oder Keepass2Android verbunden.
+KeePassGo ist nicht mit KeePass oder Keepass2Android verbunden.
 
 ### Projekt unterstützen
 
-KeePassMobile ist kostenlos und Open Source, ohne Werbung und ohne Tracker. Wenn dir die App gefällt und nützlich ist, kannst du die Weiterentwicklung – und die Veröffentlichung für iOS – mit einer freiwilligen Spende unterstützen.
+KeePassGo ist kostenlos und Open Source, ohne Werbung und ohne Tracker. Wenn dir die App gefällt und nützlich ist, kannst du die Weiterentwicklung – und die Veröffentlichung für iOS – mit einer freiwilligen Spende unterstützen.
 
-[![KeePassMobile unterstützen](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo unterstützen](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Lizenz
 
@@ -443,7 +443,7 @@ KeePassMobile ist kostenlos und Open Source, ohne Werbung und ohne Tracker. Wenn
 
 ## Español
 
-KeePassMobile es un administrador de contraseñas para bases de datos KeePass, desarrollado en Flutter, con una interfaz renovada y herramientas integradas para generar, organizar y controlar tus credenciales.
+KeePassGo es un administrador de contraseñas para bases de datos KeePass, desarrollado en Flutter, con una interfaz renovada y herramientas integradas para generar, organizar y controlar tus credenciales.
 
 Tus datos permanecen en una base de datos cifrada KDBX, compatible con KeePass, KeePassXC y Keepass2Android. Puedes trabajar con archivos locales o conectarte a tu servidor WebDAV o SFTP, con disponibilidad y sincronización sin conexión.
 
@@ -516,15 +516,15 @@ Para realizar pruebas en dispositivos de desarrollo, `--dart-define=KPM_DEVICE_T
 
 ### Orígenes y créditos
 
-El proyecto nació del trabajo en [Keepass2Android](https://github.com/PhilippC/keepass2android), de Philipp Crocoll y colaboradores, del cual se deriva parte del código y los comportamientos. KeePassMobile continúa su desarrollo con una interfaz rediseñada y características propias.
+El proyecto nació del trabajo en [Keepass2Android](https://github.com/PhilippC/keepass2android), de Philipp Crocoll y colaboradores, del cual se deriva parte del código y los comportamientos. KeePassGo continúa su desarrollo con una interfaz rediseñada y características propias.
 
-KeePassMobile no está afiliado a KeePass ni a Keepass2Android.
+KeePassGo no está afiliado a KeePass ni a Keepass2Android.
 
 ### Apoya el proyecto
 
-KeePassMobile es gratuito y de código abierto, sin anuncios ni rastreadores. Si te gusta la aplicación y te resulta útil, puedes apoyar su desarrollo continuo —y ayudar a llevarla a iOS— con una donación voluntaria.
+KeePassGo es gratuito y de código abierto, sin anuncios ni rastreadores. Si te gusta la aplicación y te resulta útil, puedes apoyar su desarrollo continuo —y ayudar a llevarla a iOS— con una donación voluntaria.
 
-[![Apoyar a KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Apoyar a KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licencia
 
@@ -536,7 +536,7 @@ KeePassMobile es gratuito y de código abierto, sin anuncios ni rastreadores. Si
 
 ## Français
 
-KeePassMobile est un gestionnaire de mots de passe pour les bases de données KeePass, développé dans Flutter, avec une interface renouvelée et des outils intégrés pour générer, organiser et contrôler vos informations d'identification.
+KeePassGo est un gestionnaire de mots de passe pour les bases de données KeePass, développé dans Flutter, avec une interface renouvelée et des outils intégrés pour générer, organiser et contrôler vos informations d'identification.
 
 Vos données restent dans une base de données cryptée KDBX, compatible avec KeePass, KeePassXC et Keepass2Android. Vous pouvez travailler avec des fichiers locaux ou vous connecter à votre serveur WebDAV ou SFTP, avec disponibilité et synchronisation hors ligne.
 
@@ -609,15 +609,15 @@ Pour les tests sur les appareils de développement, `--dart-define=KPM_DEVICE_TE
 
 ### Origines et crédits
 
-Le projet est né du travail sur [Keepass2Android](https://github.com/PhilippC/keepass2android), par Philipp Crocoll et des contributeurs, dont sont dérivées une partie du code et des comportements. KeePassMobile poursuit son développement avec une interface repensée et ses propres fonctionnalités.
+Le projet est né du travail sur [Keepass2Android](https://github.com/PhilippC/keepass2android), par Philipp Crocoll et des contributeurs, dont sont dérivées une partie du code et des comportements. KeePassGo poursuit son développement avec une interface repensée et ses propres fonctionnalités.
 
-KeePassMobile n'est pas affilié à KeePass ou Keepass2Android.
+KeePassGo n'est pas affilié à KeePass ou Keepass2Android.
 
 ### Soutenir le projet
 
-KeePassMobile est gratuit et open source, sans publicité ni suivi. Si vous appréciez l’application et qu’elle vous est utile, vous pouvez soutenir son développement — et contribuer à sa publication sur iOS — par un don volontaire.
+KeePassGo est gratuit et open source, sans publicité ni suivi. Si vous appréciez l’application et qu’elle vous est utile, vous pouvez soutenir son développement — et contribuer à sa publication sur iOS — par un don volontaire.
 
-[![Soutenir KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Soutenir KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licence
 
@@ -629,7 +629,7 @@ KeePassMobile est gratuit et open source, sans publicité ni suivi. Si vous appr
 
 ## Polski
 
-KeePassMobile to menedżer haseł do baz danych KeePass, opracowany w Flutter, z odnowionym interfejsem i zintegrowanymi narzędziami do generowania, organizowania i kontrolowania Twoich danych uwierzytelniających.
+KeePassGo to menedżer haseł do baz danych KeePass, opracowany w Flutter, z odnowionym interfejsem i zintegrowanymi narzędziami do generowania, organizowania i kontrolowania Twoich danych uwierzytelniających.
 
 Twoje dane pozostają w zaszyfrowanej bazie danych KDBX, kompatybilnej z KeePass, KeePassXC i Keepass2Android. Możesz pracować z plikami lokalnymi lub łączyć się z serwerem WebDAV lub SFTP, zapewniając dostępność i synchronizację w trybie offline.
 
@@ -702,15 +702,15 @@ Do testowania na urządzeniach programistycznych dostępna jest opcja `--dart-de
 
 ### Pochodzenie i autorzy
 
-Projekt powstał w wyniku pracy [Keepass2Android](https://github.com/PhilippC/keepass2android) przez Philipp Crocoll i współpracowników, z której wywodzi się część kodu i zachowania. KeePassMobile kontynuuje rozwój dzięki przeprojektowanemu interfejsowi i własnym funkcjom.
+Projekt powstał w wyniku pracy [Keepass2Android](https://github.com/PhilippC/keepass2android) przez Philipp Crocoll i współpracowników, z której wywodzi się część kodu i zachowania. KeePassGo kontynuuje rozwój dzięki przeprojektowanemu interfejsowi i własnym funkcjom.
 
-KeePassMobile nie jest powiązany z KeePass ani Keepass2Android.
+KeePassGo nie jest powiązany z KeePass ani Keepass2Android.
 
 ### Wesprzyj projekt
 
-KeePassMobile jest darmowy i otwartoźródłowy, bez reklam i śledzenia. Jeśli aplikacja Ci się podoba i jest pomocna, możesz wesprzeć jej dalszy rozwój — oraz pomóc w wydaniu wersji na iOS — dobrowolną darowizną.
+KeePassGo jest darmowy i otwartoźródłowy, bez reklam i śledzenia. Jeśli aplikacja Ci się podoba i jest pomocna, możesz wesprzeć jej dalszy rozwój — oraz pomóc w wydaniu wersji na iOS — dobrowolną darowizną.
 
-[![Wesprzyj KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Wesprzyj KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licencja
 
@@ -722,7 +722,7 @@ KeePassMobile jest darmowy i otwartoźródłowy, bez reklam i śledzenia. Jeśli
 
 ## Português
 
-KeePassMobile é um gerenciador de senhas para bancos de dados KeePass, desenvolvido em Flutter, com interface renovada e ferramentas integradas para gerar, organizar e controlar suas credenciais.
+KeePassGo é um gerenciador de senhas para bancos de dados KeePass, desenvolvido em Flutter, com interface renovada e ferramentas integradas para gerar, organizar e controlar suas credenciais.
 
 Seus dados permanecem em um banco de dados KDBX criptografado, compatível com KeePass, KeePassXC e Keepass2Android. Você pode trabalhar com arquivos locais ou conectar-se ao seu servidor WebDAV ou SFTP, com disponibilidade e sincronização offline.
 
@@ -795,15 +795,15 @@ Para testes em dispositivos de desenvolvimento, `--dart-define=KPM_DEVICE_TEST=t
 
 ### Origens e créditos
 
-O projeto nasceu do trabalho em [Keepass2Android](https://github.com/PhilippC/keepass2android), de Philipp Crocoll e colaboradores, dos quais parte do código e dos comportamentos são derivados. KeePassMobile continua seu desenvolvimento com uma interface redesenhada e recursos próprios.
+O projeto nasceu do trabalho em [Keepass2Android](https://github.com/PhilippC/keepass2android), de Philipp Crocoll e colaboradores, dos quais parte do código e dos comportamentos são derivados. KeePassGo continua seu desenvolvimento com uma interface redesenhada e recursos próprios.
 
-KeePassMobile não é afiliado ao KeePass ou Keepass2Android.
+KeePassGo não é afiliado ao KeePass ou Keepass2Android.
 
 ### Apoie o projeto
 
-O KeePassMobile é gratuito e de código aberto, sem anúncios nem rastreadores. Se você gosta do aplicativo e o considera útil, pode apoiar seu desenvolvimento contínuo — e ajudar a levá-lo ao iOS — com uma doação voluntária.
+O KeePassGo é gratuito e de código aberto, sem anúncios nem rastreadores. Se você gosta do aplicativo e o considera útil, pode apoiar seu desenvolvimento contínuo — e ajudar a levá-lo ao iOS — com uma doação voluntária.
 
-[![Apoiar o KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Apoiar o KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Licença
 
@@ -815,7 +815,7 @@ O KeePassMobile é gratuito e de código aberto, sem anúncios nem rastreadores.
 
 ## Türkçe
 
-KeePassMobile, Flutter'da geliştirilmiş, kimlik bilgilerinizi oluşturmak, düzenlemek ve kontrol etmek için yenilenmiş bir arayüze ve entegre araçlara sahip, KeePass veritabanları için bir şifre yöneticisidir.
+KeePassGo, Flutter'da geliştirilmiş, kimlik bilgilerinizi oluşturmak, düzenlemek ve kontrol etmek için yenilenmiş bir arayüze ve entegre araçlara sahip, KeePass veritabanları için bir şifre yöneticisidir.
 
 Verileriniz, KeePass, KeePassXC ve Keepass2Android ile uyumlu, şifrelenmiş bir KDBX veritabanında kalır. Çevrimdışı kullanılabilirlik ve senkronizasyonla yerel dosyalarla çalışabilir veya WebDAV ya da SFTP sunucunuza bağlanabilirsiniz.
 
@@ -888,15 +888,15 @@ Geliştirme cihazlarında test yapmak için `--dart-define=KPM_DEVICE_TEST=true`
 
 ### Kökenler ve katkılar
 
-Proje, kodun ve davranışların türetildiği [Philipp Crocoll](https://github.com/PhilippC/keepass2android) ve katkıda bulunanların Philipp Crocoll üzerinde yaptığı çalışmadan doğdu. KeePassMobile, yeniden tasarlanan arayüzü ve kendine has özellikleriyle gelişimini sürdürüyor.
+Proje, kodun ve davranışların türetildiği [Philipp Crocoll](https://github.com/PhilippC/keepass2android) ve katkıda bulunanların Philipp Crocoll üzerinde yaptığı çalışmadan doğdu. KeePassGo, yeniden tasarlanan arayüzü ve kendine has özellikleriyle gelişimini sürdürüyor.
 
-KeePassMobile'ın KeePass veya Keepass2Android ile bağlantısı yoktur.
+KeePassGo'ın KeePass veya Keepass2Android ile bağlantısı yoktur.
 
 ### Projeyi destekleyin
 
-KeePassMobile ücretsiz ve açık kaynaklıdır; reklam veya izleyici içermez. Uygulamayı beğeniyor ve faydalı buluyorsanız, gönüllü bir bağışla geliştirme sürecine ve iOS sürümünün yayınlanmasına katkıda bulunabilirsiniz.
+KeePassGo ücretsiz ve açık kaynaklıdır; reklam veya izleyici içermez. Uygulamayı beğeniyor ve faydalı buluyorsanız, gönüllü bir bağışla geliştirme sürecine ve iOS sürümünün yayınlanmasına katkıda bulunabilirsiniz.
 
-[![KeePassMobile’ı destekle](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo’ı destekle](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Lisans
 
@@ -908,7 +908,7 @@ KeePassMobile ücretsiz ve açık kaynaklıdır; reklam veya izleyici içermez. 
 
 ## Tiếng Việt
 
-KeePassMobile là trình quản lý mật khẩu cho cơ sở dữ liệu KeePass, được phát triển trong Flutter, với giao diện được đổi mới và các công cụ tích hợp để tạo, sắp xếp và kiểm soát thông tin xác thực của bạn.
+KeePassGo là trình quản lý mật khẩu cho cơ sở dữ liệu KeePass, được phát triển trong Flutter, với giao diện được đổi mới và các công cụ tích hợp để tạo, sắp xếp và kiểm soát thông tin xác thực của bạn.
 
 Dữ liệu của bạn vẫn nằm trong cơ sở dữ liệu KDBX được mã hóa, tương thích với KeePass, KeePassXC và Keepass2Android. Bạn có thể làm việc với các tệp cục bộ hoặc kết nối với máy chủ WebDAV hoặc SFTP của mình với tính khả dụng và đồng bộ hóa ngoại tuyến.
 
@@ -981,15 +981,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### Nguồn gốc và tín dụng
 
-Dự án ra đời từ công việc trên [Keepass2Android](https://github.com/PhilippC/keepass2android), bởi Philipp Crocoll và những người đóng góp, từ đó bắt nguồn một phần của mã và hành vi. KeePassMobile tiếp tục phát triển với giao diện được thiết kế lại và các tính năng riêng.
+Dự án ra đời từ công việc trên [Keepass2Android](https://github.com/PhilippC/keepass2android), bởi Philipp Crocoll và những người đóng góp, từ đó bắt nguồn một phần của mã và hành vi. KeePassGo tiếp tục phát triển với giao diện được thiết kế lại và các tính năng riêng.
 
-KeePassMobile không liên kết với KeePass hoặc Keepass2Android.
+KeePassGo không liên kết với KeePass hoặc Keepass2Android.
 
 ### Ủng hộ dự án
 
-KeePassMobile hoàn toàn miễn phí và mã nguồn mở, không quảng cáo và không theo dõi. Nếu bạn thích ứng dụng này và thấy hữu ích, bạn có thể đóng góp tự nguyện để hỗ trợ quá trình phát triển và sớm phát hành phiên bản iOS.
+KeePassGo hoàn toàn miễn phí và mã nguồn mở, không quảng cáo và không theo dõi. Nếu bạn thích ứng dụng này và thấy hữu ích, bạn có thể đóng góp tự nguyện để hỗ trợ quá trình phát triển và sớm phát hành phiên bản iOS.
 
-[![Ủng hộ KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Ủng hộ KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Giấy phép
 
@@ -1001,7 +1001,7 @@ KeePassMobile hoàn toàn miễn phí và mã nguồn mở, không quảng cáo 
 
 ## Русский
 
-KeePassMobile — это менеджер паролей для баз данных KeePass, разработанный на Flutter, с обновленным интерфейсом и интегрированными инструментами для создания, организации и контроля ваших учетных данных.
+KeePassGo — это менеджер паролей для баз данных KeePass, разработанный на Flutter, с обновленным интерфейсом и интегрированными инструментами для создания, организации и контроля ваших учетных данных.
 
 Ваши данные остаются в зашифрованной базе данных KDBX, совместимой с KeePass, KeePassXC и Keepass2Android. Вы можете работать с локальными файлами или подключаться к серверу WebDAV или SFTP с автономной доступностью и синхронизацией.
 
@@ -1074,15 +1074,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### Происхождение и авторы
 
-Проект родился в результате работы над [Keepass2Android](https://github.com/PhilippC/keepass2android) Philipp Crocoll и его участниками, от которых взята часть кода и поведения. KeePassMobile продолжает развитие, предлагая обновленный интерфейс и собственные функции.
+Проект родился в результате работы над [Keepass2Android](https://github.com/PhilippC/keepass2android) Philipp Crocoll и его участниками, от которых взята часть кода и поведения. KeePassGo продолжает развитие, предлагая обновленный интерфейс и собственные функции.
 
-KeePassMobile не связан с KeePass или Keepass2Android.
+KeePassGo не связан с KeePass или Keepass2Android.
 
 ### Поддержать проект
 
-KeePassMobile бесплатен и имеет открытый исходный код — без рекламы и трекеров. Если приложение вам нравится и приносит пользу, вы можете поддержать его дальнейшую разработку и выход версии для iOS добровольным пожертвованием.
+KeePassGo бесплатен и имеет открытый исходный код — без рекламы и трекеров. Если приложение вам нравится и приносит пользу, вы можете поддержать его дальнейшую разработку и выход версии для iOS добровольным пожертвованием.
 
-[![Поддержать KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![Поддержать KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### Лицензия
 
@@ -1096,7 +1096,7 @@ KeePassMobile бесплатен и имеет открытый исходный
 
 <div dir="rtl" lang="ur">
 
-KeePassMobile KeePass ڈیٹابیسز کے لیے ایک پاس ورڈ مینیجر ہے، جو Flutter میں تیار کیا گیا ہے، جس میں ایک تجدید شدہ انٹرفیس اور مربوط ٹولز ہیں تاکہ آپ کی اسناد کو تخلیق، منظم اور کنٹرول کیا جا سکے۔
+KeePassGo KeePass ڈیٹابیسز کے لیے ایک پاس ورڈ مینیجر ہے، جو Flutter میں تیار کیا گیا ہے، جس میں ایک تجدید شدہ انٹرفیس اور مربوط ٹولز ہیں تاکہ آپ کی اسناد کو تخلیق، منظم اور کنٹرول کیا جا سکے۔
 
 آپ کا ڈیٹا ایک خفیہ کردہ KDBX ڈیٹا بیس میں رہتا ہے، جو KeePass، KeePassXC اور Keepass2Android کے ساتھ مطابقت رکھتا ہے۔ آپ مقامی فائلوں کے ساتھ کام کر سکتے ہیں یا اپنے WebDAV یا SFTP سرور سے منسلک ہو سکتے ہیں، آف لائن دستیابی اور مطابقت پذیری کے ساتھ۔
 
@@ -1169,15 +1169,15 @@ iOS کے لیے اپنی ڈیولپمنٹ ٹیم کو Xcode (`ios/Runner.xcworks
 
 ### اصل اور کریڈٹ
 
-یہ پروجیکٹ [Keepass2Android](https://github.com/PhilippC/keepass2android) پر Philipp Crocoll اور تعاون کنندگان کے کام سے پیدا ہوا تھا، جس سے کوڈ اور طرز عمل کا حصہ اخذ کیا گیا ہے۔ KeePassMobile ایک نئے ڈیزائن کردہ انٹرفیس اور اپنی خصوصیات کے ساتھ اپنی ترقی جاری رکھے ہوئے ہے۔
+یہ پروجیکٹ [Keepass2Android](https://github.com/PhilippC/keepass2android) پر Philipp Crocoll اور تعاون کنندگان کے کام سے پیدا ہوا تھا، جس سے کوڈ اور طرز عمل کا حصہ اخذ کیا گیا ہے۔ KeePassGo ایک نئے ڈیزائن کردہ انٹرفیس اور اپنی خصوصیات کے ساتھ اپنی ترقی جاری رکھے ہوئے ہے۔
 
-KeePassMobile KeePass یا Keepass2Android سے وابستہ نہیں ہے۔
+KeePassGo KeePass یا Keepass2Android سے وابستہ نہیں ہے۔
 
 ### منصوبے کی حمایت کریں
 
-KeePassMobile مفت اور اوپن سورس ہے، بغیر کسی اشتہار یا ٹریکر کے۔ اگر آپ کو یہ ایپ پسند ہے اور مفید لگتی ہے، تو آپ رضاکارانہ عطیہ دے کر اس کی مسلسل ترقی اور iOS پر اشاعت میں مدد کر سکتے ہیں۔
+KeePassGo مفت اور اوپن سورس ہے، بغیر کسی اشتہار یا ٹریکر کے۔ اگر آپ کو یہ ایپ پسند ہے اور مفید لگتی ہے، تو آپ رضاکارانہ عطیہ دے کر اس کی مسلسل ترقی اور iOS پر اشاعت میں مدد کر سکتے ہیں۔
 
-[![KeePassMobile کی حمایت کریں](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo کی حمایت کریں](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### لائسنس
 
@@ -1193,7 +1193,7 @@ KeePassMobile مفت اور اوپن سورس ہے، بغیر کسی اشتہا�
 
 <div dir="rtl" lang="ar">
 
-KeePassMobile هو مدير كلمات مرور لقواعد بيانات KeePass، تم تطويره في Flutter، مع واجهة متجددة وأدوات متكاملة لإنشاء بيانات الاعتماد الخاصة بك وتنظيمها والتحكم فيها.
+KeePassGo هو مدير كلمات مرور لقواعد بيانات KeePass، تم تطويره في Flutter، مع واجهة متجددة وأدوات متكاملة لإنشاء بيانات الاعتماد الخاصة بك وتنظيمها والتحكم فيها.
 
 تظل بياناتك في قاعدة بيانات مشفرة KDBX، متوافقة مع KeePass، وKeePassXC، وKepass2Android. يمكنك العمل مع الملفات المحلية أو الاتصال بخادم WebDAV أو خادم SFTP، مع توفر المزامنة دون اتصال بالإنترنت.
 
@@ -1266,15 +1266,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### الأصول والاعتمادات
 
-نشأ المشروع من العمل على [Keepass2Android](https://github.com/PhilippC/keepass2android)، بواسطة Philipp Crocoll والمساهمين، والذي تم اشتقاق جزء من التعليمات البرمجية والسلوكيات منه. يواصل KeePassMobile تطويره من خلال واجهة مُعاد تصميمها وميزاته الخاصة.
+نشأ المشروع من العمل على [Keepass2Android](https://github.com/PhilippC/keepass2android)، بواسطة Philipp Crocoll والمساهمين، والذي تم اشتقاق جزء من التعليمات البرمجية والسلوكيات منه. يواصل KeePassGo تطويره من خلال واجهة مُعاد تصميمها وميزاته الخاصة.
 
-لا ينتمي KeePassMobile إلى KeePass أو Keepass2Android.
+لا ينتمي KeePassGo إلى KeePass أو Keepass2Android.
 
 ### ادعم المشروع
 
-تطبيق KeePassMobile مجاني ومفتوح المصدر، خالٍ من الإعلانات وأدوات التتبع. إذا أعجبك التطبيق ووجدته مفيدًا، يمكنك دعم تطويره المستمر والمساعدة في إتاحة نسخة iOS عبر تبرع طوعي.
+تطبيق KeePassGo مجاني ومفتوح المصدر، خالٍ من الإعلانات وأدوات التتبع. إذا أعجبك التطبيق ووجدته مفيدًا، يمكنك دعم تطويره المستمر والمساعدة في إتاحة نسخة iOS عبر تبرع طوعي.
 
-[![ادعم KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![ادعم KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### الترخيص
 
@@ -1290,7 +1290,7 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 <div dir="rtl" lang="fa">
 
-KeePassMobile یک مدیر رمز عبور برای پایگاه های داده KeePass است که در Flutter توسعه یافته است، با یک رابط جدید و ابزارهای یکپارچه برای تولید، سازماندهی و کنترل اعتبار شما.
+KeePassGo یک مدیر رمز عبور برای پایگاه های داده KeePass است که در Flutter توسعه یافته است، با یک رابط جدید و ابزارهای یکپارچه برای تولید، سازماندهی و کنترل اعتبار شما.
 
 داده های شما در پایگاه داده KDBX رمزگذاری شده، سازگار با KeePass، KeePassXC و Keepass2Android باقی می مانند. می‌توانید با فایل‌های محلی کار کنید یا به سرور WebDAV یا SFTP خود، با در دسترس بودن و همگام‌سازی آفلاین، متصل شوید.
 
@@ -1363,15 +1363,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### منشاء و اعتبار
 
-این پروژه از کار بر روی [Keepass2Android](https://github.com/PhilippC/keepass2android) توسط Philipp Crocoll و مشارکت‌کنندگان، کد و بخشی از آن مشتق شده است. KeePassMobile توسعه خود را با یک رابط طراحی مجدد و ویژگی های خاص خود ادامه می دهد.
+این پروژه از کار بر روی [Keepass2Android](https://github.com/PhilippC/keepass2android) توسط Philipp Crocoll و مشارکت‌کنندگان، کد و بخشی از آن مشتق شده است. KeePassGo توسعه خود را با یک رابط طراحی مجدد و ویژگی های خاص خود ادامه می دهد.
 
-KeePassMobile به KeePass یا Keepass2Android وابسته نیست.
+KeePassGo به KeePass یا Keepass2Android وابسته نیست.
 
 ### حمایت از پروژه
 
-KeePassMobile رایگان و متن‌باز است و هیچ تبلیغ یا ردیابی ندارد. اگر از برنامه خوشتان می‌آید و برایتان مفید است، می‌توانید با یک کمک مالی داوطلبانه از ادامه توسعه و انتشار نسخه iOS حمایت کنید.
+KeePassGo رایگان و متن‌باز است و هیچ تبلیغ یا ردیابی ندارد. اگر از برنامه خوشتان می‌آید و برایتان مفید است، می‌توانید با یک کمک مالی داوطلبانه از ادامه توسعه و انتشار نسخه iOS حمایت کنید.
 
-[![حمایت از KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![حمایت از KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### مجوز
 
@@ -1385,7 +1385,7 @@ KeePassMobile رایگان و متن‌باز است و هیچ تبلیغ یا �
 
 ## मराठी
 
-KeePassMobile हा KeePass डेटाबेससाठी पासवर्ड व्यवस्थापक आहे, जो फ्लटरमध्ये विकसित केला आहे, नूतनीकरण केलेल्या इंटरफेससह आणि तुमची क्रेडेन्शियल्स व्युत्पन्न, व्यवस्थापित आणि नियंत्रित करण्यासाठी एकात्मिक साधनांसह.
+KeePassGo हा KeePass डेटाबेससाठी पासवर्ड व्यवस्थापक आहे, जो फ्लटरमध्ये विकसित केला आहे, नूतनीकरण केलेल्या इंटरफेससह आणि तुमची क्रेडेन्शियल्स व्युत्पन्न, व्यवस्थापित आणि नियंत्रित करण्यासाठी एकात्मिक साधनांसह.
 
 तुमचा डेटा एनक्रिप्टेड KDBX डेटाबेसमध्ये राहतो, KeePass, KeePassXC आणि Keepass2Android शी सुसंगत. तुम्ही ऑफलाइन उपलब्धता आणि सिंक्रोनाइझेशनसह स्थानिक फाइल्ससह कार्य करू शकता किंवा तुमच्या WebDAV किंवा SFTP सर्व्हरशी कनेक्ट करू शकता.
 
@@ -1458,15 +1458,15 @@ iOS साठी Xcode (`ios/Runner.xcworkspace`) मध्ये तुमच�
 
 ### उत्पत्ति आणि क्रेडिट्स
 
-प्रोजेक्टचा जन्म [Keepass2Android](https://github.com/PhilippC/keepass2android) वरील Philipp Crocoll आणि योगदानकर्त्यांच्या कार्यातून झाला आहे, ज्यातून कोड आणि वर्तनाचा भाग घेतला जातो. KeePassMobile रीडिझाइन केलेल्या इंटरफेस आणि स्वतःच्या वैशिष्ट्यांसह त्याचा विकास सुरू ठेवतो.
+प्रोजेक्टचा जन्म [Keepass2Android](https://github.com/PhilippC/keepass2android) वरील Philipp Crocoll आणि योगदानकर्त्यांच्या कार्यातून झाला आहे, ज्यातून कोड आणि वर्तनाचा भाग घेतला जातो. KeePassGo रीडिझाइन केलेल्या इंटरफेस आणि स्वतःच्या वैशिष्ट्यांसह त्याचा विकास सुरू ठेवतो.
 
-KeePassMobile हे KeePass किंवा Keepass2Android शी संलग्न नाही.
+KeePassGo हे KeePass किंवा Keepass2Android शी संलग्न नाही.
 
 ### प्रकल्पाला पाठिंबा द्या
 
-KeePassMobile मोफत आणि मुक्त-स्रोत आहे, कोणत्याही जाहिराती किंवा ट्रॅकरशिवाय. जर तुम्हाला हे अॅप आवडले आणि उपयुक्त वाटले, तर तुम्ही ऐच्छिक देणगी देऊन त्याच्या पुढील विकासास आणि iOS आवृत्तीच्या प्रकाशनास मदत करू शकता.
+KeePassGo मोफत आणि मुक्त-स्रोत आहे, कोणत्याही जाहिराती किंवा ट्रॅकरशिवाय. जर तुम्हाला हे अॅप आवडले आणि उपयुक्त वाटले, तर तुम्ही ऐच्छिक देणगी देऊन त्याच्या पुढील विकासास आणि iOS आवृत्तीच्या प्रकाशनास मदत करू शकता.
 
-[![KeePassMobile ला पाठिंबा द्या](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo ला पाठिंबा द्या](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### परवाना
 
@@ -1478,7 +1478,7 @@ KeePassMobile मोफत आणि मुक्त-स्रोत आहे, 
 
 ## हिन्दी
 
-KeePassMobile, KeePass डेटाबेस के लिए एक पासवर्ड मैनेजर है, जिसे फ़्लटर में विकसित किया गया है, जिसमें आपके क्रेडेंशियल्स को उत्पन्न करने, व्यवस्थित करने और नियंत्रित करने के लिए एक नवीनीकृत इंटरफ़ेस और एकीकृत टूल हैं।
+KeePassGo, KeePass डेटाबेस के लिए एक पासवर्ड मैनेजर है, जिसे फ़्लटर में विकसित किया गया है, जिसमें आपके क्रेडेंशियल्स को उत्पन्न करने, व्यवस्थित करने और नियंत्रित करने के लिए एक नवीनीकृत इंटरफ़ेस और एकीकृत टूल हैं।
 
 आपका डेटा एक एन्क्रिप्टेड KDBX डेटाबेस में रहता है, जो KeePass, KeePassXC और Keepass2Android के साथ संगत है। आप स्थानीय फ़ाइलों के साथ काम कर सकते हैं या ऑफ़लाइन उपलब्धता और सिंक्रनाइज़ेशन के साथ अपने WebDAV या SFTP सर्वर से जुड़ सकते हैं।
 
@@ -1551,15 +1551,15 @@ iOS के लिए Xcode (`ios/Runner.xcworkspace`) में अपनी ड
 
 ### उत्पत्ति और श्रेय
 
-प्रोजेक्ट का जन्म [Keepass2Android](https://github.com/PhilippC/keepass2android) पर Philipp Crocoll और योगदानकर्ताओं के काम से हुआ, जिससे कोड और व्यवहार का हिस्सा प्राप्त होता है। KeePassMobile ने पुन: डिज़ाइन किए गए इंटरफ़ेस और अपनी सुविधाओं के साथ अपना विकास जारी रखा है।
+प्रोजेक्ट का जन्म [Keepass2Android](https://github.com/PhilippC/keepass2android) पर Philipp Crocoll और योगदानकर्ताओं के काम से हुआ, जिससे कोड और व्यवहार का हिस्सा प्राप्त होता है। KeePassGo ने पुन: डिज़ाइन किए गए इंटरफ़ेस और अपनी सुविधाओं के साथ अपना विकास जारी रखा है।
 
-KeePassMobile, KeePass या Keepass2Android से संबद्ध नहीं है।
+KeePassGo, KeePass या Keepass2Android से संबद्ध नहीं है।
 
 ### परियोजना का समर्थन करें
 
-KeePassMobile मुफ़्त और ओपन सोर्स है, बिना किसी विज्ञापन या ट्रैकर के। यदि आपको यह ऐप पसंद है और उपयोगी लगता है, तो आप स्वैच्छिक दान के माध्यम से इसके निरंतर विकास और iOS संस्करण को प्रकाशित करने में सहायता कर सकते हैं।
+KeePassGo मुफ़्त और ओपन सोर्स है, बिना किसी विज्ञापन या ट्रैकर के। यदि आपको यह ऐप पसंद है और उपयोगी लगता है, तो आप स्वैच्छिक दान के माध्यम से इसके निरंतर विकास और iOS संस्करण को प्रकाशित करने में सहायता कर सकते हैं।
 
-[![KeePassMobile का समर्थन करें](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo का समर्थन करें](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### लाइसेंस
 
@@ -1571,7 +1571,7 @@ KeePassMobile मुफ़्त और ओपन सोर्स है, बि
 
 ## বাংলা
 
-KeePassMobile হল KeePass ডাটাবেসের জন্য একটি পাসওয়ার্ড ম্যানেজার, যা ফ্লটারে তৈরি করা হয়েছে, একটি পুনর্নবীকরণ ইন্টারফেস এবং আপনার শংসাপত্রগুলি তৈরি, সংগঠিত এবং নিয়ন্ত্রণ করার জন্য সমন্বিত সরঞ্জামগুলির সাথে৷
+KeePassGo হল KeePass ডাটাবেসের জন্য একটি পাসওয়ার্ড ম্যানেজার, যা ফ্লটারে তৈরি করা হয়েছে, একটি পুনর্নবীকরণ ইন্টারফেস এবং আপনার শংসাপত্রগুলি তৈরি, সংগঠিত এবং নিয়ন্ত্রণ করার জন্য সমন্বিত সরঞ্জামগুলির সাথে৷
 
 আপনার ডেটা একটি এনক্রিপ্ট করা KDBX ডেটাবেসে থেকে যায়, KeePass, KeePassXC এবং Keepass2Android-এর সাথে সামঞ্জস্যপূর্ণ। আপনি স্থানীয় ফাইলগুলির সাথে কাজ করতে পারেন বা অফলাইন উপলব্ধতা এবং সিঙ্ক্রোনাইজেশন সহ আপনার WebDAV বা SFTP সার্ভারের সাথে সংযোগ করতে পারেন৷
 
@@ -1644,15 +1644,15 @@ iOS-এর জন্য Xcode (`ios/Runner.xcworkspace`) এ আপনার ড
 
 ### উৎস ও ক্রেডিট
 
-প্রকল্পটির জন্ম [Keepass2Android](https://github.com/PhilippC/keepass2android)-এ Philipp Crocoll এবং অবদানকারীদের কাজ থেকে, যেখান থেকে কোড এবং আচরণের অংশ নেওয়া হয়েছে। KeePassMobile একটি পুনঃডিজাইন করা ইন্টারফেস এবং এর নিজস্ব বৈশিষ্ট্য সহ তার বিকাশ অব্যাহত রাখে।
+প্রকল্পটির জন্ম [Keepass2Android](https://github.com/PhilippC/keepass2android)-এ Philipp Crocoll এবং অবদানকারীদের কাজ থেকে, যেখান থেকে কোড এবং আচরণের অংশ নেওয়া হয়েছে। KeePassGo একটি পুনঃডিজাইন করা ইন্টারফেস এবং এর নিজস্ব বৈশিষ্ট্য সহ তার বিকাশ অব্যাহত রাখে।
 
-KeePassMobile KeePass বা Keepass2Android এর সাথে অনুমোদিত নয়৷
+KeePassGo KeePass বা Keepass2Android এর সাথে অনুমোদিত নয়৷
 
 ### প্রকল্পটিকে সমর্থন করুন
 
-KeePassMobile বিনামূল্যে এবং ওপেন সোর্স, কোনো বিজ্ঞাপন বা ট্র্যাকার ছাড়াই। অ্যাপটি আপনার ভালো লাগলে এবং উপকারী মনে হলে, স্বেচ্ছায় অনুদানের মাধ্যমে এর ধারাবাহিক উন্নয়ন এবং iOS সংস্করণ প্রকাশে সহায়তা করতে পারেন।
+KeePassGo বিনামূল্যে এবং ওপেন সোর্স, কোনো বিজ্ঞাপন বা ট্র্যাকার ছাড়াই। অ্যাপটি আপনার ভালো লাগলে এবং উপকারী মনে হলে, স্বেচ্ছায় অনুদানের মাধ্যমে এর ধারাবাহিক উন্নয়ন এবং iOS সংস্করণ প্রকাশে সহায়তা করতে পারেন।
 
-[![KeePassMobile-কে সমর্থন করুন](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo-কে সমর্থন করুন](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### লাইসেন্স
 
@@ -1664,7 +1664,7 @@ KeePassMobile বিনামূল্যে এবং ওপেন সোর্
 
 ## 简体中文
 
-KeePassMobile 是一款适用于 KeePass 数据库的密码管理器，采用 Flutter 开发，具有更新的界面和集成工具来生成、组织和控制您的凭据。
+KeePassGo 是一款适用于 KeePass 数据库的密码管理器，采用 Flutter 开发，具有更新的界面和集成工具来生成、组织和控制您的凭据。
 
 您的数据保留在加密的 KDBX 数据库中，该数据库与 KeePass、KeePassXC 和 Keepass2Android 兼容。您可以使用本地文件或连接到 WebDAV 或 SFTP 服务器，并具有离线可用性和同步功能。
 
@@ -1737,15 +1737,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### 起源和来源
 
-该项目源于 [Philipp Crocoll](https://github.com/PhilippC/keepass2android) 和贡献者在 Philipp Crocoll 上的工作，部分代码和行为均源自该项目。 KeePassMobile 通过重新设计的界面和自己的功能继续发展。
+该项目源于 [Philipp Crocoll](https://github.com/PhilippC/keepass2android) 和贡献者在 Philipp Crocoll 上的工作，部分代码和行为均源自该项目。 KeePassGo 通过重新设计的界面和自己的功能继续发展。
 
-KeePassMobile 不隶属于 KeePass 或 Keepass2Android。
+KeePassGo 不隶属于 KeePass 或 Keepass2Android。
 
 ### 支持本项目
 
-KeePassMobile 免费且开源，没有任何广告或追踪器。如果您喜欢这款应用并觉得它有帮助，欢迎通过自愿捐赠支持其持续开发，并助力推出 iOS 版本。
+KeePassGo 免费且开源，没有任何广告或追踪器。如果您喜欢这款应用并觉得它有帮助，欢迎通过自愿捐赠支持其持续开发，并助力推出 iOS 版本。
 
-[![支持 KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![支持 KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### 许可证
 
@@ -1757,7 +1757,7 @@ KeePassMobile 免费且开源，没有任何广告或追踪器。如果您喜欢
 
 ## 繁體中文
 
-KeePassMobile 是一款適用於 KeePass 資料庫的密碼管理器，採用 Flutter 開發，具有更新的介面和整合工具來產生、組織和控制您的憑證。
+KeePassGo 是一款適用於 KeePass 資料庫的密碼管理器，採用 Flutter 開發，具有更新的介面和整合工具來產生、組織和控制您的憑證。
 
 您的資料保留在加密的 KDBX 資料庫中，該資料庫與 KeePass、KeePassXC 和 Keepass2Android 相容。您可以使用本機檔案或連接到 WebDAV 或 SFTP 伺服器，並具有離線可用性和同步功能。
 
@@ -1830,15 +1830,15 @@ fvm flutter build ios --release      # iOS (an Apple team is required for signin
 
 ### 起源與來源
 
-此專案源自於 [Philipp Crocoll](https://github.com/PhilippC/keepass2android) 和貢獻者在 Philipp Crocoll 上的工作，部分程式碼和行為都源自於專案。 KeePassMobile 透過重新設計的介面和自己的功能繼續發展。
+此專案源自於 [Philipp Crocoll](https://github.com/PhilippC/keepass2android) 和貢獻者在 Philipp Crocoll 上的工作，部分程式碼和行為都源自於專案。 KeePassGo 透過重新設計的介面和自己的功能繼續發展。
 
-KeePassMobile 不隸屬於 KeePass 或 Keepass2Android。
+KeePassGo 不隸屬於 KeePass 或 Keepass2Android。
 
 ### 支持本專案
 
-KeePassMobile 免費且開源，沒有任何廣告或追蹤器。如果您喜歡這款應用程式並覺得實用，歡迎透過自願捐款支持持續開發，並協助推出 iOS 版本。
+KeePassGo 免費且開源，沒有任何廣告或追蹤器。如果您喜歡這款應用程式並覺得實用，歡迎透過自願捐款支持持續開發，並協助推出 iOS 版本。
 
-[![支持 KeePassMobile](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![支持 KeePassGo](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### 許可證
 
@@ -1850,7 +1850,7 @@ KeePassMobile 免費且開源，沒有任何廣告或追蹤器。如果您喜歡
 
 ## 日本語
 
-KeePassMobile は、Flutter で開発された KeePass データベース用のパスワード マネージャーで、認証情報を生成、整理、制御するための更新されたインターフェイスと統合ツールを備えています。
+KeePassGo は、Flutter で開発された KeePass データベース用のパスワード マネージャーで、認証情報を生成、整理、制御するための更新されたインターフェイスと統合ツールを備えています。
 
 データは、KeePass、KeePassXC、Keepass2Android と互換性のある、暗号化された KDBX データベースに残ります。オフラインでの可用性と同期により、ローカル ファイルを操作したり、WebDAV または SFTP サーバーに接続したりできます。
 
@@ -1923,15 +1923,15 @@ iOS の場合は、Xcode (`ios/Runner.xcworkspace`) で開発チームをセッ�
 
 ### 出典とクレジット
 
-このプロジェクトは、[Philipp Crocoll](https://github.com/PhilippC/keepass2android) と寄稿者による Philipp Crocoll に関する作業から生まれ、コードと動作の一部はそこから派生しています。 KeePassMobile は、再設計されたインターフェースと独自の機能を備えた開発を続けています。
+このプロジェクトは、[Philipp Crocoll](https://github.com/PhilippC/keepass2android) と寄稿者による Philipp Crocoll に関する作業から生まれ、コードと動作の一部はそこから派生しています。 KeePassGo は、再設計されたインターフェースと独自の機能を備えた開発を続けています。
 
-KeePassMobile は KeePass または Keepass2Android と提携していません。
+KeePassGo は KeePass または Keepass2Android と提携していません。
 
 ### プロジェクトを支援する
 
-KeePassMobile は広告やトラッカーのない、無料のオープンソースアプリです。アプリを気に入っていただきお役に立てている場合は、任意の寄付によって継続的な開発と iOS 版の公開を支援していただけます。
+KeePassGo は広告やトラッカーのない、無料のオープンソースアプリです。アプリを気に入っていただきお役に立てている場合は、任意の寄付によって継続的な開発と iOS 版の公開を支援していただけます。
 
-[![KeePassMobile を支援する](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo を支援する](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### ライセンス
 
@@ -1943,7 +1943,7 @@ KeePassMobile は広告やトラッカーのない、無料のオープンソー
 
 ## 한국어
 
-KeePassMobile은 Flutter에서 개발된 KeePass 데이터베이스용 비밀번호 관리자로, 자격 증명을 생성, 구성, 제어할 수 있는 새로운 인터페이스와 통합 도구를 갖추고 있습니다.
+KeePassGo은 Flutter에서 개발된 KeePass 데이터베이스용 비밀번호 관리자로, 자격 증명을 생성, 구성, 제어할 수 있는 새로운 인터페이스와 통합 도구를 갖추고 있습니다.
 
 귀하의 데이터는 KeePass, KeePassXC 및 Keepass2Android와 호환되는 암호화된 KDBX 데이터베이스에 남아 있습니다. 오프라인 사용 및 동기화를 통해 로컬 파일로 작업하거나 WebDAV 또는 SFTP 서버에 연결할 수 있습니다.
 
@@ -2016,15 +2016,15 @@ iOS의 경우 Xcode(`ios/Runner.xcworkspace`)에서 개발팀을 설정하세요
 
 ### 원산지 및 출처
 
-이 프로젝트는 [Philipp Crocoll](https://github.com/PhilippC/keepass2android)과 기여자들의 Philipp Crocoll 작업을 통해 탄생했으며, 여기에서 코드와 동작의 일부가 파생되었습니다. KeePassMobile은 새롭게 디자인된 인터페이스와 자체 기능으로 계속해서 개발하고 있습니다.
+이 프로젝트는 [Philipp Crocoll](https://github.com/PhilippC/keepass2android)과 기여자들의 Philipp Crocoll 작업을 통해 탄생했으며, 여기에서 코드와 동작의 일부가 파생되었습니다. KeePassGo은 새롭게 디자인된 인터페이스와 자체 기능으로 계속해서 개발하고 있습니다.
 
-KeePassMobile은 KeePass 또는 Keepass2Android와 제휴되어 있지 않습니다.
+KeePassGo은 KeePass 또는 Keepass2Android와 제휴되어 있지 않습니다.
 
 ### 프로젝트 후원하기
 
-KeePassMobile은 광고나 추적기가 없는 무료 오픈 소스 앱입니다. 앱이 마음에 들고 유용하다면 자발적인 후원을 통해 지속적인 개발과 iOS 버전 출시를 지원해 주실 수 있습니다.
+KeePassGo은 광고나 추적기가 없는 무료 오픈 소스 앱입니다. 앱이 마음에 들고 유용하다면 자발적인 후원을 통해 지속적인 개발과 iOS 버전 출시를 지원해 주실 수 있습니다.
 
-[![KeePassMobile 후원하기](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
+[![KeePassGo 후원하기](assets/badges/donate.svg)](https://al3x1n0.github.io/donateme/)
 
 ### 라이센스
 

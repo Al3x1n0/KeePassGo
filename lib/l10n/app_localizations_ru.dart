@@ -27,7 +27,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsLanguageSystem => 'Системный';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'Главная';
@@ -623,18 +623,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAutofillOn =>
-      'KeePassMobile используется для автозаполнения';
+      'KeePassGo используется для автозаполнения';
 
   @override
   String get settingsAutofillOff =>
-      'Нажмите, чтобы выбрать KeePassMobile в настройках системы';
+      'Нажмите, чтобы выбрать KeePassGo в настройках системы';
 
   @override
   String get autofillChooseDatabase => 'Выберите базу данных';
 
   @override
   String get autofillNoRecentFiles =>
-      'Недавних баз нет. Сначала откройте базу в KeePassMobile.';
+      'Недавних баз нет. Сначала откройте базу в KeePassGo.';
 
   @override
   String get autofillClose => 'Закрыть';
@@ -990,7 +990,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile нельзя использовать на устройствах с root-доступом, джейлбрейком или небезопасной конфигурацией. Для защиты баз данных приложение останется заблокированным.';
+      'KeePassGo нельзя использовать на устройствах с root-доступом, джейлбрейком или небезопасной конфигурацией. Для защиты баз данных приложение останется заблокированным.';
 
   @override
   String get entryIcon => 'Значок';

@@ -70,7 +70,7 @@ class SecureClipboardPlugin :
     companion object {
         private const val CHANNEL = "io.github.al3x1n0.keepassmobile/secure_clipboard"
         private const val INVALID = "invalid"
-        private const val LABEL = "KeePassMobile"
+        private const val LABEL = "KeePassGo"
         private const val REQUEST_CLEAR = 0x4B43 // "KC"
 
         /** Chiave degli extra con l'identificativo della copia. */

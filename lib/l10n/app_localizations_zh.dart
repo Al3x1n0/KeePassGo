@@ -25,7 +25,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLanguageSystem => '跟随系统';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => '首页';
@@ -587,16 +587,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAutofill => '自动填充';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile 已设为自动填充服务';
+  String get settingsAutofillOn => 'KeePassGo 已设为自动填充服务';
 
   @override
-  String get settingsAutofillOff => '点按以在系统设置中选择 KeePassMobile';
+  String get settingsAutofillOff => '点按以在系统设置中选择 KeePassGo';
 
   @override
   String get autofillChooseDatabase => '选择数据库';
 
   @override
-  String get autofillNoRecentFiles => '没有最近使用的数据库。请先在 KeePassMobile 中打开数据库。';
+  String get autofillNoRecentFiles => '没有最近使用的数据库。请先在 KeePassGo 中打开数据库。';
 
   @override
   String get autofillClose => '关闭';
@@ -939,7 +939,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile 无法在已获取 root 权限、已越狱或配置不安全的设备上使用。为保护数据库，应用将保持锁定。';
+      'KeePassGo 无法在已获取 root 权限、已越狱或配置不安全的设备上使用。为保护数据库，应用将保持锁定。';
 
   @override
   String get entryIcon => '图标';
@@ -1751,7 +1751,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsLanguageSystem => '依系統設定';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => '首頁';
@@ -2313,16 +2313,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsAutofill => '自動填寫';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile 已設為自動填寫服務';
+  String get settingsAutofillOn => 'KeePassGo 已設為自動填寫服務';
 
   @override
-  String get settingsAutofillOff => '輕觸以在系統設定中選擇 KeePassMobile';
+  String get settingsAutofillOff => '輕觸以在系統設定中選擇 KeePassGo';
 
   @override
   String get autofillChooseDatabase => '選擇資料庫';
 
   @override
-  String get autofillNoRecentFiles => '沒有最近使用的資料庫。請先在 KeePassMobile 中開啟資料庫。';
+  String get autofillNoRecentFiles => '沒有最近使用的資料庫。請先在 KeePassGo 中開啟資料庫。';
 
   @override
   String get autofillClose => '關閉';
@@ -2665,7 +2665,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile 無法在已取得 root 權限、已越獄或設定不安全的裝置上使用。為保護資料庫，App 將保持鎖定。';
+      'KeePassGo 無法在已取得 root 權限、已越獄或設定不安全的裝置上使用。為保護資料庫，App 將保持鎖定。';
 
   @override
   String get entryIcon => '圖示';

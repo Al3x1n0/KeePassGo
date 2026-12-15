@@ -496,7 +496,7 @@ void main() {
         open(container);
         await settle(tester);
 
-        expect(security.notification?.title, 'KeePassMobile');
+        expect(security.notification?.title, 'KeePassGo');
         expect(security.notification?.text, 'Database open');
         expect(security.notification?.lock, 'Lock');
         expect(security.lockEvents.hasListener, isTrue);

@@ -26,7 +26,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguageSystem => 'لغة النظام';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'الرئيسية';
@@ -626,18 +626,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAutofill => 'الملء التلقائي';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile هو خدمة الملء التلقائي';
+  String get settingsAutofillOn => 'KeePassGo هو خدمة الملء التلقائي';
 
   @override
   String get settingsAutofillOff =>
-      'اضغط لاختيار KeePassMobile في إعدادات النظام';
+      'اضغط لاختيار KeePassGo في إعدادات النظام';
 
   @override
   String get autofillChooseDatabase => 'اختيار قاعدة البيانات';
 
   @override
   String get autofillNoRecentFiles =>
-      'لا توجد قواعد بيانات حديثة. افتح قاعدة البيانات في KeePassMobile أولًا.';
+      'لا توجد قواعد بيانات حديثة. افتح قاعدة البيانات في KeePassGo أولًا.';
 
   @override
   String get autofillClose => 'إغلاق';
@@ -985,7 +985,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'لا يمكن استخدام KeePassMobile على أجهزة بصلاحيات الجذر أو مكسورة الحماية، أو ذات إعدادات غير آمنة. سيبقى التطبيق مقفلًا لحماية قواعد بياناتك.';
+      'لا يمكن استخدام KeePassGo على أجهزة بصلاحيات الجذر أو مكسورة الحماية، أو ذات إعدادات غير آمنة. سيبقى التطبيق مقفلًا لحماية قواعد بياناتك.';
 
   @override
   String get entryIcon => 'الأيقونة';

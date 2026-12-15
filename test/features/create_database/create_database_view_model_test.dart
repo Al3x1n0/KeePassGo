@@ -172,6 +172,6 @@ void main() {
     expect(rootGroupName('keepass.kdbx'), 'keepass');
     expect(rootGroupName('archivio.v2.kdbx'), 'archivio.v2');
     expect(rootGroupName('.kdbx'), '.kdbx');
-    expect(rootGroupName(''), 'KeePassMobile');
+    expect(rootGroupName(''), 'KeePassGo');
   });
 }

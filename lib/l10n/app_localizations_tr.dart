@@ -26,7 +26,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLanguageSystem => 'Sistem';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'Ana sayfa';
@@ -616,18 +616,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsAutofill => 'Otomatik doldurma';
 
   @override
-  String get settingsAutofillOn => 'Otomatik doldurma hizmeti KeePassMobile';
+  String get settingsAutofillOn => 'Otomatik doldurma hizmeti KeePassGo';
 
   @override
   String get settingsAutofillOff =>
-      'Sistem ayarlarından KeePassMobile’ı seçmek için dokunun';
+      'Sistem ayarlarından KeePassGo’ı seçmek için dokunun';
 
   @override
   String get autofillChooseDatabase => 'Veritabanını seç';
 
   @override
   String get autofillNoRecentFiles =>
-      'Son kullanılan veritabanı yok. Önce KeePassMobile’da bir veritabanı açın.';
+      'Son kullanılan veritabanı yok. Önce KeePassGo’da bir veritabanı açın.';
 
   @override
   String get autofillClose => 'Kapat';
@@ -979,7 +979,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile, root erişimi açılmış, jailbreak yapılmış veya güvensiz biçimde yapılandırılmış cihazlarda kullanılamaz. Veritabanlarınızı korumak için uygulama kilitli kalır.';
+      'KeePassGo, root erişimi açılmış, jailbreak yapılmış veya güvensiz biçimde yapılandırılmış cihazlarda kullanılamaz. Veritabanlarınızı korumak için uygulama kilitli kalır.';
 
   @override
   String get entryIcon => 'Simge';

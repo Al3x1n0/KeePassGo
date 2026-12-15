@@ -60,7 +60,7 @@ void main() {
           .singleWhere(
             (element) => element.getAttribute('name') == 'autofill_unlock',
           );
-      expect(unlock.innerText, contains('KeePassMobile'), reason: '$locale');
+      expect(unlock.innerText, contains('KeePassGo'), reason: '$locale');
 
       final appleTag = locale.languageCode == 'zh' && locale.scriptCode == null
           ? 'zh-Hans'

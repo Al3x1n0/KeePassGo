@@ -168,7 +168,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'KeePassMobile'**
+  /// **'KeePassGo'**
   String get appTitle;
 
   /// No description provided for @navigationHome.
@@ -1212,13 +1212,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAutofillOn.
   ///
   /// In en, this message translates to:
-  /// **'KeePassMobile is the autofill service'**
+  /// **'KeePassGo is the autofill service'**
   String get settingsAutofillOn;
 
   /// No description provided for @settingsAutofillOff.
   ///
   /// In en, this message translates to:
-  /// **'Tap to choose KeePassMobile in the system settings'**
+  /// **'Tap to choose KeePassGo in the system settings'**
   String get settingsAutofillOff;
 
   /// No description provided for @autofillChooseDatabase.
@@ -1230,7 +1230,7 @@ abstract class AppLocalizations {
   /// No description provided for @autofillNoRecentFiles.
   ///
   /// In en, this message translates to:
-  /// **'No recent databases. Open the database in KeePassMobile first.'**
+  /// **'No recent databases. Open the database in KeePassGo first.'**
   String get autofillNoRecentFiles;
 
   /// No description provided for @autofillClose.
@@ -1866,7 +1866,7 @@ abstract class AppLocalizations {
   /// No description provided for @deviceBlockedBody.
   ///
   /// In en, this message translates to:
-  /// **'KeePassMobile cannot be used on rooted or jailbroken devices, or on devices configured in an insecure way. To protect your databases the app stays locked.'**
+  /// **'KeePassGo cannot be used on rooted or jailbroken devices, or on devices configured in an insecure way. To protect your databases the app stays locked.'**
   String get deviceBlockedBody;
 
   /// No description provided for @entryIcon.

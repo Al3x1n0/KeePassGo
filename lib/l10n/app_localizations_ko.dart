@@ -25,7 +25,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguageSystem => '시스템 설정 따르기';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => '홈';
@@ -594,17 +594,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAutofill => '자동 완성';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile이 자동 완성 서비스입니다';
+  String get settingsAutofillOn => 'KeePassGo이 자동 완성 서비스입니다';
 
   @override
-  String get settingsAutofillOff => '눌러서 시스템 설정에서 KeePassMobile을 선택하세요';
+  String get settingsAutofillOff => '눌러서 시스템 설정에서 KeePassGo을 선택하세요';
 
   @override
   String get autofillChooseDatabase => '데이터베이스 선택';
 
   @override
   String get autofillNoRecentFiles =>
-      '최근 데이터베이스가 없습니다. 먼저 KeePassMobile에서 데이터베이스를 여세요.';
+      '최근 데이터베이스가 없습니다. 먼저 KeePassGo에서 데이터베이스를 여세요.';
 
   @override
   String get autofillClose => '닫기';
@@ -948,7 +948,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      '루팅 또는 탈옥했거나 안전하지 않게 설정된 기기에서는 KeePassMobile을 사용할 수 없습니다. 데이터베이스 보호를 위해 앱은 잠긴 상태로 유지됩니다.';
+      '루팅 또는 탈옥했거나 안전하지 않게 설정된 기기에서는 KeePassGo을 사용할 수 없습니다. 데이터베이스 보호를 위해 앱은 잠긴 상태로 유지됩니다.';
 
   @override
   String get entryIcon => '아이콘';

@@ -26,7 +26,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLanguageSystem => 'Theo hệ thống';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'Trang chủ';
@@ -614,18 +614,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsAutofill => 'Tự động điền';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile là dịch vụ tự động điền';
+  String get settingsAutofillOn => 'KeePassGo là dịch vụ tự động điền';
 
   @override
   String get settingsAutofillOff =>
-      'Nhấn để chọn KeePassMobile trong cài đặt hệ thống';
+      'Nhấn để chọn KeePassGo trong cài đặt hệ thống';
 
   @override
   String get autofillChooseDatabase => 'Chọn cơ sở dữ liệu';
 
   @override
   String get autofillNoRecentFiles =>
-      'Chưa có cơ sở dữ liệu gần đây. Hãy mở cơ sở dữ liệu trong KeePassMobile trước.';
+      'Chưa có cơ sở dữ liệu gần đây. Hãy mở cơ sở dữ liệu trong KeePassGo trước.';
 
   @override
   String get autofillClose => 'Đóng';
@@ -976,7 +976,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'Không thể dùng KeePassMobile trên thiết bị đã root, bẻ khóa hoặc có cấu hình không an toàn. Ứng dụng sẽ duy trì trạng thái khóa để bảo vệ cơ sở dữ liệu.';
+      'Không thể dùng KeePassGo trên thiết bị đã root, bẻ khóa hoặc có cấu hình không an toàn. Ứng dụng sẽ duy trì trạng thái khóa để bảo vệ cơ sở dữ liệu.';
 
   @override
   String get entryIcon => 'Biểu tượng';

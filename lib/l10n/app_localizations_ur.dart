@@ -27,7 +27,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsLanguageSystem => 'سسٹم';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'ہوم';
@@ -616,18 +616,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsAutofill => 'خودکار اندراج';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile خودکار اندراج کی سروس ہے';
+  String get settingsAutofillOn => 'KeePassGo خودکار اندراج کی سروس ہے';
 
   @override
   String get settingsAutofillOff =>
-      'سسٹم کی ترتیبات میں KeePassMobile چننے کے لیے تھپتھپائیں';
+      'سسٹم کی ترتیبات میں KeePassGo چننے کے لیے تھپتھپائیں';
 
   @override
   String get autofillChooseDatabase => 'ڈیٹابیس چنیں';
 
   @override
   String get autofillNoRecentFiles =>
-      'کوئی حالیہ ڈیٹابیس نہیں۔ پہلے KeePassMobile میں ڈیٹابیس کھولیں۔';
+      'کوئی حالیہ ڈیٹابیس نہیں۔ پہلے KeePassGo میں ڈیٹابیس کھولیں۔';
 
   @override
   String get autofillClose => 'بند کریں';
@@ -979,7 +979,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'روٹ یا جیل بریک کیے گئے یا غیر محفوظ ترتیبات والے آلے پر KeePassMobile استعمال نہیں ہو سکتا۔ آپ کے ڈیٹابیس کی حفاظت کے لیے ایپ مقفل رہے گی۔';
+      'روٹ یا جیل بریک کیے گئے یا غیر محفوظ ترتیبات والے آلے پر KeePassGo استعمال نہیں ہو سکتا۔ آپ کے ڈیٹابیس کی حفاظت کے لیے ایپ مقفل رہے گی۔';
 
   @override
   String get entryIcon => 'آئیکن';

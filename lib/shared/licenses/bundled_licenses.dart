@@ -11,10 +11,10 @@ void registerBundledLicenses() {
   _registered = true;
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(const [
-      'KeePassMobile',
+      'KeePassGo',
     ], await rootBundle.loadString('LICENSE'));
     yield LicenseEntryWithLineBreaks(const [
-      'KeePassMobile — attributions',
+      'KeePassGo — attributions',
     ], await rootBundle.loadString('NOTICE'));
     final raw = await rootBundle.loadString(
       'assets/licenses/qr_scanner_1_0_0.json',

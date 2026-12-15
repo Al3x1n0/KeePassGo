@@ -26,7 +26,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsLanguageSystem => 'সিস্টেম';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'হোম';
@@ -614,18 +614,18 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAutofillOn =>
-      'KeePassMobile স্বয়ংক্রিয় পূরণের পরিষেবা হিসেবে চালু আছে';
+      'KeePassGo স্বয়ংক্রিয় পূরণের পরিষেবা হিসেবে চালু আছে';
 
   @override
   String get settingsAutofillOff =>
-      'সিস্টেম সেটিংসে KeePassMobile বাছতে ট্যাপ করুন';
+      'সিস্টেম সেটিংসে KeePassGo বাছতে ট্যাপ করুন';
 
   @override
   String get autofillChooseDatabase => 'ডেটাবেস বাছুন';
 
   @override
   String get autofillNoRecentFiles =>
-      'সাম্প্রতিক কোনো ডেটাবেস নেই। আগে KeePassMobile-এ ডেটাবেসটি খুলুন।';
+      'সাম্প্রতিক কোনো ডেটাবেস নেই। আগে KeePassGo-এ ডেটাবেসটি খুলুন।';
 
   @override
   String get autofillClose => 'বন্ধ করুন';
@@ -973,7 +973,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'রুট করা, জেলব্রেক করা বা অনিরাপদভাবে কনফিগার করা ডিভাইসে KeePassMobile ব্যবহার করা যায় না। আপনার ডেটাবেস সুরক্ষিত রাখতে অ্যাপটি লক থাকবে।';
+      'রুট করা, জেলব্রেক করা বা অনিরাপদভাবে কনফিগার করা ডিভাইসে KeePassGo ব্যবহার করা যায় না। আপনার ডেটাবেস সুরক্ষিত রাখতে অ্যাপটি লক থাকবে।';
 
   @override
   String get entryIcon => 'আইকন';

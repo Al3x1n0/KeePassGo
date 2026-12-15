@@ -47,7 +47,7 @@ class _SpikeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'KeePassMobile',
+    title: 'KeePassGo',
     localizationsDelegates: [
       ...GlobalMaterialLocalizations.delegates,
       ...AppLocalizations.localizationsDelegates,
@@ -273,7 +273,7 @@ class _SpikeViewState extends State<_SpikeView> {
     final database = _database;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('KeePassMobile (prova)'),
+        title: const Text('KeePassGo (prova)'),
         leading: IconButton(
           tooltip: 'Chiudi',
           icon: const Icon(Icons.close),

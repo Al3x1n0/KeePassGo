@@ -6,7 +6,7 @@
 
 ## English — Security
 
-KeePassMobile handles passwords: security reports are welcome and treated as a priority.
+KeePassGo handles passwords: security reports are welcome and treated as a priority.
 
 ### How to report a vulnerability
 
@@ -33,7 +33,7 @@ Rooted or jailbroken devices and attacks requiring the attacker to physically ho
 
 ## Italiano — Sicurezza
 
-KeePassMobile gestisce password: le segnalazioni di sicurezza sono benvenute e vengono trattate
+KeePassGo gestisce password: le segnalazioni di sicurezza sono benvenute e vengono trattate
 con priorità.
 
 ### Come segnalare una vulnerabilità
@@ -67,7 +67,7 @@ sbloccato in mano all'attaccante con l'app già aperta.
 
 ## Bahasa Indonesia — Keamanan
 
-KeePassMobile menangani kata sandi: laporan keamanan diterima dengan baik dan ditangani sebagai prioritas.
+KeePassGo menangani kata sandi: laporan keamanan diterima dengan baik dan ditangani sebagai prioritas.
 
 ### Cara melaporkan kerentanan
 
@@ -94,7 +94,7 @@ Perangkat yang di-root atau di-jailbreak dan serangan yang mengharuskan penyeran
 
 ## Deutsch — Sicherheit
 
-KeePassMobile verarbeitet Passwörter: Sicherheitsmeldungen sind willkommen und werden vorrangig behandelt.
+KeePassGo verarbeitet Passwörter: Sicherheitsmeldungen sind willkommen und werden vorrangig behandelt.
 
 ### Eine Sicherheitslücke melden
 
@@ -121,7 +121,7 @@ Geräte mit Root-Zugriff oder Jailbreak sowie Angriffe, bei denen die angreifend
 
 ## Español — Seguridad
 
-KeePassMobile gestiona contraseñas: los informes de seguridad son bienvenidos y se tratan con prioridad.
+KeePassGo gestiona contraseñas: los informes de seguridad son bienvenidos y se tratan con prioridad.
 
 ### Cómo informar de una vulnerabilidad
 
@@ -148,7 +148,7 @@ Quedan fuera del alcance los dispositivos con root o jailbreak y los ataques que
 
 ## Français — Sécurité
 
-KeePassMobile gère des mots de passe : les signalements de sécurité sont les bienvenus et sont traités en priorité.
+KeePassGo gère des mots de passe : les signalements de sécurité sont les bienvenus et sont traités en priorité.
 
 ### Comment signaler une vulnérabilité
 
@@ -175,7 +175,7 @@ Les appareils rootés ou jailbreakés et les attaques nécessitant que l’attaq
 
 ## Polski — Bezpieczeństwo
 
-KeePassMobile zarządza hasłami: zgłoszenia dotyczące bezpieczeństwa są mile widziane i traktowane priorytetowo.
+KeePassGo zarządza hasłami: zgłoszenia dotyczące bezpieczeństwa są mile widziane i traktowane priorytetowo.
 
 ### Jak zgłosić podatność
 
@@ -202,7 +202,7 @@ Poza zakresem są urządzenia z rootem lub jailbreakiem oraz ataki wymagające, 
 
 ## Português — Segurança
 
-O KeePassMobile gere palavras-passe: os relatos de segurança são bem-vindos e tratados com prioridade.
+O KeePassGo gere palavras-passe: os relatos de segurança são bem-vindos e tratados com prioridade.
 
 ### Como comunicar uma vulnerabilidade
 
@@ -229,7 +229,7 @@ Estão fora do âmbito os dispositivos com root ou jailbreak e os ataques que ex
 
 ## Türkçe — Güvenlik
 
-KeePassMobile parolaları yönetir: güvenlik bildirimleri memnuniyetle karşılanır ve öncelikli olarak ele alınır.
+KeePassGo parolaları yönetir: güvenlik bildirimleri memnuniyetle karşılanır ve öncelikli olarak ele alınır.
 
 ### Güvenlik açığı nasıl bildirilir
 
@@ -256,7 +256,7 @@ Root veya jailbreak uygulanmış cihazlar ve saldırganın, uygulama zaten açı
 
 ## Tiếng Việt — Bảo mật
 
-KeePassMobile quản lý mật khẩu: các báo cáo bảo mật luôn được hoan nghênh và xử lý ưu tiên.
+KeePassGo quản lý mật khẩu: các báo cáo bảo mật luôn được hoan nghênh và xử lý ưu tiên.
 
 ### Cách báo cáo lỗ hổng
 
@@ -283,7 +283,7 @@ Ngoài phạm vi là các thiết bị đã root hoặc jailbreak và các cuộ
 
 ## Русский — Безопасность
 
-KeePassMobile управляет паролями: сообщения о проблемах безопасности приветствуются и рассматриваются в приоритетном порядке.
+KeePassGo управляет паролями: сообщения о проблемах безопасности приветствуются и рассматриваются в приоритетном порядке.
 
 ### Как сообщить об уязвимости
 
@@ -312,7 +312,7 @@ KeePassMobile управляет паролями: сообщения о про�
 
 <div dir="rtl" lang="ur">
 
-KeePassMobile پاس ورڈ سنبھالتا ہے: سلامتی سے متعلق رپورٹس کا خیرمقدم کیا جاتا ہے اور انہیں ترجیح دی جاتی ہے۔
+KeePassGo پاس ورڈ سنبھالتا ہے: سلامتی سے متعلق رپورٹس کا خیرمقدم کیا جاتا ہے اور انہیں ترجیح دی جاتی ہے۔
 
 ### کمزوری کی اطلاع کیسے دیں
 
@@ -343,7 +343,7 @@ KeePassMobile پاس ورڈ سنبھالتا ہے: سلامتی سے متعلق 
 
 <div dir="rtl" lang="ar">
 
-يتعامل KeePassMobile مع كلمات المرور: نرحب بتقارير الأمان ونعالجها بأولوية.
+يتعامل KeePassGo مع كلمات المرور: نرحب بتقارير الأمان ونعالجها بأولوية.
 
 ### كيفية الإبلاغ عن ثغرة أمنية
 
@@ -374,7 +374,7 @@ KeePassMobile پاس ورڈ سنبھالتا ہے: سلامتی سے متعلق 
 
 <div dir="rtl" lang="fa">
 
-KeePassMobile گذرواژه‌ها را مدیریت می‌کند: از گزارش‌های امنیتی استقبال می‌شود و با اولویت به آن‌ها رسیدگی می‌شود.
+KeePassGo گذرواژه‌ها را مدیریت می‌کند: از گزارش‌های امنیتی استقبال می‌شود و با اولویت به آن‌ها رسیدگی می‌شود.
 
 ### چگونه یک آسیب‌پذیری را گزارش کنید
 
@@ -403,7 +403,7 @@ KeePassMobile گذرواژه‌ها را مدیریت می‌کند: از گزا
 
 ## मराठी — सुरक्षा
 
-KeePassMobile पासवर्ड हाताळते: सुरक्षेविषयीच्या अहवालांचे स्वागत आहे आणि त्यांना प्राधान्य दिले जाते.
+KeePassGo पासवर्ड हाताळते: सुरक्षेविषयीच्या अहवालांचे स्वागत आहे आणि त्यांना प्राधान्य दिले जाते.
 
 ### सुरक्षेतील त्रुटी कशी कळवावी
 
@@ -430,7 +430,7 @@ KeePassMobile पासवर्ड हाताळते: सुरक्षे
 
 ## हिन्दी — सुरक्षा
 
-KeePassMobile पासवर्ड संभालता है: सुरक्षा संबंधी रिपोर्टों का स्वागत है और उन्हें प्राथमिकता दी जाती है।
+KeePassGo पासवर्ड संभालता है: सुरक्षा संबंधी रिपोर्टों का स्वागत है और उन्हें प्राथमिकता दी जाती है।
 
 ### सुरक्षा की कमज़ोरी की रिपोर्ट कैसे करें
 
@@ -457,7 +457,7 @@ KeePassMobile पासवर्ड संभालता है: सुरक�
 
 ## বাংলা — নিরাপত্তা
 
-KeePassMobile পাসওয়ার্ড পরিচালনা করে: নিরাপত্তা সংক্রান্ত প্রতিবেদন স্বাগত এবং অগ্রাধিকারের ভিত্তিতে বিবেচনা করা হয়।
+KeePassGo পাসওয়ার্ড পরিচালনা করে: নিরাপত্তা সংক্রান্ত প্রতিবেদন স্বাগত এবং অগ্রাধিকারের ভিত্তিতে বিবেচনা করা হয়।
 
 ### নিরাপত্তার দুর্বলতা কীভাবে জানাবেন
 
@@ -484,7 +484,7 @@ KeePassMobile পাসওয়ার্ড পরিচালনা করে:
 
 ## 简体中文 — 安全
 
-KeePassMobile 管理密码：欢迎提交安全报告，我们会优先处理。
+KeePassGo 管理密码：欢迎提交安全报告，我们会优先处理。
 
 ### 如何报告漏洞
 
@@ -511,7 +511,7 @@ KeePassMobile 管理密码：欢迎提交安全报告，我们会优先处理。
 
 ## 繁體中文 — 安全性
 
-KeePassMobile 管理密碼：歡迎提交安全性報告，我們會優先處理。
+KeePassGo 管理密碼：歡迎提交安全性報告，我們會優先處理。
 
 ### 如何回報漏洞
 
@@ -538,7 +538,7 @@ KeePassMobile 管理密碼：歡迎提交安全性報告，我們會優先處理
 
 ## 日本語 — セキュリティ
 
-KeePassMobileはパスワードを管理します。セキュリティに関する報告を歓迎し、優先的に対応します。
+KeePassGoはパスワードを管理します。セキュリティに関する報告を歓迎し、優先的に対応します。
 
 ### 脆弱性の報告方法
 
@@ -565,7 +565,7 @@ root化または脱獄された端末、および攻撃者がロック解除済�
 
 ## 한국어 — 보안
 
-KeePassMobile은 비밀번호를 관리합니다. 보안 제보를 환영하며 우선적으로 처리합니다.
+KeePassGo은 비밀번호를 관리합니다. 보안 제보를 환영하며 우선적으로 처리합니다.
 
 ### 취약점 제보 방법
 

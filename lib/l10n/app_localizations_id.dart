@@ -27,7 +27,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLanguageSystem => 'Sistem';
 
   @override
-  String get appTitle => 'KeePassMobile';
+  String get appTitle => 'KeePassGo';
 
   @override
   String get navigationHome => 'Beranda';
@@ -615,18 +615,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsAutofill => 'Isi otomatis';
 
   @override
-  String get settingsAutofillOn => 'KeePassMobile adalah layanan isi otomatis';
+  String get settingsAutofillOn => 'KeePassGo adalah layanan isi otomatis';
 
   @override
   String get settingsAutofillOff =>
-      'Ketuk untuk memilih KeePassMobile di pengaturan sistem';
+      'Ketuk untuk memilih KeePassGo di pengaturan sistem';
 
   @override
   String get autofillChooseDatabase => 'Pilih basis data';
 
   @override
   String get autofillNoRecentFiles =>
-      'Belum ada basis data terbaru. Buka basis data di KeePassMobile terlebih dahulu.';
+      'Belum ada basis data terbaru. Buka basis data di KeePassGo terlebih dahulu.';
 
   @override
   String get autofillClose => 'Tutup';
@@ -977,7 +977,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deviceBlockedBody =>
-      'KeePassMobile tidak dapat digunakan pada perangkat yang di-root, di-jailbreak, atau dikonfigurasi secara tidak aman. Aplikasi akan tetap terkunci untuk melindungi basis data Anda.';
+      'KeePassGo tidak dapat digunakan pada perangkat yang di-root, di-jailbreak, atau dikonfigurasi secara tidak aman. Aplikasi akan tetap terkunci untuk melindungi basis data Anda.';
 
   @override
   String get entryIcon => 'Ikon';
