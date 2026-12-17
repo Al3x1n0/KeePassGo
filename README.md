@@ -1,5 +1,7 @@
 # KeePassGo
 
+[![Get it on Google Play](assets/badges/google-play.svg)](https://play.google.com/store/apps/details?id=io.github.al3x1n0.keepassmobile)
+
 [English](#lang-en) | [Italiano](#lang-it) | [Bahasa Indonesia](#lang-id) | [Deutsch](#lang-de) | [Español](#lang-es) | [Français](#lang-fr) | [Polski](#lang-pl) | [Português](#lang-pt) | [Türkçe](#lang-tr) | [Tiếng Việt](#lang-vi) | [Русский](#lang-ru) | [اردو](#lang-ur) | [العربية](#lang-ar) | [فارسی](#lang-fa) | [मराठी](#lang-mr) | [हिन्दी](#lang-hi) | [বাংলা](#lang-bn) | [简体中文](#lang-zh) | [繁體中文](#lang-zh-Hant) | [日本語](#lang-ja) | [한국어](#lang-ko)
 
 <a id="lang-en"></a>
