@@ -6,6 +6,7 @@ import 'package:kpasslib/kpasslib.dart';
 
 import '../../shared/clipboard/clipboard_service.dart';
 import '../../shared/database/database_session.dart';
+import '../../shared/settings/app_settings.dart';
 import '../../shared/storage/preferences.dart';
 import '../../shared/storage/file_storage.dart';
 import 'pending_generated_password.dart';
@@ -83,6 +84,26 @@ class GeneratorViewModel extends Notifier<GeneratorState> {
         : _generate(_load(), _loadProfiles());
     var current = initial;
     listenSelf((_, next) => current = next);
+    ref.listen(
+      appSettingsProvider.select((settings) => settings.generatorMaxLength),
+      (_, maxLength) {
+        final normalized = state.options.normalize(
+          maxLength: maxLength,
+          maxWords: _maxWords,
+        );
+        if (normalized != state.options) update(normalized);
+      },
+    );
+    ref.listen(
+      appSettingsProvider.select((settings) => settings.generatorMaxWords),
+      (_, maxWords) {
+        final normalized = state.options.normalize(
+          maxLength: _maxLength,
+          maxWords: maxWords,
+        );
+        if (normalized != state.options) update(normalized);
+      },
+    );
     ref.onDispose(() => current._protectedValue.clear());
     if (dedicatedTab && file != null && pending == null) {
       // La prima generazione viene custodita dopo l'inizializzazione dei provider.
@@ -133,9 +154,12 @@ class GeneratorViewModel extends Notifier<GeneratorState> {
     return timeout;
   }
 
+  int get _maxLength => ref.read(appSettingsProvider).generatorMaxLength;
+  int get _maxWords => ref.read(appSettingsProvider).generatorMaxWords;
+
   /// Applica nuove opzioni, genera un nuovo valore e le ricorda.
   void update(GeneratorOptions options) {
-    options = options.normalized;
+    options = options.normalize(maxLength: _maxLength, maxWords: _maxWords);
     _replace(_generate(options, state.customProfiles));
     ref
         .read(sharedPreferencesProvider)
@@ -195,7 +219,11 @@ class GeneratorViewModel extends Notifier<GeneratorState> {
       return Map.unmodifiable({
         for (final MapEntry(:key, :value) in json.entries)
           if (value is Map<String, Object?>)
-            key: GeneratorOptions.fromJson(value),
+            key: GeneratorOptions.fromJson(
+              value,
+              maxLength: _maxLength,
+              maxWords: _maxWords,
+            ),
       });
     } on FormatException {
       return const {};
@@ -208,13 +236,17 @@ class GeneratorViewModel extends Notifier<GeneratorState> {
     try {
       final json = jsonDecode(raw);
       if (json is Map<String, Object?>) {
-        final options = GeneratorOptions.fromJson(json);
+        final options = GeneratorOptions.fromJson(
+          json,
+          maxLength: _maxLength,
+          maxWords: _maxWords,
+        );
         return options.copyWith(
           charset: options.charset.copyWith(
             length: options.charset.isEnabled
                 ? 12.clamp(
                     options.charset.minimumLength,
-                    CharsetOptions.maxLength,
+                    options.maxCharsetLengthFor(maxLength: _maxLength),
                   )
                 : 0,
           ),

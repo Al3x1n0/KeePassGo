@@ -1824,4 +1824,44 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'یک فایل کلید با پسوند .key انتخاب کنید.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'حداکثر تعداد کاراکترهای \"گذرواژه\"';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'بین $min تا $max نویسه (پیش‌فرض: $defaultLength). مقادیر بیشتر از $defaultLength فقط با صفحه‌کلید وارد می‌شوند؛ نوار لغزنده روی $defaultLength متوقف می‌شود.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'حداکثر تعداد کاراکتر مجاز برای گذرواژه در تولیدکننده گذرواژه را وارد کنید (از $min تا $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'عددی بین $min تا $max وارد کنید.';
+  }
+
+  @override
+  String get generatorShowFull => 'نمایش کامل گذرواژه';
+
+  @override
+  String get settingsGeneratorMaxWords => 'حداکثر تعداد کلمات \"Passphrase\"';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'بین $min تا $max کلمه (پیش‌فرض: $defaultWords). مقادیر بالاتر از $defaultWords فقط با صفحه‌کلید وارد می‌شوند؛ نوار لغزنده روی $defaultWords متوقف می‌شود.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'حداکثر تعداد کلمه مجاز برای عبارت عبور در تولیدکننده گذرواژه را وارد کنید (از $min تا $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'عددی بین $min تا $max وارد کنید.';
+  }
 }

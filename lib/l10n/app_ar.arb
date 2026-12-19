@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "إفراغ",
   "errorSaveRecovery": "قد يكون الملف الأصلي غير مكتمل أو تالفًا. صدّر النسخة المشفرة التي تم التحقق منها الآن قبل الإغلاق. يتم الاحتفاظ بنسخة استرداد خاصة حتى يتم التحقق من الحفظ.",
   "errorDatabaseExtensionMismatch": "اختر قاعدة بيانات KeePass بامتداد .kdbx.",
-  "errorKeyFileExtensionMismatch": "اختر ملف مفتاح بامتداد .key."
+  "errorKeyFileExtensionMismatch": "اختر ملف مفتاح بامتداد .key.",
+  "settingsGeneratorMaxLength": "الحد الأقصى لعدد أحرف \"كلمة المرور\"",
+  "settingsGeneratorMaxLengthHint": "بين {min} و{max} محرفًا (الافتراضي: {defaultLength}). لا يمكن إدخال القيم الأعلى من {defaultLength} إلا عبر لوحة المفاتيح؛ يتوقف شريط التمرير عند {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "أدخل الحد الأقصى لعدد الأحرف لكلمة المرور المسموح به في مولد كلمات المرور (من {min} إلى {max}).",
+  "settingsGeneratorMaxLengthInvalid": "أدخل رقمًا بين {min} و{max}.",
+  "generatorShowFull": "إظهار كلمة المرور كاملة",
+  "settingsGeneratorMaxWords": "الحد الأقصى لعدد كلمات \"Passphrase\"",
+  "settingsGeneratorMaxWordsHint": "بين {min} و{max} كلمة (الافتراضي: {defaultWords}). يمكن إدخال القيم الأعلى من {defaultWords} عبر لوحة المفاتيح فقط؛ يتوقف شريط التمرير عند {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "أدخل الحد الأقصى لعدد الكلمات لعبارة المرور المسموح به في مولد كلمات المرور (من {min} إلى {max}).",
+  "settingsGeneratorMaxWordsInvalid": "أدخل رقمًا بين {min} و{max}."
 }

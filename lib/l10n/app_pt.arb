@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "Esvaziar",
   "errorSaveRecovery": "O arquivo original pode estar incompleto ou danificado. Exporte agora a cópia criptografada verificada antes de fechar. Uma cópia privada de recuperação é mantida até que um salvamento seja verificado.",
   "errorDatabaseExtensionMismatch": "Selecione uma base de dados KeePass com a extensão .kdbx.",
-  "errorKeyFileExtensionMismatch": "Selecione um arquivo de chave com a extensão .key."
+  "errorKeyFileExtensionMismatch": "Selecione um arquivo de chave com a extensão .key.",
+  "settingsGeneratorMaxLength": "Número máximo de caracteres \"Senha\"",
+  "settingsGeneratorMaxLengthHint": "Entre {min} e {max} caracteres (padrão: {defaultLength}). Valores acima de {defaultLength} só podem ser inseridos pelo teclado; o controle deslizante para em {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "Informe o número máximo de caracteres para a senha permitido pelo gerador de senhas (de {min} a {max}).",
+  "settingsGeneratorMaxLengthInvalid": "Informe um número entre {min} e {max}.",
+  "generatorShowFull": "Mostrar senha completa",
+  "settingsGeneratorMaxWords": "Número máximo de palavras \"Passphrase\"",
+  "settingsGeneratorMaxWordsHint": "Entre {min} e {max} palavras (padrão: {defaultWords}). Valores acima de {defaultWords} só podem ser inseridos pelo teclado; o controle deslizante para em {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "Informe o número máximo de palavras para a frase secreta permitido pelo gerador de senhas (de {min} a {max}).",
+  "settingsGeneratorMaxWordsInvalid": "Informe um número entre {min} e {max}."
 }

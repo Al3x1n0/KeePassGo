@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -206,6 +207,86 @@ class SettingsView extends ConsumerWidget {
                   value: settings.expireTanOnOpen,
                   onChanged: (v) =>
                       update(settings.copyWith(expireTanOnOpen: v)),
+                ),
+                _SelectionTile(
+                  key: const ValueKey('settings-generator-max-length'),
+                  title: l10n.settingsGeneratorMaxLength,
+                  subtitle: l10n.settingsGeneratorMaxLengthHint(
+                    AppSettings.minGeneratorMaxLength,
+                    AppSettings.maxGeneratorMaxLength,
+                    AppSettings.defaultGeneratorMaxLength,
+                  ),
+                  value: settings.generatorMaxLength.toString(),
+                  onTap: () async {
+                    final maxLength = await showDialog<int>(
+                      context: context,
+                      builder: (_) => _GeneratorLimitDialog(
+                        inputKey: const ValueKey(
+                          'settings-generator-max-length-input',
+                        ),
+                        title: l10n.settingsGeneratorMaxLength,
+                        body: l10n.settingsGeneratorMaxLengthDialogBody(
+                          AppSettings.minGeneratorMaxLength,
+                          AppSettings.maxGeneratorMaxLength,
+                        ),
+                        labelText: l10n.generatorLength,
+                        initialValue: settings.generatorMaxLength,
+                        minValue: AppSettings.minGeneratorMaxLength,
+                        maxValue: AppSettings.maxGeneratorMaxLength,
+                        invalidText: l10n.settingsGeneratorMaxLengthInvalid(
+                          AppSettings.minGeneratorMaxLength,
+                          AppSettings.maxGeneratorMaxLength,
+                        ),
+                      ),
+                    );
+                    if (context.mounted && maxLength != null) {
+                      update(
+                        ref
+                            .read(settingsViewModelProvider)
+                            .copyWith(generatorMaxLength: maxLength),
+                      );
+                    }
+                  },
+                ),
+                _SelectionTile(
+                  key: const ValueKey('settings-generator-max-words'),
+                  title: l10n.settingsGeneratorMaxWords,
+                  subtitle: l10n.settingsGeneratorMaxWordsHint(
+                    AppSettings.minGeneratorMaxWords,
+                    AppSettings.maxGeneratorMaxWords,
+                    AppSettings.defaultGeneratorMaxWords,
+                  ),
+                  value: settings.generatorMaxWords.toString(),
+                  onTap: () async {
+                    final maxWords = await showDialog<int>(
+                      context: context,
+                      builder: (_) => _GeneratorLimitDialog(
+                        inputKey: const ValueKey(
+                          'settings-generator-max-words-input',
+                        ),
+                        title: l10n.settingsGeneratorMaxWords,
+                        body: l10n.settingsGeneratorMaxWordsDialogBody(
+                          AppSettings.minGeneratorMaxWords,
+                          AppSettings.maxGeneratorMaxWords,
+                        ),
+                        labelText: l10n.generatorWordCount,
+                        initialValue: settings.generatorMaxWords,
+                        minValue: AppSettings.minGeneratorMaxWords,
+                        maxValue: AppSettings.maxGeneratorMaxWords,
+                        invalidText: l10n.settingsGeneratorMaxWordsInvalid(
+                          AppSettings.minGeneratorMaxWords,
+                          AppSettings.maxGeneratorMaxWords,
+                        ),
+                      ),
+                    );
+                    if (context.mounted && maxWords != null) {
+                      update(
+                        ref
+                            .read(settingsViewModelProvider)
+                            .copyWith(generatorMaxWords: maxWords),
+                      );
+                    }
+                  },
                 ),
               ],
             ),
@@ -586,13 +667,16 @@ class SettingsView extends ConsumerWidget {
 
 class _SelectionTile extends StatelessWidget {
   const _SelectionTile({
+    super.key,
     required this.title,
     required this.value,
     required this.onTap,
+    this.subtitle,
     this.enabled = true,
   });
 
   final String title;
+  final String? subtitle;
   final String value;
   final VoidCallback onTap;
   final bool enabled;
@@ -600,25 +684,119 @@ class _SelectionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     enabled: enabled,
-    title: Row(
-      children: [
-        Expanded(flex: 3, child: Text(title)),
-        const SizedBox(width: AppSpacing.s),
-        Expanded(
-          flex: 2,
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: enabled ? null : Theme.of(context).disabledColor,
+    title: LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          Expanded(child: Text(title)),
+          const SizedBox(width: AppSpacing.s),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.45),
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: enabled ? null : Theme.of(context).disabledColor,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
+    subtitle: subtitle == null ? null : Text(subtitle!),
     trailing: const Icon(Icons.chevron_right),
     onTap: enabled ? onTap : null,
   );
+}
+
+class _GeneratorLimitDialog extends StatefulWidget {
+  const _GeneratorLimitDialog({
+    required this.inputKey,
+    required this.title,
+    required this.body,
+    required this.labelText,
+    required this.initialValue,
+    required this.minValue,
+    required this.maxValue,
+    required this.invalidText,
+  });
+
+  final Key inputKey;
+  final String title;
+  final String body;
+  final String labelText;
+  final int initialValue;
+  final int minValue;
+  final int maxValue;
+  final String invalidText;
+
+  @override
+  State<_GeneratorLimitDialog> createState() => _GeneratorLimitDialogState();
+}
+
+class _GeneratorLimitDialogState extends State<_GeneratorLimitDialog> {
+  late final TextEditingController _controller;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialValue.toString());
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final value = int.tryParse(_controller.text.trim());
+    if (value == null || value < widget.minValue || value > widget.maxValue) {
+      setState(() => _error = widget.invalidText);
+      return;
+    }
+    Navigator.of(context).pop(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AppDialog(
+      title: Text(widget.title),
+      body: Text(widget.body),
+      content: TextField(
+        key: widget.inputKey,
+        controller: _controller,
+        autofocus: true,
+        enableIMEPersonalizedLearning: false,
+        keyboardType: TextInputType.number,
+        textInputAction: TextInputAction.done,
+        inputFormatters: [
+          FilteringTextInputFormatter.digitsOnly,
+          LengthLimitingTextInputFormatter(widget.maxValue.toString().length),
+        ],
+        decoration: InputDecoration(
+          labelText: widget.labelText,
+          errorText: _error,
+        ),
+        onChanged: (_) {
+          if (_error != null) setState(() => _error = null);
+        },
+        onSubmitted: (_) => _save(),
+      ),
+      actions: [
+        AppDialogAction(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        AppDialogAction(
+          onPressed: _save,
+          child: Text(l10n.entryEditSave),
+        ),
+      ],
+    );
+  }
 }
 
 /// "Compilazione automatica": stato del servizio e scelta nelle impostazioni di

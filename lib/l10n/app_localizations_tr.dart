@@ -1823,4 +1823,45 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       '.key uzantılı bir anahtar dosyası seçin.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Maksimum \"Parola\" karakter sayısı';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min ile $max karakter arasında (varsayılan: $defaultLength). $defaultLength üzerindeki değerler yalnızca klavyeyle girilebilir; kaydırıcı $defaultLength değerinde durur.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Parola oluşturucunun parola için izin verdiği maksimum karakter sayısını girin ($min–$max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$min ile $max arasında bir sayı girin.';
+  }
+
+  @override
+  String get generatorShowFull => 'Tam parolayı göster';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      'Maksimum \"Passphrase\" kelime sayısı';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min ile $max kelime arasında (varsayılan: $defaultWords). $defaultWords üzerindeki değerler yalnızca klavyeyle girilebilir; kaydırıcı $defaultWords değerinde durur.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Parola oluşturucunun parola tümcesi için izin verdiği maksimum kelime sayısını girin ($min–$max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$min ile $max arasında bir sayı girin.';
+  }
 }

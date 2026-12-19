@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "Kosongkan",
   "errorSaveRecovery": "File asli mungkin tidak lengkap atau rusak. Ekspor salinan terenkripsi yang telah diverifikasi sebelum menutup. Salinan pemulihan pribadi disimpan hingga penyimpanan diverifikasi.",
   "errorDatabaseExtensionMismatch": "Pilih berkas basis data KeePass dengan ekstensi .kdbx.",
-  "errorKeyFileExtensionMismatch": "Pilih berkas kunci dengan ekstensi .key."
+  "errorKeyFileExtensionMismatch": "Pilih berkas kunci dengan ekstensi .key.",
+  "settingsGeneratorMaxLength": "Jumlah karakter maksimum \"Kata sandi\"",
+  "settingsGeneratorMaxLengthHint": "Antara {min} dan {max} karakter (bawaan: {defaultLength}). Nilai di atas {defaultLength} hanya dapat dimasukkan melalui papan ketik; penggeser berhenti di {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "Masukkan jumlah karakter maksimum untuk kata sandi yang diizinkan oleh generator kata sandi ({min} hingga {max}).",
+  "settingsGeneratorMaxLengthInvalid": "Masukkan angka antara {min} dan {max}.",
+  "generatorShowFull": "Tampilkan kata sandi lengkap",
+  "settingsGeneratorMaxWords": "Jumlah kata maksimum \"Passphrase\"",
+  "settingsGeneratorMaxWordsHint": "Antara {min} dan {max} kata (bawaan: {defaultWords}). Nilai di atas {defaultWords} hanya dapat dimasukkan melalui papan ketik; penggeser berhenti di {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "Masukkan jumlah kata maksimum untuk frasa sandi yang diizinkan oleh generator kata sandi ({min} hingga {max}).",
+  "settingsGeneratorMaxWordsInvalid": "Masukkan angka antara {min} dan {max}."
 }

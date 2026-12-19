@@ -57,7 +57,10 @@ class CharsetOptions {
 
   /// Riserva un posto per ciascuno dei cinque gruppi selezionabili.
   static const maxRequiredCharacters = 59;
+  /// Limite predefinito (e massimo dello slider).
   static const maxLength = 64;
+  /// Limite assoluto configurabile dalle impostazioni (2^16).
+  static const absoluteMaxLength = 65536;
 
   List<String> get distinctRequiredCharacters =>
       normalizeRequiredCharacters(requiredCharacters).characters.toList();
@@ -67,7 +70,15 @@ class CharsetOptions {
       max(1, effectiveGroups.length + distinctRequiredCharacters.length);
 
   /// Adegua gruppi storici e quantità alle regole correnti del generatore.
-  CharsetOptions get normalized {
+  CharsetOptions get normalized => normalize();
+
+  /// Come [normalized], ma consente lunghezze fino a [maxLength]
+  /// (limitato tra [CharsetOptions.maxLength] e [absoluteMaxLength]).
+  CharsetOptions normalize({int maxLength = CharsetOptions.maxLength}) {
+    final effectiveMax = maxLength.clamp(
+      CharsetOptions.maxLength,
+      absoluteMaxLength,
+    );
     final migratedGroups = {...groups};
     final required = StringBuffer(requiredCharacters);
     for (final group in [
@@ -86,7 +97,9 @@ class CharsetOptions {
       atLeastOneFromEachGroup: true,
     );
     return canonical.copyWith(
-      length: isEnabled ? length.clamp(canonical.minimumLength, maxLength) : 0,
+      length: isEnabled
+          ? length.clamp(canonical.minimumLength, effectiveMax)
+          : 0,
     );
   }
 
@@ -125,7 +138,10 @@ class CharsetOptions {
     'requiredCharacters': distinctRequiredCharacters.join(),
   };
 
-  static CharsetOptions fromJson(Map<String, Object?> json) => CharsetOptions(
+  static CharsetOptions fromJson(
+    Map<String, Object?> json, {
+    int maxLength = CharsetOptions.maxLength,
+  }) => CharsetOptions(
     length: (json['length'] as num?)?.toInt() ?? 0,
     groups: {
       for (final name in (json['groups'] as List?) ?? const [])
@@ -135,7 +151,7 @@ class CharsetOptions {
     requiredCharacters: json['requiredCharacters'] is String
         ? json['requiredCharacters'] as String
         : '',
-  ).normalized;
+  ).normalize(maxLength: maxLength);
 
   @override
   bool operator ==(Object other) =>
@@ -178,7 +194,59 @@ class PassphraseOptions {
   final String separator;
   final WordCase wordCase;
 
+  /// Limite predefinito (e massimo dello slider).
+  static const maxWords = 64;
+
+  /// Parola più lunga presente nella wordlist EFF.
+  static const maxWordLength = 9;
+
+  /// Limite assoluto configurabile dalle impostazioni: con separatore lungo 8
+  /// caratteri resta <= 65536 (3855 * 9 + 3854 * 8 = 65527).
+  static const absoluteMaxWords = 3855;
+
   bool get isEnabled => wordCount > 0;
+
+  /// Lunghezza massima teorica usando sempre parole di [maxWordLength]
+  /// caratteri. In modalità combinata include il separatore finale prima dei
+  /// caratteri casuali.
+  int worstCaseLength({bool trailingSeparator = false}) {
+    if (!isEnabled) return 0;
+    final separators = trailingSeparator ? wordCount : wordCount - 1;
+    return wordCount * maxWordLength + separators * separator.length;
+  }
+
+  /// Massimo numero di parole consentito nel caso peggiore senza superare
+  /// [CharsetOptions.absoluteMaxLength], lasciando spazio a [reservedLength].
+  static int maxWordsFor({
+    required int maxWords,
+    required String separator,
+    int reservedLength = 0,
+  }) {
+    final effectiveMax = maxWords.clamp(
+      PassphraseOptions.maxWords,
+      absoluteMaxWords,
+    );
+    final unitLength = maxWordLength + separator.length;
+    final byBudget = reservedLength > 0
+        ? max(0, CharsetOptions.absoluteMaxLength - reservedLength) ~/
+              unitLength
+        : (CharsetOptions.absoluteMaxLength + separator.length) ~/ unitLength;
+    return max(1, min(effectiveMax, byBudget));
+  }
+
+  /// Adegua [wordCount] al limite consentito da [maxWords] e dal budget.
+  PassphraseOptions normalize({
+    int maxWords = PassphraseOptions.maxWords,
+    int reservedLength = 0,
+  }) {
+    if (!isEnabled) return this;
+    final effectiveMax = maxWordsFor(
+      maxWords: maxWords,
+      separator: separator,
+      reservedLength: reservedLength,
+    );
+    return copyWith(wordCount: wordCount.clamp(1, effectiveMax));
+  }
 
   PassphraseOptions copyWith({
     int? wordCount,
@@ -196,15 +264,17 @@ class PassphraseOptions {
     'wordCase': wordCase.name,
   };
 
-  static PassphraseOptions fromJson(Map<String, Object?> json) =>
-      PassphraseOptions(
-        wordCount: (json['wordCount'] as num?)?.toInt() ?? 0,
-        separator: json['separator'] as String? ?? ' ',
-        wordCase: WordCase.values.firstWhere(
-          (c) => c.name == json['wordCase'],
-          orElse: () => WordCase.lowercase,
-        ),
-      );
+  static PassphraseOptions fromJson(
+    Map<String, Object?> json, {
+    int maxWords = PassphraseOptions.maxWords,
+  }) => PassphraseOptions(
+    wordCount: (json['wordCount'] as num?)?.toInt() ?? 0,
+    separator: json['separator'] as String? ?? ' ',
+    wordCase: WordCase.values.firstWhere(
+      (c) => c.name == json['wordCase'],
+      orElse: () => WordCase.lowercase,
+    ),
+  ).normalize(maxWords: maxWords);
 
   @override
   bool operator ==(Object other) =>
@@ -229,16 +299,93 @@ class GeneratorOptions {
   final CharsetOptions charset;
   final PassphraseOptions passphrase;
 
+  /// Lunghezza massima teorica della combinazione corrente.
+  int get worstCaseLength =>
+      passphrase.worstCaseLength(trailingSeparator: charset.isEnabled) +
+      (charset.isEnabled ? charset.length : 0);
+
+  /// Numero massimo di parole consentito per queste opzioni (in combinata
+  /// riserva lo spazio minimo necessario alla parte casuale).
+  int maxWordsFor({int maxWords = PassphraseOptions.maxWords}) =>
+      PassphraseOptions.maxWordsFor(
+        maxWords: maxWords,
+        separator: passphrase.separator,
+        reservedLength: charset.isEnabled ? charset.minimumLength : 0,
+      );
+
+  /// Lunghezza massima della parte casuale consentita per queste opzioni
+  /// senza superare [CharsetOptions.absoluteMaxLength] nel caso peggiore.
+  int maxCharsetLengthFor({int maxLength = CharsetOptions.maxLength}) {
+    final effectiveMax = maxLength.clamp(
+      CharsetOptions.maxLength,
+      CharsetOptions.absoluteMaxLength,
+    );
+    if (!passphrase.isEnabled) return effectiveMax;
+    final remaining =
+        CharsetOptions.absoluteMaxLength -
+        passphrase.worstCaseLength(trailingSeparator: true);
+    return max(charset.minimumLength, min(effectiveMax, remaining));
+  }
+
   /// Parte attiva e quantità sufficiente per gruppi e caratteri obbligatori.
-  bool get isValid =>
+  bool get isValid => isValidFor(
+    maxLength: CharsetOptions.absoluteMaxLength,
+    maxWords: PassphraseOptions.absoluteMaxWords,
+  );
+
+  /// Come [isValid], ma verifica che lunghezza e parole rientrino nei limiti.
+  bool isValidFor({
+    int maxLength = CharsetOptions.maxLength,
+    int maxWords = PassphraseOptions.maxWords,
+  }) =>
       (charset.isEnabled || passphrase.isEnabled) &&
+      (!passphrase.isEnabled ||
+          (passphrase.wordCount >= 1 && passphrase.wordCount <= maxWords)) &&
       (!charset.isEnabled ||
           (charset.length >= charset.minimumLength &&
-              charset.length <= CharsetOptions.maxLength &&
+              charset.length <= maxLength &&
               (charset.effectiveGroups.isNotEmpty ||
-                  charset.distinctRequiredCharacters.isNotEmpty)));
+                  charset.distinctRequiredCharacters.isNotEmpty))) &&
+      worstCaseLength <= CharsetOptions.absoluteMaxLength;
 
-  GeneratorOptions get normalized => copyWith(charset: charset.normalized);
+  GeneratorOptions get normalized => normalize();
+
+  /// Come [normalized], ma consente fino a [maxLength] caratteri e [maxWords]
+  /// parole garantendo che la modalità combinata resti sempre <= 65536 nel
+  /// caso peggiore.
+  GeneratorOptions normalize({
+    int maxLength = CharsetOptions.maxLength,
+    int maxWords = PassphraseOptions.maxWords,
+  }) {
+    final baseCharset = charset.normalize(maxLength: maxLength);
+    final normalizedPassphrase = passphrase.normalize(
+      maxWords: maxWords,
+      reservedLength: baseCharset.isEnabled ? baseCharset.minimumLength : 0,
+    );
+    if (normalizedPassphrase.isEnabled && baseCharset.isEnabled) {
+      final effectiveMax = maxLength.clamp(
+        CharsetOptions.maxLength,
+        CharsetOptions.absoluteMaxLength,
+      );
+      final remaining =
+          CharsetOptions.absoluteMaxLength -
+          normalizedPassphrase.worstCaseLength(trailingSeparator: true);
+      final maxAllowedLength = max(
+        baseCharset.minimumLength,
+        min(effectiveMax, remaining),
+      );
+      return copyWith(
+        charset: baseCharset.copyWith(
+          length: baseCharset.length.clamp(
+            baseCharset.minimumLength,
+            maxAllowedLength,
+          ),
+        ),
+        passphrase: normalizedPassphrase,
+      );
+    }
+    return copyWith(charset: baseCharset, passphrase: normalizedPassphrase);
+  }
 
   GeneratorOptions copyWith({
     CharsetOptions? charset,
@@ -253,15 +400,20 @@ class GeneratorOptions {
     'passphrase': passphrase.toJson(),
   };
 
-  static GeneratorOptions fromJson(Map<String, Object?> json) =>
-      GeneratorOptions(
-        charset: CharsetOptions.fromJson(
-          (json['charset'] as Map?)?.cast<String, Object?>() ?? const {},
-        ),
-        passphrase: PassphraseOptions.fromJson(
-          (json['passphrase'] as Map?)?.cast<String, Object?>() ?? const {},
-        ),
-      );
+  static GeneratorOptions fromJson(
+    Map<String, Object?> json, {
+    int maxLength = CharsetOptions.maxLength,
+    int maxWords = PassphraseOptions.maxWords,
+  }) => GeneratorOptions(
+    charset: CharsetOptions.fromJson(
+      (json['charset'] as Map?)?.cast<String, Object?>() ?? const {},
+      maxLength: maxLength,
+    ),
+    passphrase: PassphraseOptions.fromJson(
+      (json['passphrase'] as Map?)?.cast<String, Object?>() ?? const {},
+      maxWords: maxWords,
+    ),
+  ).normalize(maxLength: maxLength, maxWords: maxWords);
 
   @override
   bool operator ==(Object other) =>

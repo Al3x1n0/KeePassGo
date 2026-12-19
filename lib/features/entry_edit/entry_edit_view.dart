@@ -552,6 +552,7 @@ class _EntryEditFormState extends ConsumerState<_EntryEditForm> {
                     enabled: !busy,
                     obscure: _obscurePassword,
                     sensitive: true,
+                    maxLength: AppLimits.generatedMaxLength,
                     keyboardType: TextInputType.visiblePassword,
                     suffix: Row(
                       mainAxisSize: MainAxisSize.min,

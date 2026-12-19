@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "Очистить",
   "errorSaveRecovery": "Исходный файл может быть неполным или повреждённым. Экспортируйте проверенную зашифрованную копию перед закрытием. Личная копия для восстановления сохраняется до подтверждённого сохранения.",
   "errorDatabaseExtensionMismatch": "Выберите базу данных KeePass с расширением .kdbx.",
-  "errorKeyFileExtensionMismatch": "Выберите файл ключа с расширением .key."
+  "errorKeyFileExtensionMismatch": "Выберите файл ключа с расширением .key.",
+  "settingsGeneratorMaxLength": "Максимальное число символов «Пароль»",
+  "settingsGeneratorMaxLengthHint": "От {min} до {max} символов (по умолчанию: {defaultLength}). Значения больше {defaultLength} вводятся только с клавиатуры; ползунок ограничен {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "Введите максимальное количество символов для пароля, разрешённое генератором паролей (от {min} до {max}).",
+  "settingsGeneratorMaxLengthInvalid": "Введите число от {min} до {max}.",
+  "generatorShowFull": "Показать весь пароль",
+  "settingsGeneratorMaxWords": "Максимальное число слов «Passphrase»",
+  "settingsGeneratorMaxWordsHint": "От {min} до {max} слов (по умолчанию: {defaultWords}). Значения больше {defaultWords} вводятся только с клавиатуры; ползунок ограничен {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "Введите максимальное количество слов для парольной фразы, разрешённое генератором паролей (от {min} до {max}).",
+  "settingsGeneratorMaxWordsInvalid": "Введите число от {min} до {max}."
 }

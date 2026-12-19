@@ -1763,4 +1763,43 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch => '.key 확장자의 키 파일을 선택하세요.';
+
+  @override
+  String get settingsGeneratorMaxLength => '\"비밀번호\" 최대 문자 수';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min~$max자(기본값: $defaultLength). $defaultLength 초과 값은 키보드로만 입력할 수 있으며 슬라이더는 $defaultLength에서 멈춥니다.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return '비밀번호 생성기에서 허용할 비밀번호의 최대 문자 수를 입력하세요($min~$max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$min에서 $max 사이의 숫자를 입력하세요.';
+  }
+
+  @override
+  String get generatorShowFull => '전체 비밀번호 표시';
+
+  @override
+  String get settingsGeneratorMaxWords => '\"Passphrase\" 최대 단어 수';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min~$max단어(기본값: $defaultWords). $defaultWords 초과 값은 키보드로만 입력할 수 있으며 슬라이더는 $defaultWords에서 멈춥니다.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return '비밀번호 생성기에서 허용할 패스프레이즈의 최대 단어 수를 입력하세요($min~$max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$min에서 $max 사이의 숫자를 입력하세요.';
+  }
 }

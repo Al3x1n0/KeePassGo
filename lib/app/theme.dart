@@ -17,6 +17,10 @@ abstract final class AppGeneratorColors {
 /// Dimensioni del campo numerico modificabile del generatore.
 abstract final class AppGeneratorLayout {
   static const double quantitySide = 48;
+  static const double quantityHorizontalPadding = 8;
+  // Margine extra per assorbire differenze metriche tra font di sistema.
+  static const double quantitySafetyPadding = 12;
+  static const double fullPasswordSheetHeightFactor = 0.85;
   static const double quantityCursorWidth = 2;
   // RenderEditable riserva anche 1 dp di separazione dopo il testo.
   static const double quantityCaretInset = quantityCursorWidth + 1;
@@ -103,9 +107,15 @@ abstract final class AppLimits {
   static const int remoteUserName = 256;
   static const int sshPrivateKey = 65536;
 
-  /// Generatore: caratteri casuali, parole e separatore della passphrase.
+  /// Generatore: caratteri casuali (predefinito/slider e massimo assoluto),
+  /// soglia oltre la quale l'anteprima diventa espandibile, parole
+  /// (predefinito/slider e massimo assoluto worst-case) e separatore della
+  /// passphrase.
   static const int generatedLength = 64;
+  static const int generatedMaxLength = 65536;
+  static const int generatedPreviewCollapseLength = 256;
   static const int generatedWords = 64;
+  static const int generatedMaxWords = 3855;
   static const int wordSeparator = 8;
 
   /// Dimensione massima di un allegato (decisione D12): il

@@ -1762,4 +1762,43 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch => '拡張子が .key のキーファイルを選択してください。';
+
+  @override
+  String get settingsGeneratorMaxLength => '「パスワード」の最大文字数';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min〜$max文字（既定: $defaultLength）。$defaultLengthを超える値はキーボードでのみ入力できます（スライダーの上限は$defaultLengthです）。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'パスワードジェネレーターで許可するパスワードの最大文字数を入力してください（$min〜$max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$minから$maxまでの数値を入力してください。';
+  }
+
+  @override
+  String get generatorShowFull => 'パスワード全体を表示';
+
+  @override
+  String get settingsGeneratorMaxWords => '「Passphrase」の最大単語数';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min〜$max語（既定: $defaultWords）。$defaultWordsを超える値はキーボードでのみ入力できます（スライダーの上限は$defaultWordsです）。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'パスワードジェネレーターで許可するパスフレーズの最大単語数を入力してください（$min〜$max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$minから$maxまでの数値を入力してください。';
+  }
 }

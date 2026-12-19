@@ -1823,4 +1823,43 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch => '.key विस्ताराची की फाइल निवडा.';
+
+  @override
+  String get settingsGeneratorMaxLength => '\"पासवर्ड\" अक्षरांची कमाल संख्या';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min ते $max अक्षरांच्या दरम्यान (डीफॉल्ट: $defaultLength). $defaultLength पेक्षा जास्त मूल्य फक्त कीबोर्डद्वारे टाकता येते; स्लायडर $defaultLength वर थांबतो.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'पासवर्ड जनरेटरमध्ये पासवर्डसाठी परवानगी असलेली कमाल अक्षर संख्या टाका ($min ते $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$min ते $max दरम्यान संख्या टाका.';
+  }
+
+  @override
+  String get generatorShowFull => 'पूर्ण पासवर्ड दाखवा';
+
+  @override
+  String get settingsGeneratorMaxWords => '\"Passphrase\" शब्दांची कमाल संख्या';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min ते $max शब्दांच्या दरम्यान (डीफॉल्ट: $defaultWords). $defaultWords पेक्षा जास्त मूल्य फक्त कीबोर्डद्वारे टाकता येते; स्लायडर $defaultWords वर थांबतो.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'पासवर्ड जनरेटरमध्ये पासफ्रेझसाठी परवानगी असलेली कमाल शब्द संख्या टाका ($min ते $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$min ते $max दरम्यान संख्या टाका.';
+  }
 }

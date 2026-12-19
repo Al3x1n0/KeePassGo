@@ -333,6 +333,105 @@ void main() {
     expect(GeneratorOptions(charset: charset).isValid, isTrue);
   });
 
+  test('lunghezza massima configurabile fino a 65536 caratteri', () {
+    final charset500 = const CharsetOptions(
+      length: 500,
+      groups: {CharGroup.upperCase, CharGroup.lowerCase, CharGroup.digits},
+    ).normalize(maxLength: 500);
+    expect(charset500.length, 500);
+    final options500 = GeneratorOptions(charset: charset500);
+    expect(options500.isValid, isTrue);
+    expect(options500.isValidFor(maxLength: 64), isFalse);
+    expect(options500.isValidFor(maxLength: 500), isTrue);
+    expect(
+      generateSecret(options500, random: random),
+      hasLength(500),
+    );
+    expect(
+      GeneratorOptions.fromJson(options500.toJson(), maxLength: 500),
+      options500,
+    );
+    expect(
+      GeneratorOptions.fromJson(
+        options500.toJson(),
+      ).charset.length,
+      CharsetOptions.maxLength,
+    );
+    final charsetMax = const CharsetOptions(
+      length: 70000,
+      groups: {CharGroup.digits},
+    ).normalize(maxLength: 70000);
+    expect(charsetMax.length, CharsetOptions.absoluteMaxLength);
+    expect(
+      const GeneratorOptions(
+        charset: CharsetOptions(
+          length: CharsetOptions.absoluteMaxLength + 1,
+          groups: {CharGroup.digits},
+        ),
+      ).isValid,
+      isFalse,
+    );
+  });
+
+  test('passphrase e combinata rispettano il caso peggiore di 65536 caratteri', () {
+    final pureMax = const GeneratorOptions(
+      passphrase: PassphraseOptions(wordCount: 3855, separator: '--------'),
+    );
+    expect(pureMax.worstCaseLength, 65527);
+    expect(pureMax.isValid, isTrue);
+    expect(pureMax.isValidFor(maxWords: 64), isFalse);
+    expect(pureMax.isValidFor(maxWords: 3855), isTrue);
+    expect(
+      GeneratorOptions.fromJson(pureMax.toJson(), maxWords: 3855),
+      pureMax,
+    );
+    expect(
+      GeneratorOptions.fromJson(pureMax.toJson()).passphrase.wordCount,
+      PassphraseOptions.maxWords,
+    );
+    expect(
+      const GeneratorOptions(
+        passphrase: PassphraseOptions(wordCount: 3856, separator: '--------'),
+      ).normalize(maxWords: 3856).passphrase.wordCount,
+      PassphraseOptions.absoluteMaxWords,
+    );
+
+    final combinedOverflow = const GeneratorOptions(
+      charset: CharsetOptions(
+        length: 65536,
+        groups: {CharGroup.upperCase, CharGroup.lowerCase, CharGroup.digits},
+      ),
+      passphrase: PassphraseOptions(wordCount: 3855, separator: '--------'),
+    ).normalize(maxLength: 65536, maxWords: 3855);
+    expect(combinedOverflow.passphrase.wordCount, 3854);
+    expect(combinedOverflow.charset.length, 18);
+    expect(combinedOverflow.worstCaseLength, CharsetOptions.absoluteMaxLength);
+    expect(combinedOverflow.isValid, isTrue);
+
+    final combinedDefaultWords = const GeneratorOptions(
+      charset: CharsetOptions(length: 12, groups: {CharGroup.lowerCase}),
+      passphrase: PassphraseOptions(wordCount: 64, separator: ' '),
+    );
+    expect(
+      combinedDefaultWords.maxCharsetLengthFor(maxLength: 65536),
+      64896,
+    );
+    expect(
+      const GeneratorOptions(
+        charset: CharsetOptions(length: 12, groups: {CharGroup.lowerCase}),
+        passphrase: PassphraseOptions(wordCount: 3855, separator: ' '),
+      ).isValid,
+      isTrue,
+    );
+    expect(
+      const GeneratorOptions(
+        charset: CharsetOptions(length: 26987, groups: {CharGroup.lowerCase}),
+        passphrase: PassphraseOptions(wordCount: 3855, separator: ' '),
+      ).isValid,
+      isFalse,
+    );
+  });
+
   test('opzioni salvate e rilette in JSON', () {
     for (final options in generatorProfiles.values) {
       expect(GeneratorOptions.fromJson(options.toJson()), options);

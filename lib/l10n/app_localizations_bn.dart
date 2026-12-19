@@ -1818,4 +1818,45 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       '.key এক্সটেনশনের কী ফাইল বেছে নিন।';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      '\"পাসওয়ার্ড\" অক্ষরের সর্বোচ্চ সংখ্যা';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min থেকে $max অক্ষরের মধ্যে (ডিফল্ট: $defaultLength)। $defaultLength-এর বেশি মান শুধু কীবোর্ড দিয়ে লেখা যাবে; স্লাইডার $defaultLength-এ থেমে যায়।';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'পাসওয়ার্ড জেনারেটরে পাসওয়ার্ডের জন্য অনুমোদিত অক্ষরের সর্বোচ্চ সংখ্যা লিখুন ($min থেকে $max)।';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$min থেকে $max-এর মধ্যে একটি সংখ্যা লিখুন।';
+  }
+
+  @override
+  String get generatorShowFull => 'সম্পূর্ণ পাসওয়ার্ড দেখান';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      '\"Passphrase\" শব্দের সর্বোচ্চ সংখ্যা';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min থেকে $max শব্দের মধ্যে (ডিফল্ট: $defaultWords)। $defaultWords-এর বেশি মান শুধু কীবোর্ড দিয়ে লেখা যাবে; স্লাইডার $defaultWords-এ থামে।';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'পাসওয়ার্ড জেনারেটরে পাসফ্রেজের জন্য অনুমোদিত শব্দের সর্বোচ্চ সংখ্যা লিখুন ($min থেকে $max)।';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$min থেকে $max-এর মধ্যে একটি সংখ্যা লিখুন।';
+  }
 }

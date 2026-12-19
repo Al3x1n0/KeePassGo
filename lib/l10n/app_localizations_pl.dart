@@ -1844,4 +1844,43 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Wybierz plik klucza z rozszerzeniem .key.';
+
+  @override
+  String get settingsGeneratorMaxLength => 'Maksymalna liczba znaków „Hasło”';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Od $min do $max znaków (domyślnie: $defaultLength). Wartości powyżej $defaultLength można wpisać tylko z klawiatury; suwak kończy się na $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Wpisz maksymalną liczbę znaków dla hasła dozwoloną przez generator haseł (od $min do $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Wpisz liczbę od $min do $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Pokaż pełne hasło';
+
+  @override
+  String get settingsGeneratorMaxWords => 'Maksymalna liczba słów „Passphrase”';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Od $min do $max słów (domyślnie: $defaultWords). Wartości powyżej $defaultWords można wpisać tylko z klawiatury; suwak kończy się na $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Wpisz maksymalną liczbę słów dla hasła słownego dozwoloną przez generator haseł (od $min do $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Wpisz liczbę od $min do $max.';
+  }
 }

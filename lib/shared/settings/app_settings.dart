@@ -23,6 +23,8 @@ class AppSettings {
     this.singleProtectedField = false,
     this.maskTotp = true,
     this.expireTanOnOpen = true,
+    this.generatorMaxLength = defaultGeneratorMaxLength,
+    this.generatorMaxWords = defaultGeneratorMaxWords,
     this.showUserNameInList = true,
     this.showGroupNameInSearch = true,
     this.showGroupInEntry = false,
@@ -101,6 +103,18 @@ class AppSettings {
   /// Segna le voci TAN come scadute quando vengono aperte.
   final bool expireTanOnOpen;
 
+  /// Lunghezza massima consentita per le password generate (64–65536).
+  final int generatorMaxLength;
+  static const minGeneratorMaxLength = 64;
+  static const maxGeneratorMaxLength = 65536;
+  static const defaultGeneratorMaxLength = minGeneratorMaxLength;
+
+  /// Numero massimo di parole consentito per le passphrase (64–3855).
+  final int generatorMaxWords;
+  static const minGeneratorMaxWords = 64;
+  static const maxGeneratorMaxWords = 3855;
+  static const defaultGeneratorMaxWords = minGeneratorMaxWords;
+
   /// Nome utente sotto il titolo negli elenchi (`ShowUsernameInList_key`).
   final bool showUserNameInList;
 
@@ -150,6 +164,8 @@ class AppSettings {
     bool? singleProtectedField,
     bool? maskTotp,
     bool? expireTanOnOpen,
+    int? generatorMaxLength,
+    int? generatorMaxWords,
     bool? showUserNameInList,
     bool? showGroupNameInSearch,
     bool? showGroupInEntry,
@@ -174,6 +190,8 @@ class AppSettings {
     singleProtectedField: singleProtectedField ?? this.singleProtectedField,
     maskTotp: maskTotp ?? this.maskTotp,
     expireTanOnOpen: expireTanOnOpen ?? this.expireTanOnOpen,
+    generatorMaxLength: generatorMaxLength ?? this.generatorMaxLength,
+    generatorMaxWords: generatorMaxWords ?? this.generatorMaxWords,
     showUserNameInList: showUserNameInList ?? this.showUserNameInList,
     showGroupNameInSearch: showGroupNameInSearch ?? this.showGroupNameInSearch,
     showGroupInEntry: showGroupInEntry ?? this.showGroupInEntry,
@@ -202,6 +220,8 @@ class AppSettings {
       other.singleProtectedField == singleProtectedField &&
       other.maskTotp == maskTotp &&
       other.expireTanOnOpen == expireTanOnOpen &&
+      other.generatorMaxLength == generatorMaxLength &&
+      other.generatorMaxWords == generatorMaxWords &&
       other.showUserNameInList == showUserNameInList &&
       other.showGroupNameInSearch == showGroupNameInSearch &&
       other.showGroupInEntry == showGroupInEntry &&
@@ -226,6 +246,8 @@ class AppSettings {
     singleProtectedField,
     maskTotp,
     expireTanOnOpen,
+    generatorMaxLength,
+    generatorMaxWords,
     showUserNameInList,
     showGroupNameInSearch,
     showGroupInEntry,
@@ -256,6 +278,8 @@ class AppSettingsRepository {
   static const _singleProtectedField = 'settings.single_protected_field';
   static const _maskTotp = 'settings.mask_totp';
   static const _expireTanOnOpen = 'settings.expire_tan_on_open';
+  static const _generatorMaxLength = 'settings.generator_max_length';
+  static const _generatorMaxWords = 'settings.generator_max_words';
   static const _showUserNameInList = 'settings.show_user_name_in_list';
   static const _showGroupNameInSearch = 'settings.show_group_name_in_search';
   static const _showGroupInEntry = 'settings.show_group_in_entry';
@@ -313,6 +337,12 @@ class AppSettingsRepository {
       ),
       maskTotp: flag(_maskTotp, defaults.maskTotp),
       expireTanOnOpen: flag(_expireTanOnOpen, defaults.expireTanOnOpen),
+      generatorMaxLength: _validatedGeneratorMaxLength(
+        _prefs.get(_generatorMaxLength),
+      ),
+      generatorMaxWords: _validatedGeneratorMaxWords(
+        _prefs.get(_generatorMaxWords),
+      ),
       showUserNameInList: flag(
         _showUserNameInList,
         defaults.showUserNameInList,
@@ -365,6 +395,14 @@ class AppSettingsRepository {
     );
     await _prefs.setBool(_maskTotp, settings.maskTotp);
     await _prefs.setBool(_expireTanOnOpen, settings.expireTanOnOpen);
+    await _prefs.setInt(
+      _generatorMaxLength,
+      _validatedGeneratorMaxLength(settings.generatorMaxLength),
+    );
+    await _prefs.setInt(
+      _generatorMaxWords,
+      _validatedGeneratorMaxWords(settings.generatorMaxWords),
+    );
     await _prefs.setBool(_showUserNameInList, settings.showUserNameInList);
     await _prefs.setBool(
       _showGroupNameInSearch,
@@ -399,6 +437,20 @@ class AppSettingsRepository {
 
   Future<void> markNotificationPermissionRequested() =>
       _prefs.setBool(_permissionRequested, true);
+
+  static int _validatedGeneratorMaxLength(Object? value) =>
+      value is int &&
+          value >= AppSettings.minGeneratorMaxLength &&
+          value <= AppSettings.maxGeneratorMaxLength
+      ? value
+      : AppSettings.defaultGeneratorMaxLength;
+
+  static int _validatedGeneratorMaxWords(Object? value) =>
+      value is int &&
+          value >= AppSettings.minGeneratorMaxWords &&
+          value <= AppSettings.maxGeneratorMaxWords
+      ? value
+      : AppSettings.defaultGeneratorMaxWords;
 
   static int _validatedRecentPasswordLimit(Object? value) =>
       value is int && AppSettings.recentPasswordLimits.contains(value)

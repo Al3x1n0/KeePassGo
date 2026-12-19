@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "Dọn sạch",
   "errorSaveRecovery": "Tệp gốc có thể chưa hoàn chỉnh hoặc bị hỏng. Hãy xuất bản sao được mã hóa đã xác minh trước khi đóng. Bản sao khôi phục riêng tư được giữ lại cho đến khi xác minh lần lưu.",
   "errorDatabaseExtensionMismatch": "Hãy chọn tệp cơ sở dữ liệu KeePass có phần mở rộng .kdbx.",
-  "errorKeyFileExtensionMismatch": "Hãy chọn tệp khóa có phần mở rộng .key."
+  "errorKeyFileExtensionMismatch": "Hãy chọn tệp khóa có phần mở rộng .key.",
+  "settingsGeneratorMaxLength": "Số ký tự tối đa của \"Mật khẩu\"",
+  "settingsGeneratorMaxLengthHint": "Từ {min} đến {max} ký tự (mặc định: {defaultLength}). Giá trị lớn hơn {defaultLength} chỉ nhập được bằng bàn phím; thanh trượt dừng ở {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "Nhập số ký tự tối đa cho mật khẩu được phép trong trình tạo mật khẩu (từ {min} đến {max}).",
+  "settingsGeneratorMaxLengthInvalid": "Nhập một số từ {min} đến {max}.",
+  "generatorShowFull": "Hiện toàn bộ mật khẩu",
+  "settingsGeneratorMaxWords": "Số từ tối đa của \"Passphrase\"",
+  "settingsGeneratorMaxWordsHint": "Từ {min} đến {max} từ (mặc định: {defaultWords}). Giá trị lớn hơn {defaultWords} chỉ nhập được bằng bàn phím; thanh trượt dừng ở {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "Nhập số từ tối đa cho cụm mật khẩu được phép trong trình tạo mật khẩu (từ {min} đến {max}).",
+  "settingsGeneratorMaxWordsInvalid": "Nhập một số từ {min} đến {max}."
 }

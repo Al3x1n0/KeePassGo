@@ -3356,6 +3356,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a key file with the .key extension.'**
   String get errorKeyFileExtensionMismatch;
+
+  /// No description provided for @settingsGeneratorMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum \"Password\" character count'**
+  String get settingsGeneratorMaxLength;
+
+  /// No description provided for @settingsGeneratorMaxLengthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max} characters (default: {defaultLength}). Values above {defaultLength} can only be entered via the keyboard; the slider stops at {defaultLength}.'**
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength);
+
+  /// No description provided for @settingsGeneratorMaxLengthDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the maximum number of characters for the password allowed by the password generator (from {min} to {max}).'**
+  String settingsGeneratorMaxLengthDialogBody(int min, int max);
+
+  /// No description provided for @settingsGeneratorMaxLengthInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between {min} and {max}.'**
+  String settingsGeneratorMaxLengthInvalid(int min, int max);
+
+  /// No description provided for @generatorShowFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Show full password'**
+  String get generatorShowFull;
+
+  /// No description provided for @settingsGeneratorMaxWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum \"Passphrase\" word count'**
+  String get settingsGeneratorMaxWords;
+
+  /// No description provided for @settingsGeneratorMaxWordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max} words (default: {defaultWords}). Values above {defaultWords} can only be entered via the keyboard; the slider stops at {defaultWords}.'**
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords);
+
+  /// No description provided for @settingsGeneratorMaxWordsDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the maximum number of words for the passphrase allowed by the password generator (from {min} to {max}).'**
+  String settingsGeneratorMaxWordsDialogBody(int min, int max);
+
+  /// No description provided for @settingsGeneratorMaxWordsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between {min} and {max}.'**
+  String settingsGeneratorMaxWordsInvalid(int min, int max);
 }
 
 class _AppLocalizationsDelegate

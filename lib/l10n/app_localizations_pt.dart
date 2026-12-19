@@ -1844,4 +1844,45 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Selecione um arquivo de chave com a extensão .key.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Número máximo de caracteres \"Senha\"';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Entre $min e $max caracteres (padrão: $defaultLength). Valores acima de $defaultLength só podem ser inseridos pelo teclado; o controle deslizante para em $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Informe o número máximo de caracteres para a senha permitido pelo gerador de senhas (de $min a $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Informe um número entre $min e $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Mostrar senha completa';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      'Número máximo de palavras \"Passphrase\"';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Entre $min e $max palavras (padrão: $defaultWords). Valores acima de $defaultWords só podem ser inseridos pelo teclado; o controle deslizante para em $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Informe o número máximo de palavras para a frase secreta permitido pelo gerador de senhas (de $min a $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Informe um número entre $min e $max.';
+  }
 }

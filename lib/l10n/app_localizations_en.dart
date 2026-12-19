@@ -1824,4 +1824,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Select a key file with the .key extension.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Maximum \"Password\" character count';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Between $min and $max characters (default: $defaultLength). Values above $defaultLength can only be entered via the keyboard; the slider stops at $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Enter the maximum number of characters for the password allowed by the password generator (from $min to $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Enter a number between $min and $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Show full password';
+
+  @override
+  String get settingsGeneratorMaxWords => 'Maximum \"Passphrase\" word count';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Between $min and $max words (default: $defaultWords). Values above $defaultWords can only be entered via the keyboard; the slider stops at $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Enter the maximum number of words for the passphrase allowed by the password generator (from $min to $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Enter a number between $min and $max.';
+  }
 }

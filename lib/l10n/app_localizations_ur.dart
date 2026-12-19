@@ -1824,4 +1824,45 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       '.key ایکسٹینشن والی کلید فائل منتخب کریں۔';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      '\"پاس ورڈ\" حروف کی زیادہ سے زیادہ تعداد';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '$min سے $max حروف کے درمیان (طے شدہ: $defaultLength)۔ $defaultLength سے بڑی قدریں صرف کی بورڈ سے درج کی جا سکتی ہیں؛ سلائیڈر $defaultLength پر رک جاتا ہے۔';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'پاس ورڈ جنریٹر کی جانب سے پاس ورڈ کے لیے اجازت شدہ حروف کی زیادہ سے زیادہ تعداد درج کریں ($min سے $max)۔';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '$min اور $max کے درمیان کوئی عدد درج کریں۔';
+  }
+
+  @override
+  String get generatorShowFull => 'مکمل پاس ورڈ دکھائیں';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      '\"Passphrase\" الفاظ کی زیادہ سے زیادہ تعداد';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '$min سے $max الفاظ کے درمیان (طے شدہ: $defaultWords)۔ $defaultWords سے بڑی قدریں صرف کی بورڈ سے درج کی جا سکتی ہیں؛ سلائیڈر $defaultWords پر رک جاتا ہے۔';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'پاس ورڈ جنریٹر کی جانب سے پاس فریز کے لیے اجازت شدہ الفاظ کی زیادہ سے زیادہ تعداد درج کریں ($min سے $max)۔';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '$min اور $max کے درمیان کوئی عدد درج کریں۔';
+  }
 }

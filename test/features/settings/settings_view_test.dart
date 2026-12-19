@@ -693,7 +693,7 @@ void main() {
           await tester.pumpWidget(app(scope, locale: locale, textScale: 2));
           await tester.pumpAndSettle();
           final tile = find.widgetWithText(ListTile, l10n.settingsAppVersion);
-          await tester.scrollUntilVisible(tile, 250);
+          await tester.scrollUntilVisible(tile, 250, maxScrolls: 100);
           await tester.ensureVisible(tile);
           await tester.pumpAndSettle();
           final before = tester.getRect(tile);
@@ -848,6 +848,137 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.widget<SwitchListTile>(singleToggle).value, isFalse);
       expect(tester.widget<SwitchListTile>(singleToggle).onChanged, isNotNull);
+    },
+  );
+
+  testWidgets(
+    'lunghezza massima generatore: valida intervallo 64-65536 in Sicurezza',
+    (tester) async {
+      // given
+      viewport(tester, const Size(800, 4000));
+      final scope = await container();
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.pumpWidget(app(scope, locale: const Locale('it')));
+      await tester.pumpAndSettle();
+      final tile = find.byKey(
+        const ValueKey('settings-generator-max-length'),
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('settings-security')),
+          matching: tile,
+        ),
+        findsOneWidget,
+      );
+      // when: apre il dialog e inserisce un valore fuori intervallo
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      final input = find.byKey(
+        const ValueKey('settings-generator-max-length-input'),
+      );
+      await tester.enterText(input, '63');
+      await tester.tap(find.text(l10n.entryEditSave));
+      await tester.pumpAndSettle();
+      // then: errore visibile e dialog aperto
+      expect(
+        find.text(l10n.settingsGeneratorMaxLengthInvalid(64, 65536)),
+        findsOneWidget,
+      );
+      expect(scope.read(settingsViewModelProvider).generatorMaxLength, 64);
+      // when: inserisce un valore valido e salva
+      await tester.enterText(input, '500');
+      await tester.tap(find.text(l10n.entryEditSave));
+      await tester.pumpAndSettle();
+      // then: valore aggiornato e salvato
+      expect(scope.read(settingsViewModelProvider).generatorMaxLength, 500);
+      expect(
+        find.descendant(of: tile, matching: find.text('500')),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'massimo numero parole passphrase: valida intervallo 64-3855 in Sicurezza',
+    (tester) async {
+      // given
+      viewport(tester, const Size(800, 4000));
+      final scope = await container();
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.pumpWidget(app(scope, locale: const Locale('it')));
+      await tester.pumpAndSettle();
+      final tile = find.byKey(
+        const ValueKey('settings-generator-max-words'),
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('settings-security')),
+          matching: tile,
+        ),
+        findsOneWidget,
+      );
+      // when: apre il dialog e inserisce un valore fuori intervallo
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      final input = find.byKey(
+        const ValueKey('settings-generator-max-words-input'),
+      );
+      await tester.enterText(input, '3856');
+      await tester.tap(find.text(l10n.entryEditSave));
+      await tester.pumpAndSettle();
+      // then: errore visibile e dialog aperto
+      expect(
+        find.text(l10n.settingsGeneratorMaxWordsInvalid(64, 3855)),
+        findsOneWidget,
+      );
+      expect(scope.read(settingsViewModelProvider).generatorMaxWords, 64);
+      // when: inserisce un valore valido e salva
+      await tester.enterText(input, '500');
+      await tester.tap(find.text(l10n.entryEditSave));
+      await tester.pumpAndSettle();
+      // then: valore aggiornato e salvato
+      expect(scope.read(settingsViewModelProvider).generatorMaxWords, 500);
+      expect(
+        find.descendant(of: tile, matching: find.text('500')),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'riga selezione impostazioni: il valore breve non schiaccia il titolo al 60%',
+    (tester) async {
+      // given
+      viewport(tester, const Size(360, 4000));
+      final scope = await container();
+      await scope
+          .read(settingsViewModelProvider.notifier)
+          .update(
+            scope
+                .read(settingsViewModelProvider)
+                .copyWith(generatorMaxLength: 65536),
+          );
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.pumpWidget(app(scope, locale: const Locale('it')));
+      await tester.pumpAndSettle();
+      final tile = find.byKey(
+        const ValueKey('settings-generator-max-length'),
+      );
+      final titleBox = tester.getSize(
+        find.descendant(
+          of: tile,
+          matching: find.text(l10n.settingsGeneratorMaxLength),
+        ),
+      );
+      final valueBox = tester.getSize(
+        find.descendant(of: tile, matching: find.text('65536')),
+      );
+      // then: il titolo ottiene la netta maggioranza della larghezza e il valore è in grassetto
+      expect(titleBox.width, greaterThan(valueBox.width * 2));
+      final valueWidget = tester.widget<Text>(
+        find.descendant(of: tile, matching: find.text('65536')),
+      );
+      expect(valueWidget.style?.fontWeight, FontWeight.bold);
     },
   );
 }

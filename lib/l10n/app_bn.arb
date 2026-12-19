@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "খালি করুন",
   "errorSaveRecovery": "মূল ফাইলটি অসম্পূর্ণ বা ক্ষতিগ্রস্ত হতে পারে। বন্ধ করার আগে যাচাইকৃত এনক্রিপ্ট করা কপিটি এখনই রপ্তানি করুন। সংরক্ষণ যাচাই না হওয়া পর্যন্ত একটি ব্যক্তিগত পুনরুদ্ধার কপি রাখা হয়।",
   "errorDatabaseExtensionMismatch": ".kdbx এক্সটেনশনের KeePass ডেটাবেস ফাইল বেছে নিন।",
-  "errorKeyFileExtensionMismatch": ".key এক্সটেনশনের কী ফাইল বেছে নিন।"
+  "errorKeyFileExtensionMismatch": ".key এক্সটেনশনের কী ফাইল বেছে নিন।",
+  "settingsGeneratorMaxLength": "\"পাসওয়ার্ড\" অক্ষরের সর্বোচ্চ সংখ্যা",
+  "settingsGeneratorMaxLengthHint": "{min} থেকে {max} অক্ষরের মধ্যে (ডিফল্ট: {defaultLength})। {defaultLength}-এর বেশি মান শুধু কীবোর্ড দিয়ে লেখা যাবে; স্লাইডার {defaultLength}-এ থেমে যায়।",
+  "settingsGeneratorMaxLengthDialogBody": "পাসওয়ার্ড জেনারেটরে পাসওয়ার্ডের জন্য অনুমোদিত অক্ষরের সর্বোচ্চ সংখ্যা লিখুন ({min} থেকে {max})।",
+  "settingsGeneratorMaxLengthInvalid": "{min} থেকে {max}-এর মধ্যে একটি সংখ্যা লিখুন।",
+  "generatorShowFull": "সম্পূর্ণ পাসওয়ার্ড দেখান",
+  "settingsGeneratorMaxWords": "\"Passphrase\" শব্দের সর্বোচ্চ সংখ্যা",
+  "settingsGeneratorMaxWordsHint": "{min} থেকে {max} শব্দের মধ্যে (ডিফল্ট: {defaultWords})। {defaultWords}-এর বেশি মান শুধু কীবোর্ড দিয়ে লেখা যাবে; স্লাইডার {defaultWords}-এ থামে।",
+  "settingsGeneratorMaxWordsDialogBody": "পাসওয়ার্ড জেনারেটরে পাসফ্রেজের জন্য অনুমোদিত শব্দের সর্বোচ্চ সংখ্যা লিখুন ({min} থেকে {max})।",
+  "settingsGeneratorMaxWordsInvalid": "{min} থেকে {max}-এর মধ্যে একটি সংখ্যা লিখুন।"
 }

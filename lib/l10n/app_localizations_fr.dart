@@ -1857,4 +1857,45 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Sélectionnez un fichier clé avec l’extension .key.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Nombre maximal de caractères « Mot de passe »';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Entre $min et $max caractères (par défaut : $defaultLength). Les valeurs supérieures à $defaultLength se saisissent uniquement au clavier ; le curseur s’arrête à $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Saisissez le nombre maximal de caractères pour le mot de passe autorisé par le générateur de mots de passe (de $min à $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Saisissez un nombre entre $min et $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Afficher le mot de passe complet';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      'Nombre maximal de mots « Passphrase »';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Entre $min et $max mots (par défaut : $defaultWords). Les valeurs supérieures à $defaultWords se saisissent uniquement au clavier ; le curseur s’arrête à $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Saisissez le nombre maximal de mots pour la phrase secrète autorisé par le générateur de mots de passe (de $min à $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Saisissez un nombre entre $min et $max.';
+  }
 }

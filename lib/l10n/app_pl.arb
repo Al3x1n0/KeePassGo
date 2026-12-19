@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "Opróżnij",
   "errorSaveRecovery": "Oryginalny plik może być niekompletny lub uszkodzony. Przed zamknięciem wyeksportuj sprawdzoną zaszyfrowaną kopię. Prywatna kopia odzyskiwania jest zachowywana do zweryfikowania zapisu.",
   "errorDatabaseExtensionMismatch": "Wybierz bazę danych KeePass z rozszerzeniem .kdbx.",
-  "errorKeyFileExtensionMismatch": "Wybierz plik klucza z rozszerzeniem .key."
+  "errorKeyFileExtensionMismatch": "Wybierz plik klucza z rozszerzeniem .key.",
+  "settingsGeneratorMaxLength": "Maksymalna liczba znaków „Hasło”",
+  "settingsGeneratorMaxLengthHint": "Od {min} do {max} znaków (domyślnie: {defaultLength}). Wartości powyżej {defaultLength} można wpisać tylko z klawiatury; suwak kończy się na {defaultLength}.",
+  "settingsGeneratorMaxLengthDialogBody": "Wpisz maksymalną liczbę znaków dla hasła dozwoloną przez generator haseł (od {min} do {max}).",
+  "settingsGeneratorMaxLengthInvalid": "Wpisz liczbę od {min} do {max}.",
+  "generatorShowFull": "Pokaż pełne hasło",
+  "settingsGeneratorMaxWords": "Maksymalna liczba słów „Passphrase”",
+  "settingsGeneratorMaxWordsHint": "Od {min} do {max} słów (domyślnie: {defaultWords}). Wartości powyżej {defaultWords} można wpisać tylko z klawiatury; suwak kończy się na {defaultWords}.",
+  "settingsGeneratorMaxWordsDialogBody": "Wpisz maksymalną liczbę słów dla hasła słownego dozwoloną przez generator haseł (od {min} do {max}).",
+  "settingsGeneratorMaxWordsInvalid": "Wpisz liczbę od {min} do {max}."
 }

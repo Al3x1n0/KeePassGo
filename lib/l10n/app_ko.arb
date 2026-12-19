@@ -536,5 +536,14 @@
   "recycleBinEmptyConfirm": "비우기",
   "errorSaveRecovery": "원본 파일이 불완전하거나 손상되었을 수 있습니다. 닫기 전에 검증된 암호화 사본을 지금 내보내세요. 저장이 검증될 때까지 비공개 복구 사본이 유지됩니다.",
   "errorDatabaseExtensionMismatch": ".kdbx 확장자의 KeePass 데이터베이스 파일을 선택하세요.",
-  "errorKeyFileExtensionMismatch": ".key 확장자의 키 파일을 선택하세요."
+  "errorKeyFileExtensionMismatch": ".key 확장자의 키 파일을 선택하세요.",
+  "settingsGeneratorMaxLength": "\"비밀번호\" 최대 문자 수",
+  "settingsGeneratorMaxLengthHint": "{min}~{max}자(기본값: {defaultLength}). {defaultLength} 초과 값은 키보드로만 입력할 수 있으며 슬라이더는 {defaultLength}에서 멈춥니다.",
+  "settingsGeneratorMaxLengthDialogBody": "비밀번호 생성기에서 허용할 비밀번호의 최대 문자 수를 입력하세요({min}~{max}).",
+  "settingsGeneratorMaxLengthInvalid": "{min}에서 {max} 사이의 숫자를 입력하세요.",
+  "generatorShowFull": "전체 비밀번호 표시",
+  "settingsGeneratorMaxWords": "\"Passphrase\" 최대 단어 수",
+  "settingsGeneratorMaxWordsHint": "{min}~{max}단어(기본값: {defaultWords}). {defaultWords} 초과 값은 키보드로만 입력할 수 있으며 슬라이더는 {defaultWords}에서 멈춥니다.",
+  "settingsGeneratorMaxWordsDialogBody": "비밀번호 생성기에서 허용할 패스프레이즈의 최대 단어 수를 입력하세요({min}~{max}).",
+  "settingsGeneratorMaxWordsInvalid": "{min}에서 {max} 사이의 숫자를 입력하세요."
 }

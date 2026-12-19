@@ -1821,4 +1821,43 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Hãy chọn tệp khóa có phần mở rộng .key.';
+
+  @override
+  String get settingsGeneratorMaxLength => 'Số ký tự tối đa của \"Mật khẩu\"';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Từ $min đến $max ký tự (mặc định: $defaultLength). Giá trị lớn hơn $defaultLength chỉ nhập được bằng bàn phím; thanh trượt dừng ở $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Nhập số ký tự tối đa cho mật khẩu được phép trong trình tạo mật khẩu (từ $min đến $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Nhập một số từ $min đến $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Hiện toàn bộ mật khẩu';
+
+  @override
+  String get settingsGeneratorMaxWords => 'Số từ tối đa của \"Passphrase\"';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Từ $min đến $max từ (mặc định: $defaultWords). Giá trị lớn hơn $defaultWords chỉ nhập được bằng bàn phím; thanh trượt dừng ở $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Nhập số từ tối đa cho cụm mật khẩu được phép trong trình tạo mật khẩu (từ $min đến $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Nhập một số từ $min đến $max.';
+  }
 }

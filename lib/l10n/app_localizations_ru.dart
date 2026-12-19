@@ -1840,4 +1840,45 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Выберите файл ключа с расширением .key.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Максимальное число символов «Пароль»';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'От $min до $max символов (по умолчанию: $defaultLength). Значения больше $defaultLength вводятся только с клавиатуры; ползунок ограничен $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Введите максимальное количество символов для пароля, разрешённое генератором паролей (от $min до $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Введите число от $min до $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Показать весь пароль';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      'Максимальное число слов «Passphrase»';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'От $min до $max слов (по умолчанию: $defaultWords). Значения больше $defaultWords вводятся только с клавиатуры; ползунок ограничен $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Введите максимальное количество слов для парольной фразы, разрешённое генератором паролей (от $min до $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Введите число от $min до $max.';
+  }
 }

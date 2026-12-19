@@ -1729,6 +1729,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch => '请选择扩展名为 .key 的密钥文件。';
+
+  @override
+  String get settingsGeneratorMaxLength => '“密码”最大字符数';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '介于 $min 到 $max 个字符之间（默认：$defaultLength）。超过 $defaultLength 的值只能通过键盘输入，滑块上限为 $defaultLength。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return '请输入密码生成器允许的密码最大字符数（$min 至 $max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '请输入 $min 到 $max 之间的数字。';
+  }
+
+  @override
+  String get generatorShowFull => '显示完整密码';
+
+  @override
+  String get settingsGeneratorMaxWords => '“Passphrase”最大词数';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '介于 $min 到 $max 个词之间（默认：$defaultWords）。超过 $defaultWords 的值只能通过键盘输入，滑块上限为 $defaultWords。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return '请输入密码生成器允许的口令短语最大词数（$min 至 $max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '请输入 $min 到 $max 之间的数字。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3456,4 +3495,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get errorKeyFileExtensionMismatch => '請選擇副檔名為 .key 的金鑰檔案。';
+
+  @override
+  String get settingsGeneratorMaxLength => '「密碼」最大字元數';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return '介於 $min 到 $max 個字元之間（預設：$defaultLength）。超過 $defaultLength 的值只能透過鍵盤輸入，滑桿上限為 $defaultLength。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return '請輸入密碼產生器允許的密碼最大字元數（$min 至 $max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return '請輸入 $min 到 $max 之間的數字。';
+  }
+
+  @override
+  String get generatorShowFull => '顯示完整密碼';
+
+  @override
+  String get settingsGeneratorMaxWords => '「Passphrase」最大詞數';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return '介於 $min 到 $max 個詞之間（預設：$defaultWords）。超過 $defaultWords 的值只能透過鍵盤輸入，滑桿上限為 $defaultWords。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return '請輸入密碼產生器允許的密碼短語最大詞數（$min 至 $max）。';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return '請輸入 $min 到 $max 之間的數字。';
+  }
 }

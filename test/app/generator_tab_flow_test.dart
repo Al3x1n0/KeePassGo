@@ -14,6 +14,7 @@ import 'package:keepass_mobile/l10n/app_localizations.dart';
 import 'package:keepass_mobile/shared/database/database_session.dart';
 import 'package:keepass_mobile/shared/database/item_edits.dart';
 import 'package:keepass_mobile/shared/database/kdbx_items.dart';
+import 'package:keepass_mobile/shared/settings/app_settings.dart';
 import 'package:keepass_mobile/shared/storage/file_storage.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -516,12 +517,14 @@ void main() {
           final input = tester.widget<TextField>(field);
           expect(input.decoration!.fillColor, AppColors.white);
           expect(input.style!.color, AppColors.ink);
-          expect(tester.getSize(field), const Size(48, 48));
+          expect(tester.getSize(field).width, greaterThanOrEqualTo(48));
+          expect(tester.getSize(field).height, lessThanOrEqualTo(48));
           final background = find
               .ancestor(of: field, matching: find.byType(Material))
               .first;
           expect(tester.widget<Material>(background).color, AppColors.white);
-          expect(tester.getSize(background), const Size(48, 48));
+          expect(tester.getSize(background).height, 48);
+          expect(tester.getSize(background).width, greaterThanOrEqualTo(48));
           expect(
             tester.widget<Material>(background).clipBehavior,
             Clip.antiAlias,
@@ -763,6 +766,231 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'limite personalizzato: slider fermo a 64, campo fino a 500 e anteprima espandibile',
+    (tester) async {
+      // given
+      final container = await _pump(tester);
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.tap(_tab(l10n.navigationGenerate));
+      await tester.pumpAndSettle();
+      await container
+          .read(appSettingsProvider.notifier)
+          .update(
+            container
+                .read(appSettingsProvider)
+                .copyWith(generatorMaxLength: 500),
+          );
+      await tester.pumpAndSettle();
+      final scrollable = find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      Future<void> reveal(Finder target) async {
+        tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(target, 150, scrollable: scrollable);
+        await tester.pumpAndSettle();
+      }
+      final slider = find.byType(Slider);
+      await reveal(slider);
+      expect(tester.widget<Slider>(slider).max, AppLimits.generatedLength);
+      // when: inserisce 500 da tastiera
+      final lengthField = find.byKey(
+        const ValueKey('generator-password-length'),
+      );
+      await reveal(lengthField);
+      await tester.enterText(lengthField, '500');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      // then: password generata di 500 caratteri, slider fermo a 64, anteprima compressa
+      final state = container.read(tabGeneratorViewModelProvider);
+      expect(state.value, hasLength(500));
+      await reveal(slider);
+      expect(tester.widget<Slider>(slider).value, AppLimits.generatedLength);
+      final toggle = find.byKey(const ValueKey('generator-value-toggle'));
+      await reveal(toggle);
+      expect(find.text(l10n.generatorShowFull), findsOneWidget);
+      final previewSpan =
+          tester.widget<Text>(find.byKey(GeneratorView.valueKey)).textSpan
+              as TextSpan;
+      expect(previewSpan.toPlainText(), isNot(state.value));
+      expect(previewSpan.children, isNotEmpty);
+      // when: apre la bottom sheet con la password completa
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      // then: bottom sheet con titolo, copia, rigenera a destra e testo colorato
+      final sheetList = find.byKey(
+        const ValueKey('generator-full-password-list'),
+      );
+      final sheetCopy = find.byKey(
+        const ValueKey('generator-full-password-copy'),
+      );
+      final sheetRegenerate = find.byKey(
+        const ValueKey('generator-full-password-regenerate'),
+      );
+      expect(sheetList, findsOneWidget);
+      expect(sheetCopy, findsOneWidget);
+      expect(sheetRegenerate, findsOneWidget);
+      expect(
+        tester.getCenter(sheetCopy).dx,
+        lessThan(tester.getCenter(sheetRegenerate).dx),
+      );
+      final previousValue = container.read(tabGeneratorViewModelProvider).value;
+      await tester.tap(sheetRegenerate);
+      await tester.pumpAndSettle();
+      expect(
+        container.read(tabGeneratorViewModelProvider).value,
+        isNot(previousValue),
+      );
+      expect(
+        container.read(tabGeneratorViewModelProvider).value,
+        hasLength(500),
+      );
+      Navigator.of(tester.element(sheetList), rootNavigator: true).pop();
+      await tester.pumpAndSettle();
+      // when: inserisce 999 -> limitato al massimo configurato (500)
+      await reveal(lengthField);
+      await tester.enterText(lengthField, '999');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(container.read(tabGeneratorViewModelProvider).value, hasLength(500));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'cambio scheda tra Password, Passphrase e Combinata conserva i limiti scelti',
+    (tester) async {
+      // given
+      final container = await _pump(tester);
+      final l10n = lookupAppLocalizations(const Locale('it'));
+      await tester.tap(_tab(l10n.navigationGenerate));
+      await tester.pumpAndSettle();
+      await container
+          .read(appSettingsProvider.notifier)
+          .update(
+            container.read(appSettingsProvider).copyWith(
+              generatorMaxLength: 65536,
+              generatorMaxWords: 3855,
+            ),
+          );
+      await tester.pumpAndSettle();
+      final scrollable = find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      Future<void> reveal(Finder target) async {
+        tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(target, 150, scrollable: scrollable);
+        await tester.pumpAndSettle();
+      }
+      Future<void> selectMode(String label) async {
+        final segment = find.descendant(
+          of: find.byWidgetPredicate((widget) => widget is SegmentedButton),
+          matching: find.text(label),
+        );
+        await reveal(segment);
+        await tester.tap(segment);
+        await tester.pumpAndSettle();
+      }
+
+      // when: imposta 65536 caratteri in Password
+      final lengthField = find.byKey(
+        const ValueKey('generator-password-length'),
+      );
+      await reveal(lengthField);
+      await tester.enterText(lengthField, '65536');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(
+        container.read(tabGeneratorViewModelProvider).options.charset.length,
+        65536,
+      );
+
+      // when: passa a Passphrase e imposta 3855 parole
+      await selectMode(l10n.generatorPassphrase);
+      final wordField = find.byKey(const ValueKey('generator-word-count'));
+      await reveal(wordField);
+      await tester.enterText(wordField, '3855');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(
+        container
+            .read(tabGeneratorViewModelProvider)
+            .options
+            .passphrase
+            .wordCount,
+        3855,
+      );
+
+      // when: passa a Combinata (ridotta per il worst case), modifica lunghezza,
+      // parole e un chip
+      await selectMode(l10n.generatorCombined);
+      final combinedOptions = container
+          .read(tabGeneratorViewModelProvider)
+          .options;
+      expect(combinedOptions.worstCaseLength, lessThanOrEqualTo(65536));
+      expect(combinedOptions.charset.length, lessThan(65536));
+      final combinedLength = combinedOptions.charset.length;
+      final combinedLengthField = find.byKey(
+        const ValueKey('generator-password-length'),
+      );
+      await reveal(combinedLengthField);
+      await tester.enterText(combinedLengthField, '${combinedLength - 1}');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(
+        container.read(tabGeneratorViewModelProvider).options.charset.length,
+        combinedLength - 1,
+      );
+      final combinedWordField = find.byKey(
+        const ValueKey('generator-word-count'),
+      );
+      await reveal(combinedWordField);
+      await tester.enterText(
+        combinedWordField,
+        '${combinedOptions.passphrase.wordCount - 1}',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(
+        container
+            .read(tabGeneratorViewModelProvider)
+            .options
+            .passphrase
+            .wordCount,
+        combinedOptions.passphrase.wordCount - 1,
+      );
+      final symbolsChip = find.text('§©®');
+      await reveal(symbolsChip);
+      await tester.tap(symbolsChip);
+      await tester.pumpAndSettle();
+
+      // then: tornando a Password e Passphrase i valori originali restano intatti
+      await selectMode(l10n.entryPassword);
+      expect(
+        container.read(tabGeneratorViewModelProvider).options.charset.length,
+        65536,
+      );
+      await selectMode(l10n.generatorPassphrase);
+      expect(
+        container
+            .read(tabGeneratorViewModelProvider)
+            .options
+            .passphrase
+            .wordCount,
+        3855,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   test('destinazioni nuova voce: nessuna esclusione della root o del gruppo corrente', () {
     final db = newTestDatabase();

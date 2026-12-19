@@ -1828,4 +1828,44 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get errorKeyFileExtensionMismatch =>
       'Pilih berkas kunci dengan ekstensi .key.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'Jumlah karakter maksimum \"Kata sandi\"';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'Antara $min dan $max karakter (bawaan: $defaultLength). Nilai di atas $defaultLength hanya dapat dimasukkan melalui papan ketik; penggeser berhenti di $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'Masukkan jumlah karakter maksimum untuk kata sandi yang diizinkan oleh generator kata sandi ($min hingga $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'Masukkan angka antara $min dan $max.';
+  }
+
+  @override
+  String get generatorShowFull => 'Tampilkan kata sandi lengkap';
+
+  @override
+  String get settingsGeneratorMaxWords => 'Jumlah kata maksimum \"Passphrase\"';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'Antara $min dan $max kata (bawaan: $defaultWords). Nilai di atas $defaultWords hanya dapat dimasukkan melalui papan ketik; penggeser berhenti di $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'Masukkan jumlah kata maksimum untuk frasa sandi yang diizinkan oleh generator kata sandi ($min hingga $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'Masukkan angka antara $min dan $max.';
+  }
 }

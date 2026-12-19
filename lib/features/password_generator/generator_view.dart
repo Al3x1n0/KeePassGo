@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +13,7 @@ import '../../app/routes.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/database/database_errors.dart';
 import '../../shared/database/database_session.dart';
+import '../../shared/settings/app_settings.dart';
 import '../../shared/ui/app_snack_bar.dart';
 import '../../shared/ui/group_destination_sheet.dart';
 import '../../shared/ui/selection_sheet.dart';
@@ -82,13 +85,6 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
       : _GeneratorMode.passphrase;
 
   void _changeMode(_GeneratorMode mode) {
-    final options = _options;
-    if (options.charset.isEnabled &&
-        (options.charset.effectiveGroups.isNotEmpty ||
-            options.charset.distinctRequiredCharacters.isNotEmpty)) {
-      _lastCharset = options.charset;
-    }
-    if (options.passphrase.isEnabled) _lastPassphrase = options.passphrase;
     _separator.text = _lastPassphrase.separator;
     _required.text = _lastCharset.requiredCharacters;
     _viewModel.update(
@@ -163,11 +159,24 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
         groups: defaultGeneratorOptions.charset.groups,
       );
     }
+    // In Combinata non sovrascrive mai la lunghezza scelta nella scheda Password.
+    final keepLastLength =
+        _mode(_options) == _GeneratorMode.combined || !charset.isEnabled;
+    _lastCharset = charset.copyWith(
+      length: keepLastLength ? _lastCharset.length : charset.length,
+    );
     _viewModel.update(_options.copyWith(charset: charset));
   }
 
-  void _updatePassphrase(PassphraseOptions passphrase) =>
-      _viewModel.update(_options.copyWith(passphrase: passphrase));
+  void _updatePassphrase(PassphraseOptions passphrase) {
+    // In Combinata non sovrascrive mai il numero di parole scelto in Passphrase.
+    final keepLastCount =
+        _mode(_options) == _GeneratorMode.combined || !passphrase.isEnabled;
+    _lastPassphrase = passphrase.copyWith(
+      wordCount: keepLastCount ? _lastPassphrase.wordCount : passphrase.wordCount,
+    );
+    _viewModel.update(_options.copyWith(passphrase: passphrase));
+  }
 
   void _toggleGroup(CharGroup group, bool selected) {
     final groups = {..._options.charset.groups};
@@ -203,6 +212,16 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final state = ref.watch(_provider);
+    final maxGeneratedLength = ref.watch(
+      appSettingsProvider.select((settings) => settings.generatorMaxLength),
+    );
+    final maxGeneratedWords = ref.watch(
+      appSettingsProvider.select((settings) => settings.generatorMaxWords),
+    );
+    final maxWordCount = state.options.maxWordsFor(maxWords: maxGeneratedWords);
+    final maxCharsetLength = state.options.maxCharsetLengthFor(
+      maxLength: maxGeneratedLength,
+    );
     final charset = state.options.charset;
     final passphrase = state.options.passphrase;
     final profile = matchingProfile(
@@ -312,53 +331,45 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
             const SizedBox(height: AppSpacing.m),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.m),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.m,
+                  AppSpacing.s,
+                  AppSpacing.s,
+                  AppSpacing.m,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (widget.showDatabaseNavigation)
+                          IconButton(
+                            tooltip: l10n.entryCopy(l10n.entryPassword),
+                            icon: const Icon(Icons.content_copy_outlined),
+                            onPressed: state.isValid ? _copy : null,
+                          ),
+                        IconButton(
+                          tooltip: l10n.generatorRegenerate,
+                          icon: const Icon(Icons.refresh),
+                          onPressed: state.options.isValid
+                              ? _viewModel.regenerate
+                              : null,
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(right: AppSpacing.s),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text.rich(
-                            state.isValid
-                                ? TextSpan(
-                                    children: [
-                                      for (final char in state.value.characters)
-                                        TextSpan(
-                                          text: char,
-                                          style: theme.textTheme.titleMedium
-                                              ?.copyWith(
-                                                fontFamily: 'monospace',
-                                                color: _characterColor(
-                                                  theme,
-                                                  char,
-                                                ),
-                                              ),
-                                        ),
-                                    ],
-                                  )
-                                : TextSpan(
-                                    text: state.options.isValid
-                                        ? l10n.generatorNoValue
-                                        : l10n.generatorInvalid,
-                                  ),
-                            key: GeneratorView.valueKey,
-                            style: state.isValid
-                                ? theme.textTheme.titleMedium?.copyWith(
-                                    fontFamily: 'monospace',
-                                  )
-                                : state.options.isValid
-                                ? theme.textTheme.bodyMedium
-                                : theme.textTheme.bodyMedium?.copyWith(
-                                    color: theme.colorScheme.error,
-                                  ),
-                          ),
+                          _buildGeneratedValue(theme, l10n, state),
                           if (state.isValid) ...[
-                            const SizedBox(height: AppSpacing.xs),
+                            const SizedBox(height: AppSpacing.s),
                             LinearProgressIndicator(
                               value: (state.entropyBits / 128).clamp(0, 1),
                             ),
+                            const SizedBox(height: AppSpacing.xs),
                             Text(
                               state.entropyBits < 40
                                   ? l10n.generatorStrengthLow
@@ -374,19 +385,6 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
                         ],
                       ),
                     ),
-                    if (widget.showDatabaseNavigation)
-                      IconButton(
-                        tooltip: l10n.entryCopy(l10n.entryPassword),
-                        icon: const Icon(Icons.content_copy_outlined),
-                        onPressed: state.isValid ? _copy : null,
-                      ),
-                    IconButton(
-                      tooltip: l10n.generatorRegenerate,
-                      icon: const Icon(Icons.refresh),
-                      onPressed: state.options.isValid
-                          ? _viewModel.regenerate
-                          : null,
-                    ),
                   ],
                 ),
               ),
@@ -398,7 +396,9 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
                   inputKey: const ValueKey('generator-word-count'),
                   label: l10n.generatorWordCount,
                   value: passphrase.wordCount,
-                  maximum: AppLimits.generatedWords,
+                  maximum: maxWordCount,
+                  sliderMaximum: AppLimits.generatedWords,
+                  liveUpdateMaximum: AppLimits.generatedWords,
                   onChanged: (value) =>
                       _updatePassphrase(passphrase.copyWith(wordCount: value)),
                 ),
@@ -465,7 +465,8 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
                   label: l10n.generatorLength,
                   value: charset.length,
                   minimum: charset.minimumLength,
-                  maximum: AppLimits.generatedLength,
+                  maximum: maxCharsetLength,
+                  sliderMaximum: AppLimits.generatedLength,
                   onChanged: (value) =>
                       _updateCharset(charset.copyWith(length: value)),
                 ),
@@ -537,17 +538,90 @@ class _GeneratorViewState extends ConsumerState<GeneratorView> {
     );
   }
 
-  Color _characterColor(ThemeData theme, String char) {
-    if (CharGroup.specials.chars.contains(char)) {
-      return theme.brightness == Brightness.dark
-          ? AppGeneratorColors.symbolDark
-          : AppGeneratorColors.symbolLight;
+  Future<void> _showFullPasswordSheet() {
+    final l10n = AppLocalizations.of(context);
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final materialL10n = MaterialLocalizations.of(context);
+    final route = ModalBottomSheetRoute<void>(
+      capturedThemes: InheritedTheme.capture(
+        from: context,
+        to: navigator.context,
+      ),
+      barrierLabel: materialL10n.scrimLabel,
+      barrierOnTapHint: materialL10n.scrimOnTapHint(
+        materialL10n.bottomSheetLabel,
+      ),
+      modalBarrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => _FullPasswordSheet(
+        title: l10n.entryPassword,
+        copyTooltip: l10n.entryCopy(l10n.entryPassword),
+        regenerateTooltip: l10n.generatorRegenerate,
+        provider: _provider,
+        onCopy: _copy,
+        onRegenerate: _viewModel.regenerate,
+      ),
+    );
+    return navigator.push(route);
+  }
+
+  Widget _buildGeneratedValue(
+    ThemeData theme,
+    AppLocalizations l10n,
+    GeneratorState state,
+  ) {
+    final monoStyle = theme.textTheme.titleMedium?.copyWith(
+      fontFamily: 'monospace',
+    );
+    if (!state.isValid) {
+      return Text(
+        state.options.isValid ? l10n.generatorNoValue : l10n.generatorInvalid,
+        key: GeneratorView.valueKey,
+        style: state.options.isValid
+            ? theme.textTheme.bodyMedium
+            : theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+      );
     }
-    if (CharGroup.specialsExtended.chars.contains(char)) {
-      return theme.colorScheme.error;
+    final value = state.value;
+    if (value.length > AppLimits.generatedPreviewCollapseLength) {
+      final preview = value.characters
+          .take(AppLimits.generatedPreviewCollapseLength)
+          .join();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(
+            TextSpan(
+              children: [
+                ..._coloredSpans(theme, preview.characters, monoStyle),
+                TextSpan(text: '…', style: monoStyle),
+              ],
+            ),
+            key: GeneratorView.valueKey,
+            style: monoStyle,
+          ),
+          TextButton.icon(
+            key: const ValueKey('generator-value-toggle'),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 48),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: _showFullPasswordSheet,
+            icon: const Icon(Icons.open_in_full),
+            label: Text(l10n.generatorShowFull),
+          ),
+        ],
+      );
     }
-    if (CharGroup.digits.chars.contains(char)) return theme.colorScheme.primary;
-    return theme.colorScheme.onSurface;
+    return Text.rich(
+      TextSpan(children: _coloredSpans(theme, value.characters, monoStyle)),
+      key: GeneratorView.valueKey,
+      style: monoStyle,
+    );
   }
 
   Widget _section(String title, List<Widget> children) => ExpandableSection(
@@ -663,6 +737,8 @@ class _QuantityControl extends StatefulWidget {
     required this.label,
     required this.value,
     required this.maximum,
+    this.sliderMaximum,
+    this.liveUpdateMaximum,
     this.minimum = 1,
     required this.onChanged,
   });
@@ -670,6 +746,8 @@ class _QuantityControl extends StatefulWidget {
   final String label;
   final int value;
   final int maximum;
+  final int? sliderMaximum;
+  final int? liveUpdateMaximum;
   final int minimum;
   final ValueChanged<int> onChanged;
 
@@ -692,12 +770,19 @@ class _QuantityControlState extends State<_QuantityControl> {
     if (!_focus.hasFocus) _commit();
   }
 
+  void _setText(int value) {
+    _controller.value = TextEditingValue(
+      text: '$value',
+      selection: const TextSelection.collapsed(offset: 0),
+    );
+  }
+
   void _commit() {
     final value = (int.tryParse(_controller.text) ?? widget.value).clamp(
       widget.minimum,
       widget.maximum,
     );
-    _controller.text = '$value';
+    _setText(value);
     if (value != widget.value) widget.onChanged(value);
   }
 
@@ -706,7 +791,7 @@ class _QuantityControlState extends State<_QuantityControl> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value &&
         int.tryParse(_controller.text) != widget.value) {
-      _controller.text = '${widget.value}';
+      _setText(widget.value);
     }
   }
 
@@ -718,114 +803,377 @@ class _QuantityControlState extends State<_QuantityControl> {
     super.dispose();
   }
 
+  double _measureDigitsWidth(
+    BuildContext context,
+    int maxDigits,
+    TextStyle? style,
+    TextScaler scaler,
+  ) {
+    final direction = Directionality.of(context);
+    final locale = Localizations.maybeLocaleOf(context);
+    final effectiveStyle = DefaultTextStyle.of(context).style.merge(style);
+    var maxWidth = 0.0;
+    for (final digit in const ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']) {
+      final painter = TextPainter(
+        text: TextSpan(text: digit * maxDigits, style: effectiveStyle),
+        textDirection: direction,
+        locale: locale,
+        textScaler: scaler,
+      )..layout();
+      if (painter.width > maxWidth) maxWidth = painter.width;
+      painter.dispose();
+    }
+    return maxWidth;
+  }
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(widget.label),
-      Row(
-        children: [
-          IconButton(
-            tooltip: '${widget.label} −',
-            icon: const Icon(Icons.remove),
-            onPressed: widget.value > widget.minimum
-                ? () => widget.onChanged(widget.value - 1)
-                : null,
-          ),
-          Expanded(
-            child: Center(
-              child: SizedBox.square(
-                dimension: MediaQuery.textScalerOf(context)
-                    .scale(AppGeneratorLayout.quantitySide),
-                child: Material(
-                  color: AppColors.white,
-                  shape:
-                      Theme.of(context).chipTheme.shape ??
-                      AppGeneratorLayout.quantityShape,
-                  clipBehavior: Clip.antiAlias,
-                  // Compensa lo spazio finale del cursore per centrare le cifre.
-                  child: Transform.translate(
-                    offset: const Offset(
-                      AppGeneratorLayout.quantityCaretInset / 2,
-                      0,
-                    ),
-                    child: Semantics(
-                      label: widget.label,
-                      child: TextField(
-                        key: widget.inputKey,
-                        controller: _controller,
-                        focusNode: _focus,
-                        enableIMEPersonalizedLearning: false,
-                        keyboardType: TextInputType.number,
-                        cursorWidth: AppGeneratorLayout.quantityCursorWidth,
-                        textInputAction: TextInputAction.done,
-                        expands: true,
-                        maxLines: null,
-                        textAlign: TextAlign.center,
-                        textAlignVertical: TextAlignVertical.center,
-                        style: Theme.of(context).textTheme.titleLarge
-                            ?.copyWith(color: AppColors.ink),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(3),
-                        ],
-                        decoration: const InputDecoration(
-                          isDense: true,
-                          border: InputBorder.none,
-                          filled: true,
-                          fillColor: AppColors.white,
-                          contentPadding: EdgeInsets.zero,
-                          constraints: BoxConstraints.expand(),
+  Widget build(BuildContext context) {
+    final sliderMax = widget.sliderMaximum ?? widget.maximum;
+    final effectiveSliderMax = math.max(widget.minimum, sliderMax);
+    final maxDigits = math.max(3, widget.maximum.toString().length);
+    final scaler = MediaQuery.textScalerOf(context);
+    final digitStyle = Theme.of(context).textTheme.titleLarge
+        ?.copyWith(color: AppColors.ink);
+    final boxHeight = scaler.scale(AppGeneratorLayout.quantitySide);
+    final desiredWidth = math.max(
+      boxHeight,
+      _measureDigitsWidth(context, maxDigits, digitStyle, scaler) +
+          AppGeneratorLayout.quantityCaretInset +
+          AppGeneratorLayout.quantityHorizontalPadding * 2 +
+          AppGeneratorLayout.quantitySafetyPadding,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label),
+        Row(
+          children: [
+            IconButton(
+              tooltip: '${widget.label} −',
+              icon: const Icon(Icons.remove),
+              onPressed: widget.value > widget.minimum
+                  ? () => widget.onChanged(widget.value - 1)
+                  : null,
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) => Center(
+                  child: SizedBox(
+                    width: math.min(desiredWidth, constraints.maxWidth),
+                    height: boxHeight,
+                    child: Material(
+                      color: AppColors.white,
+                      shape:
+                          Theme.of(context).chipTheme.shape ??
+                          AppGeneratorLayout.quantityShape,
+                      clipBehavior: Clip.antiAlias,
+                      // Compensa lo spazio finale del cursore per centrare le cifre.
+                      child: Transform.translate(
+                        offset: const Offset(
+                          AppGeneratorLayout.quantityCaretInset / 2,
+                          0,
                         ),
-                        onTap: () => _controller.selection = TextSelection(
-                          baseOffset: 0,
-                          extentOffset: _controller.text.length,
+                        child: Semantics(
+                          label: widget.label,
+                          child: Center(
+                            child: TextField(
+                              key: widget.inputKey,
+                              controller: _controller,
+                              focusNode: _focus,
+                              enableIMEPersonalizedLearning: false,
+                              keyboardType: TextInputType.number,
+                              cursorWidth: AppGeneratorLayout.quantityCursorWidth,
+                              textInputAction: TextInputAction.done,
+                              maxLines: 1,
+                              textAlign: TextAlign.center,
+                              textAlignVertical: TextAlignVertical.center,
+                              style: digitStyle,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(maxDigits),
+                              ],
+                              decoration: const InputDecoration(
+                                isDense: true,
+                                border: InputBorder.none,
+                                filled: true,
+                                fillColor: AppColors.white,
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: AppGeneratorLayout.quantityHorizontalPadding,
+                                ),
+                              ),
+                              onTap: () => _controller.selection = TextSelection(
+                                baseOffset: 0,
+                                extentOffset: _controller.text.length,
+                              ),
+                              onChanged: (text) {
+                                final value = int.tryParse(text);
+                                if (value != null &&
+                                    value >= widget.minimum &&
+                                    value <= widget.maximum &&
+                                    value <= (widget.liveUpdateMaximum ?? AppLimits.generatedPreviewCollapseLength)) {
+                                  widget.onChanged(value);
+                                }
+                              },
+                              onEditingComplete: () {
+                                _commit();
+                                _focus.unfocus();
+                              },
+                              onTapOutside: (_) => _focus.unfocus(),
+                            ),
+                          ),
                         ),
-                        onChanged: (text) {
-                          final value = int.tryParse(text);
-                          if (value != null &&
-                              value >= widget.minimum &&
-                              value <= widget.maximum) {
-                            widget.onChanged(value);
-                          }
-                        },
-                        onEditingComplete: () {
-                          _commit();
-                          _focus.unfocus();
-                        },
-                        onTapOutside: (_) => _focus.unfocus(),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          IconButton(
-            tooltip: '${widget.label} +',
-            icon: const Icon(Icons.add),
-            onPressed: widget.value < widget.maximum
-                ? () => widget.onChanged(widget.value + 1)
-                : null,
-          ),
-        ],
+            IconButton(
+              tooltip: '${widget.label} +',
+              icon: const Icon(Icons.add),
+              onPressed: widget.value < widget.maximum
+                  ? () => widget.onChanged(widget.value + 1)
+                  : null,
+            ),
+          ],
+        ),
+        Slider(
+          min: widget.minimum.toDouble(),
+          max: effectiveSliderMax.toDouble(),
+          divisions: effectiveSliderMax > widget.minimum
+              ? effectiveSliderMax - widget.minimum
+              : null,
+          label: '${widget.value.clamp(widget.minimum, effectiveSliderMax)}',
+          value: widget.value
+              .clamp(widget.minimum, effectiveSliderMax)
+              .toDouble(),
+          semanticFormatterCallback: (value) =>
+              '${widget.label}: ${value.round()}',
+          onChanged: effectiveSliderMax > widget.minimum
+              ? (value) => widget.onChanged(value.round())
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+Color _characterColor(ThemeData theme, String char) {
+  if (CharGroup.specials.chars.contains(char)) {
+    return theme.brightness == Brightness.dark
+        ? AppGeneratorColors.symbolDark
+        : AppGeneratorColors.symbolLight;
+  }
+  if (CharGroup.specialsExtended.chars.contains(char)) {
+    return theme.colorScheme.error;
+  }
+  if (CharGroup.digits.chars.contains(char)) return theme.colorScheme.primary;
+  return theme.colorScheme.onSurface;
+}
+
+/// Raggruppa caratteri adiacenti con lo stesso colore per ridurre gli span.
+List<InlineSpan> _coloredSpans(
+  ThemeData theme,
+  Iterable<String> chars,
+  TextStyle? baseStyle,
+) {
+  final spans = <InlineSpan>[];
+  Color? currentColor;
+  final buffer = StringBuffer();
+  void flush() {
+    if (buffer.isEmpty) return;
+    spans.add(
+      TextSpan(
+        text: buffer.toString(),
+        style: baseStyle?.copyWith(color: currentColor),
       ),
-      Slider(
-        min: widget.minimum.toDouble(),
-        max: widget.maximum.toDouble(),
-        divisions: widget.maximum > widget.minimum
-            ? widget.maximum - widget.minimum
-            : null,
-        label: '${widget.value}',
-        value: widget.value.clamp(widget.minimum, widget.maximum).toDouble(),
-        semanticFormatterCallback: (value) =>
-            '${widget.label}: ${value.round()}',
-        onChanged: widget.maximum > widget.minimum
-            ? (value) => widget.onChanged(value.round())
-            : null,
+    );
+    buffer.clear();
+  }
+
+  for (final char in chars) {
+    final color = _characterColor(theme, char);
+    if (color != currentColor) {
+      flush();
+      currentColor = color;
+    }
+    buffer.write(char);
+  }
+  flush();
+  return spans;
+}
+
+/// Pannello inferiore per leggere tutta la password colorata senza lag.
+class _FullPasswordSheet extends ConsumerStatefulWidget {
+  const _FullPasswordSheet({
+    required this.title,
+    required this.copyTooltip,
+    required this.regenerateTooltip,
+    required this.provider,
+    required this.onCopy,
+    required this.onRegenerate,
+  });
+
+  final String title;
+  final String copyTooltip;
+  final String regenerateTooltip;
+  final NotifierProvider<GeneratorViewModel, GeneratorState> provider;
+  final VoidCallback onCopy;
+  final VoidCallback onRegenerate;
+
+  @override
+  ConsumerState<_FullPasswordSheet> createState() => _FullPasswordSheetState();
+}
+
+class _FullPasswordSheetState extends ConsumerState<_FullPasswordSheet> {
+  String _cachedValue = '';
+  double _cachedWidth = 0;
+  TextScaler _cachedScaler = TextScaler.noScaling;
+  List<String> _lines = const [];
+
+  // Misura ogni carattere distinto una sola volta così anche con font
+  // proporzionali o simboli larghi (es. su iOS quando 'monospace' ricade sul
+  // font di sistema) nessuna riga va a capo creando caratteri orfani.
+  List<String> _linesForWidth({
+    required String value,
+    required double maxWidth,
+    required TextStyle? style,
+    required TextDirection direction,
+    required Locale? locale,
+    required TextScaler scaler,
+  }) {
+    if (_cachedValue == value &&
+        _cachedWidth == maxWidth &&
+        _cachedScaler == scaler &&
+        _lines.isNotEmpty) {
+      return _lines;
+    }
+    _cachedValue = value;
+    _cachedWidth = maxWidth;
+    _cachedScaler = scaler;
+    final glyphWidths = <String, double>{};
+    double measure(String char) => glyphWidths.putIfAbsent(char, () {
+      final painter = TextPainter(
+        text: TextSpan(text: char, style: style),
+        textDirection: direction,
+        locale: locale,
+        textScaler: scaler,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    });
+    final availableWidth = math.max(1.0, maxWidth - 4.0);
+    final result = <String>[];
+    final buffer = StringBuffer();
+    var lineWidth = 0.0;
+    for (final char in value.characters) {
+      final width = measure(char);
+      if (buffer.isNotEmpty && lineWidth + width > availableWidth) {
+        result.add(buffer.toString());
+        buffer.clear();
+        lineWidth = 0;
+      }
+      buffer.write(char);
+      lineWidth += width;
+    }
+    if (buffer.isNotEmpty) result.add(buffer.toString());
+    _lines = result;
+    return result;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final value = ref.watch(widget.provider.select((state) => state.value));
+    final theme = Theme.of(context);
+    final monoStyle = theme.textTheme.titleMedium?.copyWith(
+      fontFamily: 'monospace',
+    );
+    final sheetHeight = MediaQuery.sizeOf(context).height *
+        AppGeneratorLayout.fullPasswordSheetHeightFactor;
+    return SafeArea(
+      child: SizedBox(
+        height: sheetHeight,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.l,
+                0,
+                AppSpacing.s,
+                AppSpacing.s,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        widget.title,
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey('generator-full-password-copy'),
+                    tooltip: widget.copyTooltip,
+                    icon: const Icon(Icons.content_copy_outlined),
+                    onPressed: widget.onCopy,
+                  ),
+                  IconButton(
+                    key: const ValueKey('generator-full-password-regenerate'),
+                    tooltip: widget.regenerateTooltip,
+                    icon: const Icon(Icons.refresh),
+                    onPressed: widget.onRegenerate,
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.l,
+                  AppSpacing.s,
+                  AppSpacing.l,
+                  AppSpacing.m,
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final effectiveStyle = DefaultTextStyle.of(
+                      context,
+                    ).style.merge(monoStyle);
+                    final lines = _linesForWidth(
+                      value: value,
+                      maxWidth: constraints.maxWidth,
+                      style: effectiveStyle,
+                      direction: Directionality.of(context),
+                      locale: Localizations.maybeLocaleOf(context),
+                      scaler: MediaQuery.textScalerOf(context),
+                    );
+                    return ListView.builder(
+                      key: const ValueKey('generator-full-password-list'),
+                      itemCount: lines.length,
+                      itemBuilder: (context, index) => Text.rich(
+                        TextSpan(
+                          children: _coloredSpans(
+                            theme,
+                            lines[index].characters,
+                            monoStyle,
+                          ),
+                        ),
+                        style: monoStyle,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ],
-  );
+    );
+  }
 }
 
 /// Nome del profilo da salvare.

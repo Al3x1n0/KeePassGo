@@ -61,6 +61,7 @@ void main() {
       expect(settings.singleProtectedField, isFalse);
       expect(settings.maskTotp, isTrue);
       expect(settings.expireTanOnOpen, isTrue);
+      expect(settings.generatorMaxLength, 64);
       expect(settings.showUserNameInList, isTrue);
       expect(settings.showGroupNameInSearch, isTrue);
       expect(settings.showGroupInEntry, isFalse);
@@ -102,6 +103,7 @@ void main() {
         maskPassword: false,
         maskTotp: false,
         expireTanOnOpen: false,
+        generatorMaxLength: 500,
         showUserNameInList: false,
         showGroupNameInSearch: false,
         showGroupInEntry: true,
@@ -184,6 +186,44 @@ void main() {
       await repo.save(repo.load().copyWith(recentPasswordLimit: 42));
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getInt(key), 5);
+    },
+  );
+
+  test(
+    'lunghezza massima generatore: salva tra 64 e 65536 e rifiuta valori fuori intervallo',
+    () async {
+      const key = 'settings.generator_max_length';
+      for (final invalid in <Object>[63, 65537, -1, '500']) {
+        final repo = await repository({key: invalid});
+        expect(repo.load().generatorMaxLength, 64);
+      }
+      final repo = await repository();
+      for (final valid in [64, 500, 65536]) {
+        await repo.save(repo.load().copyWith(generatorMaxLength: valid));
+        expect(repo.load().generatorMaxLength, valid);
+      }
+      await repo.save(repo.load().copyWith(generatorMaxLength: 65537));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt(key), 64);
+    },
+  );
+
+  test(
+    'numero massimo parole passphrase: salva tra 64 e 3855 e rifiuta valori fuori intervallo',
+    () async {
+      const key = 'settings.generator_max_words';
+      for (final invalid in <Object>[63, 3856, -1, '200']) {
+        final repo = await repository({key: invalid});
+        expect(repo.load().generatorMaxWords, 64);
+      }
+      final repo = await repository();
+      for (final valid in [64, 500, 3855]) {
+        await repo.save(repo.load().copyWith(generatorMaxWords: valid));
+        expect(repo.load().generatorMaxWords, valid);
+      }
+      await repo.save(repo.load().copyWith(generatorMaxWords: 3856));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt(key), 64);
     },
   );
 

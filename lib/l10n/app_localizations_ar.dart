@@ -1827,4 +1827,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch => 'اختر ملف مفتاح بامتداد .key.';
+
+  @override
+  String get settingsGeneratorMaxLength =>
+      'الحد الأقصى لعدد أحرف \"كلمة المرور\"';
+
+  @override
+  String settingsGeneratorMaxLengthHint(int min, int max, int defaultLength) {
+    return 'بين $min و$max محرفًا (الافتراضي: $defaultLength). لا يمكن إدخال القيم الأعلى من $defaultLength إلا عبر لوحة المفاتيح؛ يتوقف شريط التمرير عند $defaultLength.';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthDialogBody(int min, int max) {
+    return 'أدخل الحد الأقصى لعدد الأحرف لكلمة المرور المسموح به في مولد كلمات المرور (من $min إلى $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxLengthInvalid(int min, int max) {
+    return 'أدخل رقمًا بين $min و$max.';
+  }
+
+  @override
+  String get generatorShowFull => 'إظهار كلمة المرور كاملة';
+
+  @override
+  String get settingsGeneratorMaxWords =>
+      'الحد الأقصى لعدد كلمات \"Passphrase\"';
+
+  @override
+  String settingsGeneratorMaxWordsHint(int min, int max, int defaultWords) {
+    return 'بين $min و$max كلمة (الافتراضي: $defaultWords). يمكن إدخال القيم الأعلى من $defaultWords عبر لوحة المفاتيح فقط؛ يتوقف شريط التمرير عند $defaultWords.';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsDialogBody(int min, int max) {
+    return 'أدخل الحد الأقصى لعدد الكلمات لعبارة المرور المسموح به في مولد كلمات المرور (من $min إلى $max).';
+  }
+
+  @override
+  String settingsGeneratorMaxWordsInvalid(int min, int max) {
+    return 'أدخل رقمًا بين $min و$max.';
+  }
 }
