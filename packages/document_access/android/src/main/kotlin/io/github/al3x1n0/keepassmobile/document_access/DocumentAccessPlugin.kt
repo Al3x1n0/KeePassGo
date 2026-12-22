@@ -335,7 +335,7 @@ class DocumentAccessPlugin :
     }
 
     private fun pick(result: Result, imagesOnly: Boolean, extension: String?) {
-        if (extension != null && extension !in setOf("kdbx", "key")) {
+        if (extension != null && extension !in ALLOWED_EXTENSIONS) {
             return result.error(IO, null, null)
         }
         if (imagesOnly && extension != null) return result.error(IO, null, null)
@@ -439,8 +439,11 @@ class DocumentAccessPlugin :
 
     private class InvalidDocumentExtension : Exception()
 
-    private fun hasRequiredExtension(name: String, extension: String): Boolean =
-        name.substringAfterLast('.', "").equals(extension, ignoreCase = true)
+    private fun hasRequiredExtension(name: String, extension: String): Boolean {
+        val allowed = ALLOWED_EXTENSIONS[extension] ?: return false
+        val actual = name.substringAfterLast('.', "")
+        return allowed.any { actual.equals(it, ignoreCase = true) }
+    }
 
     private fun onCreated(resultCode: Int, data: Intent?) {
         val (result, bytes) = pendingCreate ?: return
@@ -634,6 +637,10 @@ class DocumentAccessPlugin :
         const val UNAVAILABLE = "unavailable"
         const val TOO_LARGE = "too_large"
         const val INVALID_EXTENSION = "invalid_extension"
+        private val ALLOWED_EXTENSIONS = mapOf(
+            "kdbx" to setOf("kdbx"),
+            "key" to setOf("key", "keyx"),
+        )
         const val MAX_DOCUMENT_BYTES = 128 * 1024 * 1024
         const val DOCUMENT_CHUNK_BYTES = 64 * 1024
         const val IO = "io"

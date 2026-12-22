@@ -1843,7 +1843,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Wybierz plik klucza z rozszerzeniem .key.';
+      'Wybierz plik klucza z rozszerzeniem .key lub .keyx.';
 
   @override
   String get settingsGeneratorMaxLength => 'Maksymalna liczba znaków „Hasło”';

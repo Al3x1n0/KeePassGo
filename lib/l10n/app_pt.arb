@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "Esvaziar",
   "errorSaveRecovery": "O arquivo original pode estar incompleto ou danificado. Exporte agora a cópia criptografada verificada antes de fechar. Uma cópia privada de recuperação é mantida até que um salvamento seja verificado.",
   "errorDatabaseExtensionMismatch": "Selecione uma base de dados KeePass com a extensão .kdbx.",
-  "errorKeyFileExtensionMismatch": "Selecione um arquivo de chave com a extensão .key.",
+  "errorKeyFileExtensionMismatch": "Selecione um arquivo de chave com a extensão .key ou .keyx.",
   "settingsGeneratorMaxLength": "Número máximo de caracteres \"Senha\"",
   "settingsGeneratorMaxLengthHint": "Entre {min} e {max} caracteres (padrão: {defaultLength}). Valores acima de {defaultLength} só podem ser inseridos pelo teclado; o controle deslizante para em {defaultLength}.",
   "settingsGeneratorMaxLengthDialogBody": "Informe o número máximo de caracteres para a senha permitido pelo gerador de senhas (de {min} a {max}).",

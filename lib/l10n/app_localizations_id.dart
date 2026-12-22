@@ -1827,7 +1827,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Pilih berkas kunci dengan ekstensi .key.';
+      'Pilih berkas kunci dengan ekstensi .key atau .keyx.';
 
   @override
   String get settingsGeneratorMaxLength =>

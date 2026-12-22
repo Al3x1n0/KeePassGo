@@ -458,5 +458,25 @@ void main() {
       expect(picked?.bytes, bytes);
       expect(picked?.persistent, isTrue);
     });
+
+    test('restituisce PickedFile anche per un file chiave .keyx', () async {
+      final picker = FilePickerService(documents);
+      final bytes = Uint8List.fromList([1, 2, 3]);
+      documents.nextPick = PickedDocument(
+        uri: 'content://docs/keyx',
+        name: 'vault.keyx',
+        bytes: bytes,
+        persistent: true,
+      );
+
+      final picked = await picker.pick(extension: DocumentExtension.key);
+      expect(documents.pickCalls, [
+        (imagesOnly: false, extension: DocumentExtension.key),
+      ]);
+      expect(picked?.ref.uri, 'content://docs/keyx');
+      expect(picked?.ref.name, 'vault.keyx');
+      expect(picked?.bytes, bytes);
+      expect(picked?.persistent, isTrue);
+    });
   });
 }

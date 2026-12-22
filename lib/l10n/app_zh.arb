@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "清空",
   "errorSaveRecovery": "原文件可能不完整或已损坏。关闭前请立即导出经过验证的加密副本。系统会保留私有恢复副本，直到保存通过验证。",
   "errorDatabaseExtensionMismatch": "请选择扩展名为 .kdbx 的 KeePass 数据库文件。",
-  "errorKeyFileExtensionMismatch": "请选择扩展名为 .key 的密钥文件。",
+  "errorKeyFileExtensionMismatch": "请选择扩展名为 .key 或 .keyx 的密钥文件。",
   "settingsGeneratorMaxLength": "“密码”最大字符数",
   "settingsGeneratorMaxLengthHint": "介于 {min} 到 {max} 个字符之间（默认：{defaultLength}）。超过 {defaultLength} 的值只能通过键盘输入，滑块上限为 {defaultLength}。",
   "settingsGeneratorMaxLengthDialogBody": "请输入密码生成器允许的密码最大字符数（{min} 至 {max}）。",

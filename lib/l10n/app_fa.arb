@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "خالی کردن",
   "errorSaveRecovery": "ممکن است فایل اصلی ناقص یا آسیب‌دیده باشد. پیش از بستن، نسخهٔ رمزگذاری‌شدهٔ تأییدشده را صادر کنید. یک نسخهٔ خصوصی بازیابی تا تأیید ذخیره‌سازی نگه داشته می‌شود.",
   "errorDatabaseExtensionMismatch": "یک پایگاه داده KeePass با پسوند .kdbx انتخاب کنید.",
-  "errorKeyFileExtensionMismatch": "یک فایل کلید با پسوند .key انتخاب کنید.",
+  "errorKeyFileExtensionMismatch": "یک فایل کلید با پسوند .key یا .keyx انتخاب کنید.",
   "settingsGeneratorMaxLength": "حداکثر تعداد کاراکترهای \"گذرواژه\"",
   "settingsGeneratorMaxLengthHint": "بین {min} تا {max} نویسه (پیش‌فرض: {defaultLength}). مقادیر بیشتر از {defaultLength} فقط با صفحه‌کلید وارد می‌شوند؛ نوار لغزنده روی {defaultLength} متوقف می‌شود.",
   "settingsGeneratorMaxLengthDialogBody": "حداکثر تعداد کاراکتر مجاز برای گذرواژه در تولیدکننده گذرواژه را وارد کنید (از {min} تا {max}).",

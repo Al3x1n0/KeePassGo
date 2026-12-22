@@ -18,6 +18,10 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
   private static let demoLock = NSLock()
   private static var demoLeaseCount = 0
   private static let demoUri = "app-private:demo"
+  private static let allowedExtensionsByCategory: [String: [String]] = [
+    "kdbx": ["kdbx"],
+    "key": ["key", "keyx"],
+  ]
   private static let demoName = "Rifugio-Aurora.kdbx"
   // Inizializzata una volta per processo, anche con più motori Flutter.
   private static let exportStaging = Result<URL, Error> {
@@ -309,25 +313,40 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
   ) {
     guard pendingPick == nil, pendingCreate == nil else { return result(Self.error("busy")) }
     guard let presenter = topViewController() else { return result(Self.error("no_activity")) }
-    guard requiredExtension == nil || requiredExtension == "kdbx" || requiredExtension == "key",
-      !(imagesOnly && requiredExtension != nil) else { return result(Self.error("io")) }
+    if imagesOnly && requiredExtension != nil {
+      return result(Self.error("io"))
+    }
+    if let requiredExtension, Self.allowedExtensionsByCategory[requiredExtension] == nil {
+      return result(Self.error("io"))
+    }
     let contentTypes: [UTType]
     if imagesOnly {
       contentTypes = [.image]
-    } else if let requiredExtension {
+    } else if let requiredExtension,
+      let allowedExtensions = Self.allowedExtensionsByCategory[requiredExtension]
+    {
       let importedIdentifier = requiredExtension == "kdbx"
         ? "io.github.al3x1n0.keepassmobile.kdbx"
         : "io.github.al3x1n0.keepassmobile.keyfile"
-      let matchingTypes = UTType.types(
-        tag: requiredExtension,
-        tagClass: .filenameExtension,
-        conformingTo: nil)
-      var types = matchingTypes
+      var types: [UTType] = []
+      for ext in allowedExtensions {
+        let matched = UTType.types(
+          tag: ext,
+          tagClass: .filenameExtension,
+          conformingTo: nil)
+        if matched.isEmpty, let fallback = UTType(filenameExtension: ext) {
+          if !types.contains(fallback) { types.append(fallback) }
+        } else {
+          for type in matched where !types.contains(type) {
+            types.append(type)
+          }
+        }
+      }
       if let importedType = UTType(importedIdentifier), !types.contains(importedType) {
         types.append(importedType)
       }
       if types.isEmpty {
-        types = [UTType(filenameExtension: requiredExtension) ?? .data]
+        types = [.data]
       }
       contentTypes = types
     } else {
@@ -401,9 +420,14 @@ public class DocumentAccessPlugin: NSObject, FlutterPlugin, UIDocumentPickerDele
     let requiredExtension = pending.requiredExtension
     let limit = pending.imagesOnly ? 15 * 1024 * 1024 : Self.maxDocumentBytes
     runIo(pending.result) {
-      if let requiredExtension,
-        url.pathExtension.caseInsensitiveCompare(requiredExtension) != .orderedSame {
-        throw Self.invalidExtensionError()
+      if let requiredExtension {
+        let allowed = Self.allowedExtensionsByCategory[requiredExtension] ?? []
+        let pickedExtension = url.pathExtension
+        if !allowed.contains(where: {
+          pickedExtension.caseInsensitiveCompare($0) == .orderedSame
+        }) {
+          throw Self.invalidExtensionError()
+        }
       }
       let accessing = url.startAccessingSecurityScopedResource()
       defer { if accessing { url.stopAccessingSecurityScopedResource() } }

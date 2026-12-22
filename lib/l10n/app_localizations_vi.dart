@@ -1820,7 +1820,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Hãy chọn tệp khóa có phần mở rộng .key.';
+      'Hãy chọn tệp khóa có phần mở rộng .key hoặc .keyx.';
 
   @override
   String get settingsGeneratorMaxLength => 'Số ký tự tối đa của \"Mật khẩu\"';

@@ -49,7 +49,7 @@
 			<string>io.github.al3x1n0.keepassmobile.keyfile</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
-				<key>public.filename-extension</key><array><string>key</string></array>
+				<key>public.filename-extension</key><array><string>key</string><string>keyx</string></array>
 			</dict>
 		</dict>
 	</array>

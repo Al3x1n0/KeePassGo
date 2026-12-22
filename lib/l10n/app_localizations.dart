@@ -3354,7 +3354,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorKeyFileExtensionMismatch.
   ///
   /// In en, this message translates to:
-  /// **'Select a key file with the .key extension.'**
+  /// **'Select a key file with the .key or .keyx extension.'**
   String get errorKeyFileExtensionMismatch;
 
   /// No description provided for @settingsGeneratorMaxLength.

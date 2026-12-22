@@ -91,6 +91,9 @@ final class DocumentAccessException implements Exception {
 }
 
 /// Categoria di estensione richiesta dal selettore nativo.
+///
+/// - [kdbx]: database `.kdbx`.
+/// - [key]: file chiave `.key` o `.keyx`.
 enum DocumentExtension { kdbx, key }
 
 /// Scelta, lettura e scrittura di documenti tramite il codice nativo.

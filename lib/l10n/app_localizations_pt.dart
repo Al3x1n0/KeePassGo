@@ -1843,7 +1843,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Selecione um arquivo de chave com a extensão .key.';
+      'Selecione um arquivo de chave com a extensão .key ou .keyx.';
 
   @override
   String get settingsGeneratorMaxLength =>

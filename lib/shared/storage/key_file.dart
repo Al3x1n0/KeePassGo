@@ -3,15 +3,14 @@ import 'package:kpasslib/kpasslib.dart';
 
 import 'file_storage.dart';
 
-/// Genera un file XML 1.00 leggibile anche dalle versioni di Keepass2Android
-/// che interpretano il campo Data come Base64.
+/// Genera un file chiave XML 2.0 (`.keyx`) con checksum SHA-256 sui dati.
 Future<PickedFile?> createKeyFile(FileStorage storage) async {
   final bytes = Uint8List.fromList(
-    KdbxCredentials.createRandomKeyFile(version: 1),
+    KdbxCredentials.createRandomKeyFile(version: 2),
   );
   try {
     final ref = await storage.create(
-      suggestedName: 'keepass.key',
+      suggestedName: 'keepass.keyx',
       bytes: bytes,
     );
     if (ref == null) return null;

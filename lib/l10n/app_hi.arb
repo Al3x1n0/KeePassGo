@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "खाली करें",
   "errorSaveRecovery": "मूल फ़ाइल अधूरी या क्षतिग्रस्त हो सकती है। बंद करने से पहले सत्यापित एन्क्रिप्टेड प्रति अभी निर्यात करें। निजी पुनर्प्राप्ति प्रति सहेजने का सत्यापन होने तक रखी जाती है।",
   "errorDatabaseExtensionMismatch": ".kdbx एक्सटेंशन वाली KeePass डेटाबेस फ़ाइल चुनें।",
-  "errorKeyFileExtensionMismatch": ".key एक्सटेंशन वाली कुंजी फ़ाइल चुनें।",
+  "errorKeyFileExtensionMismatch": ".key या .keyx एक्सटेंशन वाली कुंजी फ़ाइल चुनें।",
   "settingsGeneratorMaxLength": "\"पासवर्ड\" वर्णों की अधिकतम संख्या",
   "settingsGeneratorMaxLengthHint": "{min} और {max} वर्णों के बीच (डिफ़ॉल्ट: {defaultLength}). {defaultLength} से अधिक मान केवल कीबोर्ड से दर्ज किए जा सकते हैं; स्लाइडर {defaultLength} पर रुकता है।",
   "settingsGeneratorMaxLengthDialogBody": "पासवर्ड जनरेटर द्वारा पासवर्ड के लिए अनुमत वर्णों की अधिकतम संख्या दर्ज करें ({min} से {max})।",

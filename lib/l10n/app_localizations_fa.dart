@@ -1823,7 +1823,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'یک فایل کلید با پسوند .key انتخاب کنید.';
+      'یک فایل کلید با پسوند .key یا .keyx انتخاب کنید.';
 
   @override
   String get settingsGeneratorMaxLength =>

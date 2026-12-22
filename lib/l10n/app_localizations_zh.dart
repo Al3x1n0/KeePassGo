@@ -1728,7 +1728,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errorDatabaseExtensionMismatch => '请选择扩展名为 .kdbx 的 KeePass 数据库文件。';
 
   @override
-  String get errorKeyFileExtensionMismatch => '请选择扩展名为 .key 的密钥文件。';
+  String get errorKeyFileExtensionMismatch => '请选择扩展名为 .key 或 .keyx 的密钥文件。';
 
   @override
   String get settingsGeneratorMaxLength => '“密码”最大字符数';
@@ -3494,7 +3494,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get errorDatabaseExtensionMismatch => '請選擇副檔名為 .kdbx 的 KeePass 資料庫檔案。';
 
   @override
-  String get errorKeyFileExtensionMismatch => '請選擇副檔名為 .key 的金鑰檔案。';
+  String get errorKeyFileExtensionMismatch => '請選擇副檔名為 .key 或 .keyx 的金鑰檔案。';
 
   @override
   String get settingsGeneratorMaxLength => '「密碼」最大字元數';

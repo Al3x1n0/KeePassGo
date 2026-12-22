@@ -60,7 +60,7 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('it'));
 
   testWidgets(
-    'file chiave con estensione errata: richiede .key e mostra messaggio dedicato',
+    'file chiave con estensione errata: richiede categoria key e mostra messaggio dedicato',
     (tester) async {
       // given
       final picker = await _pumpForm(tester);
@@ -81,7 +81,7 @@ void main() {
   );
 
   testWidgets(
-    'file chiave valido: richiede .key e aggiorna il nome mostrato',
+    'file chiave valido: richiede categoria key e aggiorna il nome mostrato',
     (tester) async {
       // given
       final picker = await _pumpForm(tester);
@@ -98,6 +98,28 @@ void main() {
         (imagesOnly: false, extension: DocumentExtension.key),
       ]);
       expect(find.text('secret.key'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'file chiave .keyx valido: richiede categoria key e aggiorna il nome mostrato',
+    (tester) async {
+      // given
+      final picker = await _pumpForm(tester);
+      picker.nextPick = const PickedFile(
+        ref: FileRef(uri: 'content://docs/secret.keyx', name: 'secret.keyx'),
+      );
+
+      // when
+      await tester.tap(find.text(l10n.unlockChooseKeyFile));
+      await tester.pumpAndSettle();
+
+      // then
+      expect(picker.calls, [
+        (imagesOnly: false, extension: DocumentExtension.key),
+      ]);
+      expect(find.text('secret.keyx'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

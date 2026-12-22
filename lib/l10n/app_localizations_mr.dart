@@ -1822,7 +1822,8 @@ class AppLocalizationsMr extends AppLocalizations {
       '.kdbx विस्ताराची KeePass डेटाबेस फाइल निवडा.';
 
   @override
-  String get errorKeyFileExtensionMismatch => '.key विस्ताराची की फाइल निवडा.';
+  String get errorKeyFileExtensionMismatch =>
+      '.key किंवा .keyx विस्ताराची की फाइल निवडा.';
 
   @override
   String get settingsGeneratorMaxLength => '\"पासवर्ड\" अक्षरांची कमाल संख्या';

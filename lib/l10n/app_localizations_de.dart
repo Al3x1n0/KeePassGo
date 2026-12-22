@@ -1845,7 +1845,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Wähle eine Schlüsseldatei mit der Endung .key aus.';
+      'Wähle eine Schlüsseldatei mit der Endung .key oder .keyx aus.';
 
   @override
   String get settingsGeneratorMaxLength => 'Maximale Zeichenanzahl „Passwort“';

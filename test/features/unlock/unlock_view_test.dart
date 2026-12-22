@@ -105,7 +105,7 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('it'));
 
   testWidgets(
-    'scelta file chiave con estensione errata passa .key e mostra messaggio dedicato',
+    'scelta file chiave con estensione errata passa categoria key e mostra messaggio dedicato',
     (tester) async {
       // given
       final picker = await _pumpUnlock(tester);

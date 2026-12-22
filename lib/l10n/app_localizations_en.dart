@@ -1823,7 +1823,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Select a key file with the .key extension.';
+      'Select a key file with the .key or .keyx extension.';
 
   @override
   String get settingsGeneratorMaxLength =>

@@ -1761,7 +1761,8 @@ class AppLocalizationsJa extends AppLocalizations {
       '拡張子が .kdbx の KeePass データベースを選択してください。';
 
   @override
-  String get errorKeyFileExtensionMismatch => '拡張子が .key のキーファイルを選択してください。';
+  String get errorKeyFileExtensionMismatch =>
+      '拡張子が .key または .keyx のキーファイルを選択してください。';
 
   @override
   String get settingsGeneratorMaxLength => '「パスワード」の最大文字数';

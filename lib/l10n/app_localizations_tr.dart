@@ -1822,7 +1822,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      '.key uzantılı bir anahtar dosyası seçin.';
+      '.key veya .keyx uzantılı bir anahtar dosyası seçin.';
 
   @override
   String get settingsGeneratorMaxLength =>

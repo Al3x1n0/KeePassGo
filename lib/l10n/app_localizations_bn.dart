@@ -1817,7 +1817,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      '.key এক্সটেনশনের কী ফাইল বেছে নিন।';
+      '.key বা .keyx এক্সটেনশনের কী ফাইল বেছে নিন।';
 
   @override
   String get settingsGeneratorMaxLength =>

@@ -1835,7 +1835,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Seleziona un file chiave con estensione .key.';
+      'Seleziona un file chiave con estensione .key o .keyx.';
 
   @override
   String get settingsGeneratorMaxLength =>

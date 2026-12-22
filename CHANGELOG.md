@@ -9,6 +9,13 @@
 Version history of **KeePassGo** (formerly **KeePassMobile**) published on Google Play.
 Starting from version `1.0.0`, every release is marked with a Git tag.
 
+### 1.1.1 — 2026-12-22
+
+- Fixed key file selection to accept `.keyx` files alongside `.key` on both Android and iOS, and updated the related error message across all 21 languages.
+- Key file generation now creates **XML 2.0 (`.keyx`)** files by default (`keepass.keyx`) with a built-in SHA-256 integrity checksum instead of legacy `.key` (XML 1.00).
+
+*Special thanks to Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - New configurable limit in **Settings → Security** for the generator: up to 65,536 characters for Passwords and up to 3,855 words for Passphrases (slider stays at 64 for convenience).
@@ -16,13 +23,13 @@ Starting from version `1.0.0`, every release is marked with a Git tag.
 - Color-coded full-screen expandable preview with **Copy** and **Regenerate**.
 - Visual improvements in Settings (bold values and more readable text).
 
-*I dedicate this release to Bonfra and Fatima.*
+*Special thanks to Bonfra and Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** is now called **KeePassGo**.
 
-*I dedicate this release to Dominik.*
+*Special thanks to Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -35,7 +42,7 @@ Summary of the first official release of KeePassMobile (secure KeePass KDBX 3.1�
 - Password/passphrase generator and local credential security check.
 - Groups, tags, templates, custom fields, and light/dark theme in 21 languages.
 
-*I dedicate this release to Davide.*
+*Special thanks to Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -67,7 +74,7 @@ Summary of the first official release of KeePassMobile (secure KeePass KDBX 3.1�
 - Expanded **Rifugio Aurora** demo database (colors, icons, favorites, templates, recycle bin, password check), auto-updated if unmodified.
 - Reorganized settings and floating notifications.
 
-*I dedicate this release to Fatima.*
+*Special thanks to Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -87,6 +94,13 @@ First release of KeePassMobile:
 Cronologia delle versioni di **KeePassGo** (in precedenza **KeePassMobile**) pubblicate su Google Play.
 A partire dalla versione `1.0.0` ogni rilascio è contrassegnato da un tag Git.
 
+### 1.1.1 — 2026-12-22
+
+- Corretta la selezione dei file chiave per accettare i file `.keyx` oltre ai `.key` su Android e iOS, con relativo messaggio d'errore aggiornato in tutte le 21 lingue.
+- La generazione dei file chiave crea ora di default file **XML 2.0 (`.keyx`)** (`keepass.keyx`) con checksum di integrità SHA-256 al posto del vecchio formato `.key` (XML 1.00).
+
+*Un ringraziamento speciale a Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Nuovo limite configurabile in **Impostazioni → Sicurezza** per il generatore: fino a 65.536 caratteri per Password e fino a 3.855 parole per Passphrase (lo slider resta fermo a 64 per comodità).
@@ -94,13 +108,13 @@ A partire dalla versione `1.0.0` ogni rilascio è contrassegnato da un tag Git.
 - Anteprima espandibile a schermo intero a colori con **Copia** e **Rigenera**.
 - Miglioramenti grafici nelle Impostazioni (valori in grassetto e testi più leggibili).
 
-*Dedico questo rilascio a Bonfra e Fatima.*
+*Un ringraziamento speciale a Bonfra e Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** ora si chiama **KeePassGo**.
 
-*Dedico questo rilascio a Dominik.*
+*Un ringraziamento speciale a Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -113,7 +127,7 @@ Riepilogo del primo rilascio ufficiale di KeePassMobile (gestione sicura di data
 - Generatore di password/passphrase e controllo locale della sicurezza delle credenziali.
 - Gruppi, tag, modelli, campi personalizzati e tema chiaro/scuro in 21 lingue.
 
-*Dedico questo rilascio a Davide.*
+*Un ringraziamento speciale a Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -145,7 +159,7 @@ Riepilogo del primo rilascio ufficiale di KeePassMobile (gestione sicura di data
 - Database demo **Rifugio Aurora** ampliato (colori, icone, preferiti, modelli, cestino, controllo password), auto-aggiornato se intatto.
 - Impostazioni riorganizzate e notifiche flottanti.
 
-*Dedico questo rilascio a Fatima.*
+*Un ringraziamento speciale a Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -165,6 +179,13 @@ Prima versione di KeePassMobile:
 Riwayat versi **KeePassGo** (sebelumnya **KeePassMobile**) yang diterbitkan di Google Play.
 Mulai versi `1.0.0`, setiap rilis ditandai dengan tag Git.
 
+### 1.1.1 — 2026-12-22
+
+- Memperbaiki pemilihan berkas kunci agar menerima `.keyx` selain `.key` di Android dan iOS, serta memperbarui pesan kesalahan terkait dalam 21 bahasa.
+- Pembuatan berkas kunci kini menghasilkan format **XML 2.0 (`.keyx`)** secara default (`keepass.keyx`) dengan checksum integritas SHA-256 menggantikan `.key` lama (XML 1.00).
+
+*Terima kasih khusus kepada Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Batas baru yang dapat dikonfigurasi di **Pengaturan → Keamanan** untuk generator: hingga 65.536 karakter untuk Kata Sandi dan hingga 3.855 kata untuk Frasa Sandi (penggeser tetap di 64 demi kemudahan).
@@ -172,13 +193,13 @@ Mulai versi `1.0.0`, setiap rilis ditandai dengan tag Git.
 - Pratinjau layar penuh yang dapat diperluas dengan kode warna serta tombol **Salin** dan **Buat ulang**.
 - Peningkatan tampilan di Pengaturan (nilai dicetak tebal dan teks lebih mudah dibaca).
 
-*Rilis ini saya dedikasikan untuk Bonfra dan Fatima.*
+*Terima kasih khusus kepada Bonfra dan Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** kini bernama **KeePassGo**.
 
-*Rilis ini saya dedikasikan untuk Dominik.*
+*Terima kasih khusus kepada Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -191,7 +212,7 @@ Ringkasan rilis resmi pertama KeePassMobile (pengelolaan basis data KeePass KDBX
 - Generator kata sandi/frasa sandi dan pemeriksaan keamanan kredensial lokal.
 - Grup, tag, templat, kolom kustom, dan tema terang/gelap dalam 21 bahasa.
 
-*Rilis ini saya dedikasikan untuk Davide.*
+*Terima kasih khusus kepada Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -223,7 +244,7 @@ Ringkasan rilis resmi pertama KeePassMobile (pengelolaan basis data KeePass KDBX
 - Basis data demo **Rifugio Aurora** diperluas (warna, ikon, favorit, templat, tempat sampah, pemeriksaan kata sandi), diperbarui otomatis jika belum diubah.
 - Pengaturan ditata ulang dan notifikasi mengambang.
 
-*Rilis ini saya dedikasikan untuk Fatima.*
+*Terima kasih khusus kepada Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -243,6 +264,13 @@ Rilis pertama KeePassMobile:
 Versionsverlauf von **KeePassGo** (zuvor **KeePassMobile**), veröffentlicht bei Google Play.
 Ab Version `1.0.0` ist jede Veröffentlichung mit einem Git-Tag versehen.
 
+### 1.1.1 — 2026-12-22
+
+- Schlüsseldatei-Auswahl korrigiert: Neben `.key` werden auf Android und iOS nun auch `.keyx`-Dateien akzeptiert; die zugehörige Fehlermeldung wurde in allen 21 Sprachen aktualisiert.
+- Die Erstellung von Schlüsseldateien erzeugt jetzt standardmäßig **XML 2.0 (`.keyx`)** (`keepass.keyx`) mit SHA-256-Integritätsprüfsumme statt des alten `.key`-Formats (XML 1.00).
+
+*Besonderer Dank an Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Neues konfigurierbares Limit unter **Einstellungen → Sicherheit** für den Generator: bis zu 65.536 Zeichen für Passwörter und bis zu 3.855 Wörter für Passphrases (der Schieberegler bleibt der Einfachheit halber bei 64).
@@ -250,13 +278,13 @@ Ab Version `1.0.0` ist jede Veröffentlichung mit einem Git-Tag versehen.
 - Farbig hervorgehobene, im Vollbild erweiterbare Vorschau mit **Kopieren** und **Neu generieren**.
 - Optische Verbesserungen in den Einstellungen (fettgedruckte Werte und besser lesbare Texte).
 
-*Ich widme diese Version Bonfra und Fatima.*
+*Besonderer Dank an Bonfra und Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** heißt jetzt **KeePassGo**.
 
-*Ich widme diese Version Dominik.*
+*Besonderer Dank an Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -269,7 +297,7 @@ Zusammenfassung der ersten offiziellen Veröffentlichung von KeePassMobile (sich
 - Passwort-/Passphrase-Generator und lokale Sicherheitsprüfung von Zugangsdaten.
 - Gruppen, Tags, Vorlagen, benutzerdefinierte Felder sowie helles/dunkles Design in 21 Sprachen.
 
-*Ich widme diese Version Davide.*
+*Besonderer Dank an Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -301,7 +329,7 @@ Zusammenfassung der ersten offiziellen Veröffentlichung von KeePassMobile (sich
 - Erweiterte Demo-Datenbank **Rifugio Aurora** (Farben, Symbole, Favoriten, Vorlagen, Papierkorb, Passwortprüfung), wird automatisch aktualisiert, sofern unverändert.
 - Neu organisierte Einstellungen und schwebende Benachrichtigungen.
 
-*Ich widme diese Version Fatima.*
+*Besonderer Dank an Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -321,6 +349,13 @@ Erste Version von KeePassMobile:
 Historial de versiones de **KeePassGo** (anteriormente **KeePassMobile**) publicadas en Google Play.
 A partir de la versión `1.0.0`, cada lanzamiento está marcado con una etiqueta de Git.
 
+### 1.1.1 — 2026-12-22
+
+- Se corrigió la selección de archivos de clave para aceptar archivos `.keyx` además de `.key` en Android e iOS, y se actualizó el mensaje de error en los 21 idiomas.
+- La generación de archivos de clave ahora crea por defecto archivos **XML 2.0 (`.keyx`)** (`keepass.keyx`) con suma de comprobación SHA-256 en lugar del antiguo formato `.key` (XML 1.00).
+
+*Un agradecimiento especial a Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Nuevo límite configurable en **Ajustes → Seguridad** para el generador: hasta 65.536 caracteres para Contraseña y hasta 3.855 palabras para Frase de contraseña (el control deslizante permanece en 64 por comodidad).
@@ -328,13 +363,13 @@ A partir de la versión `1.0.0`, cada lanzamiento está marcado con una etiqueta
 - Vista previa ampliable a pantalla completa en colores con **Copiar** y **Regenerar**.
 - Mejoras visuales en Ajustes (valores en negrita y textos más legibles).
 
-*Dedico este lanzamiento a Bonfra y Fatima.*
+*Un agradecimiento especial a Bonfra y Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** ahora se llama **KeePassGo**.
 
-*Dedico este lanzamiento a Dominik.*
+*Un agradecimiento especial a Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -347,7 +382,7 @@ Resumen del primer lanzamiento oficial de KeePassMobile (gestión segura de base
 - Generador de contraseñas/frases de contraseña y comprobación local de seguridad de las credenciales.
 - Grupos, etiquetas, plantillas, campos personalizados y tema claro/oscuro en 21 idiomas.
 
-*Dedico este lanzamiento a Davide.*
+*Un agradecimiento especial a Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -379,7 +414,7 @@ Resumen del primer lanzamiento oficial de KeePassMobile (gestión segura de base
 - Base de datos de demostración **Rifugio Aurora** ampliada (colores, iconos, favoritos, plantillas, papelera, comprobación de contraseñas), actualizada automáticamente si está intacta.
 - Ajustes reorganizados y notificaciones flotantes.
 
-*Dedico este lanzamiento a Fatima.*
+*Un agradecimiento especial a Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -399,6 +434,13 @@ Primera versión de KeePassMobile:
 Historique des versions de **KeePassGo** (anciennement **KeePassMobile**) publiées sur Google Play.
 À partir de la version `1.0.0`, chaque publication est marquée par un tag Git.
 
+### 1.1.1 — 2026-12-22
+
+- Correction de la sélection des fichiers clés afin d'accepter les fichiers `.keyx` en plus de `.key` sur Android et iOS, avec mise à jour du message d'erreur dans les 21 langues.
+- La génération de fichiers clés crée désormais par défaut des fichiers **XML 2.0 (`.keyx`)** (`keepass.keyx`) avec somme de contrôle SHA-256 à la place de l'ancien format `.key` (XML 1.00).
+
+*Un merci tout particulier à Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Nouvelle limite configurable dans **Paramètres → Sécurité** pour le générateur : jusqu’à 65 536 caractères pour Mot de passe et jusqu’à 3 855 mots pour Phrase secrète (le curseur reste fixé à 64 pour plus de confort).
@@ -406,13 +448,13 @@ Historique des versions de **KeePassGo** (anciennement **KeePassMobile**) publi�
 - Aperçu extensible en plein écran en couleur avec **Copier** et **Régénérer**.
 - Améliorations graphiques dans les Paramètres (valeurs en gras et textes plus lisibles).
 
-*Je dédie cette version à Bonfra et Fatima.*
+*Un merci tout particulier à Bonfra et Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** s’appelle désormais **KeePassGo**.
 
-*Je dédie cette version à Dominik.*
+*Un merci tout particulier à Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -425,7 +467,7 @@ Résumé de la première version officielle de KeePassMobile (gestion sécurisé
 - Générateur de mots de passe/phrases secrètes et vérification locale de la sécurité des identifiants.
 - Groupes, étiquettes, modèles, champs personnalisés et thème clair/sombre en 21 langues.
 
-*Je dédie cette version à Davide.*
+*Un merci tout particulier à Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -457,7 +499,7 @@ Résumé de la première version officielle de KeePassMobile (gestion sécurisé
 - Base de démonstration **Rifugio Aurora** enrichie (couleurs, icônes, favoris, modèles, corbeille, contrôle des mots de passe), mise à jour automatiquement si intacte.
 - Paramètres réorganisés et notifications flottantes.
 
-*Je dédie cette version à Fatima.*
+*Un merci tout particulier à Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -477,6 +519,13 @@ Première version de KeePassMobile :
 Historia wersji **KeePassGo** (wcześniej **KeePassMobile**) opublikowanych w Google Play.
 Od wersji `1.0.0` każde wydanie jest oznaczone tagiem Git.
 
+### 1.1.1 — 2026-12-22
+
+- Poprawiono wybór plików kluczy, aby akceptować pliki `.keyx` obok `.key` na Androidzie i iOS, oraz zaktualizowano odpowiedni komunikat błędu we wszystkich 21 językach.
+- Generowanie plików kluczy tworzy teraz domyślnie pliki **XML 2.0 (`.keyx`)** (`keepass.keyx`) z sumą kontrolną SHA-256 zamiast starszego formatu `.key` (XML 1.00).
+
+*Szczególne podziękowania dla Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Nowy konfigurowalny limit w **Ustawienia → Bezpieczeństwo** dla generatora: do 65 536 znaków dla haseł i do 3 855 słów dla fraz hasłowych (suwak pozostaje na 64 dla wygody).
@@ -484,13 +533,13 @@ Od wersji `1.0.0` każde wydanie jest oznaczone tagiem Git.
 - Kolorowy podgląd rozszerzany na pełny ekran z przyciskami **Kopiuj** i **Wygeneruj ponownie**.
 - Poprawki wizualne w Ustawieniach (pogrubione wartości i czytelniejsze teksty).
 
-*To wydanie dedykuję Bonfrze i Fatimie.*
+*Szczególne podziękowania dla Bonfry i Fatimy.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** nazywa się teraz **KeePassGo**.
 
-*To wydanie dedykuję Dominikowi.*
+*Szczególne podziękowania dla Dominika.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -503,7 +552,7 @@ Podsumowanie pierwszego oficjalnego wydania KeePassMobile (bezpieczne zarządzan
 - Generator haseł/fraz hasłowych i lokalna kontrola bezpieczeństwa poświadczeń.
 - Grupy, tagi, szablony, pola niestandardowe oraz jasny/ciemny motyw w 21 językach.
 
-*To wydanie dedykuję Davide.*
+*Szczególne podziękowania dla Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -535,7 +584,7 @@ Podsumowanie pierwszego oficjalnego wydania KeePassMobile (bezpieczne zarządzan
 - Rozbudowana baza demonstracyjna **Rifugio Aurora** (kolory, ikony, ulubione, szablony, kosz, kontrola haseł), aktualizowana automatycznie, jeśli nie została zmieniona.
 - Przeorganizowane ustawienia i pływające powiadomienia.
 
-*To wydanie dedykuję Fatimie.*
+*Szczególne podziękowania dla Fatimy.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -555,6 +604,13 @@ Pierwsza wersja KeePassMobile:
 Histórico de versões do **KeePassGo** (anteriormente **KeePassMobile**) publicadas no Google Play.
 A partir da versão `1.0.0`, cada lançamento é marcado com uma tag Git.
 
+### 1.1.1 — 2026-12-22
+
+- Corrigida a seleção de arquivos de chave para aceitar `.keyx` além de `.key` no Android e iOS, com a mensagem de erro atualizada em todos os 21 idiomas.
+- A geração de arquivos de chave agora cria por padrão arquivos **XML 2.0 (`.keyx`)** (`keepass.keyx`) com soma de verificação SHA-256 no lugar do formato antigo `.key` (XML 1.00).
+
+*Um agradecimento especial a Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Novo limite configurável em **Configurações → Segurança** para o gerador: até 65.536 caracteres para Senha e até 3.855 palavras para Frase-senha (o controle deslizante permanece em 64 por comodidade).
@@ -562,13 +618,13 @@ A partir da versão `1.0.0`, cada lançamento é marcado com uma tag Git.
 - Pré-visualização expansível em tela cheia e colorida com **Copiar** e **Gerar novamente**.
 - Melhorias visuais nas Configurações (valores em negrito e textos mais legíveis).
 
-*Dedico este lançamento a Bonfra e Fatima.*
+*Um agradecimento especial a Bonfra e Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - O **KeePassMobile** agora se chama **KeePassGo**.
 
-*Dedico este lançamento a Dominik.*
+*Um agradecimiento especial a Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -581,7 +637,7 @@ Resumo do primeiro lançamento oficial do KeePassMobile (gerenciamento seguro de
 - Gerador de senhas/frases-senha e verificação local de segurança das credenciais.
 - Grupos, tags, modelos, campos personalizados e tema claro/escuro em 21 idiomas.
 
-*Dedico este lançamento a Davide.*
+*Um agradecimento especial a Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -613,7 +669,7 @@ Resumo do primeiro lançamento oficial do KeePassMobile (gerenciamento seguro de
 - Banco de dados de demonstração **Rifugio Aurora** ampliado (cores, ícones, favoritos, modelos, lixeira, verificação de senhas), atualizado automaticamente se não tiver sido alterado.
 - Configurações reorganizadas e notificações flutuantes.
 
-*Dedico este lançamento a Fatima.*
+*Um agradecimento especial a Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -633,6 +689,13 @@ Primeira versão do KeePassMobile:
 Google Play’de yayınlanan **KeePassGo** (eski adıyla **KeePassMobile**) sürüm geçmişi.
 `1.0.0` sürümünden itibaren her sürüm bir Git etiketiyle işaretlenir.
 
+### 1.1.1 — 2026-12-22
+
+- Android ve iOS'ta `.key` dosyalarının yanı sıra `.keyx` anahtar dosyalarının da seçilebilmesi için hata düzeltildi ve ilgili hata mesajı 21 dilde güncellendi.
+- Anahtar dosyası oluşturma artık eski `.key` (XML 1.00) yerine SHA-256 bütünlük sağlama toplamına sahip **XML 2.0 (`.keyx`)** (`keepass.keyx`) dosyaları üretir.
+
+*Paolo'ya özel teşekkürler.*
+
 ### 1.1.0 — 2026-12-19
 
 - Oluşturucu için **Ayarlar → Güvenlik** altında yeni yapılandırılabilir sınır: Parola için 65.536 karaktere, Parola öbeği için 3.855 kelimeye kadar (kaydırıcı kullanım kolaylığı için 64’te kalır).
@@ -640,13 +703,13 @@ Google Play’de yayınlanan **KeePassGo** (eski adıyla **KeePassMobile**) sür
 - **Kopyala** ve **Yeniden oluştur** düğmeli, renk kodlu tam ekran genişletilebilir önizleme.
 - Ayarlar bölümünde görsel iyileştirmeler (kalın değerler ve daha okunaklı metinler).
 
-*Bu sürümü Bonfra ve Fatima’ya ithaf ediyorum.*
+*Bonfra ve Fatima’ya özel teşekkürler.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** artık **KeePassGo** adını taşıyor.
 
-*Bu sürümü Dominik’e ithaf ediyorum.*
+*Dominik’e özel teşekkürler.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -659,7 +722,7 @@ KeePassMobile’ın ilk resmi sürümünün özeti (telemetri olmadan güvenli K
 - Parola/parola öbeği oluşturucu ve yerel kimlik bilgisi güvenlik denetimi.
 - 21 dilde gruplar, etiketler, şablonlar, özel alanlar ve açık/koyu tema.
 
-*Bu sürümü Davide’ye ithaf ediyorum.*
+*Davide’ye özel teşekkürler.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -691,7 +754,7 @@ KeePassMobile’ın ilk resmi sürümünün özeti (telemetri olmadan güvenli K
 - Genişletilmiş **Rifugio Aurora** demo veritabanı (renkler, simgeler, favoriler, şablonlar, geri dönüşüm kutusu, parola denetimi); değiştirilmediyse otomatik güncellenir.
 - Yeniden düzenlenen ayarlar ve kayan bildirimler.
 
-*Bu sürümü Fatima’ya ithaf ediyorum.*
+*Fatima’ya özel teşekkürler.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -711,6 +774,13 @@ KeePassMobile’ın ilk sürümü:
 Lịch sử phiên bản của **KeePassGo** (trước đây là **KeePassMobile**) được phát hành trên Google Play.
 Kể từ phiên bản `1.0.0`, mỗi bản phát hành đều được đánh dấu bằng thẻ Git.
 
+### 1.1.1 — 2026-12-22
+
+- Sửa lỗi chọn tệp khóa để chấp nhận tệp `.keyx` cùng với `.key` trên Android và iOS, đồng thời cập nhật thông báo lỗi tương ứng trong tất cả 21 ngôn ngữ.
+- Việc tạo tệp khóa hiện mặc định tạo tệp **XML 2.0 (`.keyx`)** (`keepass.keyx`) kèm mã kiểm tra toàn vẹn SHA-256 thay cho định dạng cũ `.key` (XML 1.00).
+
+*Xin gửi lời cảm ơn đặc biệt đến Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Giới hạn mới có thể cấu hình trong **Cài đặt → Bảo mật** cho trình tạo: tối đa 65.536 ký tự cho Mật khẩu và tối đa 3.855 từ cho Cụm mật khẩu (thanh trượt vẫn giữ ở 64 cho tiện dụng).
@@ -718,13 +788,13 @@ Kể từ phiên bản `1.0.0`, mỗi bản phát hành đều được đánh d
 - Bản xem trước toàn màn hình có thể mở rộng theo màu sắc kèm nút **Sao chép** và **Tạo lại**.
 - Cải thiện giao diện trong Cài đặt (giá trị in đậm và văn bản dễ đọc hơn).
 
-*Tôi xin dành tặng bản phát hành này cho Bonfra và Fatima.*
+*Xin gửi lời cảm ơn đặc biệt đến Bonfra và Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** nay có tên là **KeePassGo**.
 
-*Tôi xin dành tặng bản phát hành này cho Dominik.*
+*Xin gửi lời cảm ơn đặc biệt đến Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -737,7 +807,7 @@ Tóm tắt bản phát hành chính thức đầu tiên của KeePassMobile (qu�
 - Trình tạo mật khẩu/cụm mật khẩu và kiểm tra bảo mật thông tin đăng nhập cục bộ.
 - Nhóm, thẻ, mẫu, trường tùy chỉnh và giao diện sáng/tối bằng 21 ngôn ngữ.
 
-*Tôi xin dành tặng bản phát hành này cho Davide.*
+*Xin gửi lời cảm ơn đặc biệt đến Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -769,7 +839,7 @@ Tóm tắt bản phát hành chính thức đầu tiên của KeePassMobile (qu�
 - Cơ sở dữ liệu mẫu **Rifugio Aurora** được mở rộng (màu sắc, biểu tượng, mục yêu thích, mẫu, thùng rác, kiểm tra mật khẩu), tự động cập nhật nếu chưa bị chỉnh sửa.
 - Cài đặt được sắp xếp lại và thông báo nổi.
 
-*Tôi xin dành tặng bản phát hành này cho Fatima.*
+*Xin gửi lời cảm ơn đặc biệt đến Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -789,6 +859,13 @@ Phiên bản đầu tiên của KeePassMobile:
 История версий **KeePassGo** (ранее **KeePassMobile**), опубликованных в Google Play.
 Начиная с версии `1.0.0`, каждый выпуск отмечен тегом Git.
 
+### 1.1.1 — 2026-12-22
+
+- Исправлен выбор файлов ключей: теперь на Android и iOS принимаются файлы `.keyx` наряду с `.key`, а соответствующее сообщение об ошибке обновлено во всех 21 языках.
+- Создание файлов ключей теперь по умолчанию использует формат **XML 2.0 (`.keyx`)** (`keepass.keyx`) с контрольной суммой SHA-256 вместо устаревшего `.key` (XML 1.00).
+
+*Особая благодарность Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - Новый настраиваемый лимит в разделе **Настройки → Безопасность** для генератора: до 65 536 символов для паролей и до 3 855 слов для парольных фраз (ползунок остаётся на 64 для удобства).
@@ -796,13 +873,13 @@ Phiên bản đầu tiên của KeePassMobile:
 - Полноэкранный разворачиваемый цветной предпросмотр с кнопками **Копировать** и **Создать заново**.
 - Визуальные улучшения в Настройках (полужирные значения и более читаемый текст).
 
-*Посвящаю этот выпуск Бонфре (Bonfra) и Фатиме (Fatima).*
+*Особая благодарность Бонфре (Bonfra) и Фатиме (Fatima).*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** теперь называется **KeePassGo**.
 
-*Посвящаю этот выпуск Доминику (Dominik).*
+*Особая благодарность Доминику (Dominik).*
 
 ### 0.5.0 — 2026-12-11
 
@@ -815,7 +892,7 @@ Phiên bản đầu tiên của KeePassMobile:
 - Генератор паролей/парольных фраз и локальная проверка надёжности учётных данных.
 - Группы, теги, шаблоны, пользовательские поля и светлая/тёмная тема на 21 языке.
 
-*Посвящаю этот выпуск Давиде (Davide).*
+*Особая благодарность Давиде (Davide).*
 
 ### 0.4.2 — 2026-12-11
 
@@ -847,7 +924,7 @@ Phiên bản đầu tiên của KeePassMobile:
 - Расширена демонстрационная база **Rifugio Aurora** (цвета, значки, избранное, шаблоны, корзина, проверка паролей), автоматически обновляется, если не была изменена.
 - Переработанные настройки и всплывающие уведомления.
 
-*Посвящаю этот выпуск Фатиме (Fatima).*
+*Особая благодарность Фатиме (Fatima).*
 
 ### 0.1.0 — 2026-11-27
 
@@ -867,6 +944,13 @@ Phiên bản đầu tiên của KeePassMobile:
 Google Play پر شائع **KeePassGo** (سابقہ **KeePassMobile**) کی ورژن تاریخ۔
 ورژن `1.0.0` سے ہر ریلیز کو Git ٹیگ سے نشان زد کیا جاتا ہے۔
 
+### 1.1.1 — 2026-12-22
+
+- اینڈرائیڈ اور iOS پر `.key` کے ساتھ `.keyx` کلید فائلیں بھی منتخب کرنے کی خرابی ٹھیک کر دی گئی اور متعلقہ پیغام تمام 21 زبانوں میں اپ ڈیٹ کر دیا گیا۔
+- کلید فائل بنانے پر اب پرانے `.key` (XML 1.00) کے بجائے SHA-256 چیک سم کے ساتھ **XML 2.0 (`.keyx`)** (`keepass.keyx`) فائلیں بطور ڈیفالٹ بنائی جاتی ہیں۔
+
+*Paolo کا خصوصی شکریہ۔*
+
 ### 1.1.0 — 2026-12-19
 
 - جنریٹر کے لیے **ترتیبات → سلامتی** میں نئی قابلِ ترتیب حد: پاس ورڈ کے لیے 65,536 حروف تک اور پاس فریز کے لیے 3,855 الفاظ تک (سہولت کے لیے سلائیڈر 64 پر رہتا ہے)۔
@@ -874,13 +958,13 @@ Google Play پر شائع **KeePassGo** (سابقہ **KeePassMobile**) کی ور
 - **کاپی کریں** اور **دوبارہ بنائیں** کے ساتھ رنگین فل اسکرین پھیلایا جا سکنے والا پیش منظر۔
 - ترتیبات میں بصری بہتری (موٹے الفاظ میں قدریں اور زیادہ پڑھنے کے قابل متن)۔
 
-*میں یہ ریلیز Bonfra اور Fatima کے نام کرتا ہوں۔*
+*Bonfra اور Fatima کا خصوصی شکریہ۔*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** اب **KeePassGo** کہلاتا ہے۔
 
-*میں یہ ریلیز Dominik کے نام کرتا ہوں۔*
+*Dominik کا خصوصی شکریہ۔*
 
 ### 0.5.0 — 2026-12-11
 
@@ -893,7 +977,7 @@ KeePassMobile کی پہلی باضابطہ ریلیز کا خلاصہ (بغیر 
 - پاس ورڈ/پاس فریز جنریٹر اور اسناد کی مقامی سیکیورٹی جانچ۔
 - 21 زبانوں میں گروپس، ٹیگز، ٹیمپلیٹس، کسٹم فیلڈز اور لائٹ/ڈارک تھیم۔
 
-*میں یہ ریلیز Davide کے نام کرتا ہوں۔*
+*Davide کا خصوصی شکریہ۔*
 
 ### 0.4.2 — 2026-12-11
 
@@ -925,7 +1009,7 @@ KeePassMobile کی پہلی باضابطہ ریلیز کا خلاصہ (بغیر 
 - **Rifugio Aurora** ڈیمو ڈیٹابیس کو وسعت دی گئی (رنگ، آئیکنز، پسندیدہ، ٹیمپلیٹس، ردی کی ٹوکری، پاس ورڈ جانچ)، غیر تبدیل شدہ ہونے پر خودکار طور پر اپ ڈیٹ ہوتا ہے۔
 - دوبارہ ترتیب دی گئی ترتیبات اور فلوٹنگ اطلاعات۔
 
-*میں یہ ریلیز Fatima کے نام کرتا ہوں۔*
+*Fatima کا خصوصی شکریہ۔*
 
 ### 0.1.0 — 2026-11-27
 
@@ -945,6 +1029,13 @@ KeePassMobile کا پہلا ورژن:
 سجل إصدارات **KeePassGo** (سابقاً **KeePassMobile**) المنشورة على Google Play.
 اعتباراً من الإصدار `1.0.0`، يتم وسم كل إصدار بوسم Git.
 
+### 1.1.1 — 2026-12-22
+
+- إصلاح اختيار ملفات المفاتيح لقبول ملفات `.keyx` إلى جانب `.key` على Android وiOS، مع تحديث رسالة الخطأ في جميع اللغات الـ21.
+- أصبح إنشاء ملف المفتاح يولّد افتراضيًا ملفات **XML 2.0 (`.keyx`)** (`keepass.keyx`) مع تدقيق سلامة SHA-256 بدلًا من تنسيق `.key` القديم (XML 1.00).
+
+*شكر خاص لـ Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - حد جديد قابل للتخصيص في **الإعدادات → الأمان** للمولّد: حتى 65,536 حرفاً لكلمة المرور وحتى 3,855 كلمة لعبارة المرور (يبقى شريط التمرير عند 64 للسهولة).
@@ -952,13 +1043,13 @@ KeePassMobile کا پہلا ورژن:
 - معاينة ملوّنة قابلة للتوسيع بملء الشاشة مع زري **نسخ** و**إعادة التوليد**.
 - تحسينات مرئية في الإعدادات (قيم بخط عريض ونصوص أكثر وضوحاً).
 
-*أُهدي هذا الإصدار إلى Bonfra وFatima.*
+*شكر خاص لـ Bonfra وFatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - أصبح اسم **KeePassMobile** الآن **KeePassGo**.
 
-*أُهدي هذا الإصدار إلى Dominik.*
+*شكر خاص لـ Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -971,7 +1062,7 @@ KeePassMobile کا پہلا ورژن:
 - مولّد كلمات/عبارات مرور وفحص محلي لأمان بيانات الاعتماد.
 - مجموعات ووسوم وقوالب وحقول مخصصة ومظهر فاتح/داكن بـ 21 لغة.
 
-*أُهدي هذا الإصدار إلى Davide.*
+*شكر خاص لـ Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1003,7 +1094,7 @@ KeePassMobile کا پہلا ورژن:
 - توسيع قاعدة البيانات التجريبية **Rifugio Aurora** (الألوان والأيقونات والمفضلة والقوالب وسلة المحذوفات وفحص كلمات المرور) وتُحدَّث تلقائياً إن لم تُعدَّل.
 - إعادة تنظيم الإعدادات والإشعارات العائمة.
 
-*أُهدي هذا الإصدار إلى Fatima.*
+*شكر خاص لـ Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1023,6 +1114,13 @@ KeePassMobile کا پہلا ورژن:
 تاریخچه نسخه‌های **KeePassGo** (سابقاً **KeePassMobile**) منتشرشده در Google Play.
 از نسخه `1.0.0` به بعد، هر انتشار با یک تگ Git نشانه‌گذاری می‌شود.
 
+### 1.1.1 — 2026-12-22
+
+- رفع اشکال انتخاب فایل کلید برای پذیرش فایل‌های `.keyx` در کنار `.key` روی Android و iOS و به‌روزرسانی پیام خطای مربوطه در هر ۲۱ زبان.
+- ساخت فایل کلید اکنون به‌صورت پیش‌فرض فایل **XML 2.0 (`.keyx`)** (`keepass.keyx`) با بررسی یکپارچگی SHA-256 به‌جای قالب قدیمی `.key` (XML 1.00) تولید می‌کند.
+
+*سپاس ویژه از Paolo.*
+
 ### 1.1.0 — 2026-12-19
 
 - محدودیت قابل تنظیم جدید در **تنظیمات → امنیت** برای مولد: تا 65,536 نویسه برای گذرواژه و تا 3,855 واژه برای عبارت عبور (اسلایدر برای راحتی روی 64 باقی می‌ماند).
@@ -1030,13 +1128,13 @@ KeePassMobile کا پہلا ورژن:
 - پیش‌نمایش رنگی تمام‌صفحه قابل گسترش با دکمه‌های **کپی** و **تولید مجدد**.
 - بهبودهای ظاهری در تنظیمات (مقادیر پررنگ و متن خواناتر).
 
-*این نسخه را به Bonfra و Fatima تقدیم می‌کنم.*
+*سپاس ویژه از Bonfra و Fatima.*
 
 ### 1.0.0 — 2026-12-16
 
 - نام **KeePassMobile** اکنون به **KeePassGo** تغییر یافته است.
 
-*این نسخه را به Dominik تقدیم می‌کنم.*
+*سپاس ویژه از Dominik.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1049,7 +1147,7 @@ KeePassMobile کا پہلا ورژن:
 - مولد گذرواژه/عبارت عبور و بررسی محلی امنیت اطلاعات کاربری.
 - گروه‌ها، برچسب‌ها، الگوها، فیلدهای سفارشی و پوسته روشن/تاریک به 21 زبان.
 
-*این نسخه را به Davide تقدیم می‌کنم.*
+*سپاس ویژه از Davide.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1081,7 +1179,7 @@ KeePassMobile کا پہلا ورژن:
 - گسترش پایگاه داده نمونه **Rifugio Aurora** (رنگ‌ها، آیکون‌ها، علاقه‌مندی‌ها، الگوها، سطل زباله، بررسی گذرواژه)؛ در صورت دست‌نخورده بودن به‌طور خودکار به‌روزرسانی می‌شود.
 - تنظیمات بازآرایی‌شده و اعلان‌های شناور.
 
-*این نسخه را به Fatima تقدیم می‌کنم.*
+*سپاس ویژه از Fatima.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1101,6 +1199,13 @@ KeePassMobile کا پہلا ورژن:
 Google Play वर प्रकाशित **KeePassGo** (पूर्वीचे **KeePassMobile**) चा आवृत्ती इतिहास.
 आवृत्ती `1.0.0` पासून प्रत्येक प्रकाशन Git टॅगने चिन्हांकित केले जाते.
 
+### 1.1.1 — 2026-12-22
+
+- Android आणि iOS वर `.key` सोबतच `.keyx` की फाइल्स निवडता येण्यासाठी दुरुस्ती केली असून संबंधित त्रुटी संदेश सर्व 21 भाषांमध्ये अद्यतनित केला आहे.
+- की फाइल तयार करताना आता जुन्या `.key` (XML 1.00) ऐवजी SHA-256 तपासणीसह **XML 2.0 (`.keyx`)** (`keepass.keyx`) फाइल्स डीफॉल्टनुसार तयार होतात.
+
+*Paolo यांचे विशेष आभार.*
+
 ### 1.1.0 — 2026-12-19
 
 - जनरेटरसाठी **सेटिंग्ज → सुरक्षा** मध्ये नवीन कॉन्फिगर करण्यायोग्य मर्यादा: पासवर्डसाठी 65,536 वर्णांपर्यंत आणि पासफ्रेजसाठी 3,855 शब्दांपर्यंत (सोयीसाठी स्लायडर 64 वरच राहतो).
@@ -1108,13 +1213,13 @@ Google Play वर प्रकाशित **KeePassGo** (पूर्वीच
 - **कॉपी करा** आणि **पुन्हा तयार करा** यांसह रंगीत फुल-स्क्रीन विस्तारता येणारे पूर्वावलोकन.
 - सेटिंग्जमध्ये दृश्य सुधारणा (ठळक मूल्ये आणि अधिक वाचनीय मजकूर).
 
-*हे प्रकाशन मी Bonfra आणि Fatima यांना समर्पित करतो.*
+*Bonfra आणि Fatima यांचे विशेष आभार.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** आता **KeePassGo** म्हणून ओळखले जाते.
 
-*हे प्रकाशन मी Dominik यांना समर्पित करतो.*
+*Dominik यांचे विशेष आभार.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1127,7 +1232,7 @@ KeePassMobile च्या पहिल्या अधिकृत प्रक
 - पासवर्ड/पासफ्रेज जनरेटर आणि स्थानिक क्रेडेन्शियल सुरक्षा तपासणी.
 - 21 भाषांमध्ये गट, टॅग, टेम्पलेट्स, सानुकूल फील्ड्स आणि लाईट/डार्क थीम.
 
-*हे प्रकाशन मी Davide यांना समर्पित करतो.*
+*Davide यांचे विशेष आभार.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1159,7 +1264,7 @@ KeePassMobile च्या पहिल्या अधिकृत प्रक
 - **Rifugio Aurora** डेमो डेटाबेसचा विस्तार (रंग, चिन्हे, आवडते, टेम्पलेट्स, कचरापेटी, पासवर्ड तपासणी); बदलला नसल्यास आपोआप अपडेट होतो.
 - पुनर्रचित सेटिंग्ज आणि फ्लोटिंग सूचना.
 
-*हे प्रकाशन मी Fatima यांना समर्पित करतो.*
+*Fatima यांचे विशेष आभार.*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1179,6 +1284,13 @@ KeePassMobile ची पहिली आवृत्ती:
 Google Play पर प्रकाशित **KeePassGo** (पूर्व में **KeePassMobile**) का संस्करण इतिहास।
 संस्करण `1.0.0` से प्रत्येक रिलीज़ को Git टैग से चिह्नित किया जाता है।
 
+### 1.1.1 — 2026-12-22
+
+- Android और iOS पर `.key` के साथ `.keyx` कुंजी फ़ाइलों को भी चुनने के लिए सुधार किया गया और संबंधित त्रुटि संदेश सभी 21 भाषाओं में अपडेट किया गया।
+- कुंजी फ़ाइल बनाते समय अब पुराने `.key` (XML 1.00) के बजाय SHA-256 अखंडता जाँच वाली **XML 2.0 (`.keyx`)** (`keepass.keyx`) फ़ाइलें डिफ़ॉल्ट रूप से बनती हैं।
+
+*Paolo का विशेष धन्यवाद।*
+
 ### 1.1.0 — 2026-12-19
 
 - जनरेटर के लिए **सेटिंग्स → सुरक्षा** में नई कॉन्फ़िगर करने योग्य सीमा: पासवर्ड के लिए 65,536 अक्षरों तक और पासफ़्रेज़ के लिए 3,855 शब्दों तक (सुविधा के लिए स्लाइडर 64 पर रहता है)।
@@ -1186,13 +1298,13 @@ Google Play पर प्रकाशित **KeePassGo** (पूर्व म�
 - **कॉपी करें** और **पुनः जेनरेट करें** के साथ रंगीन फ़ुल-स्क्रीन विस्तार योग्य पूर्वावलोकन।
 - सेटिंग्स में दृश्य सुधार (गहरे/बोल्ड मान और अधिक पठनीय टेक्स्ट)।
 
-*मैं यह रिलीज़ Bonfra और Fatima को समर्पित करता हूँ।*
+*Bonfra और Fatima का विशेष धन्यवाद।*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** का नाम अब **KeePassGo** है।
 
-*मैं यह रिलीज़ Dominik को समर्पित करता हूँ।*
+*Dominik का विशेष धन्यवाद।*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1205,7 +1317,7 @@ KeePassMobile की पहली आधिकारिक रिलीज़ �
 - पासवर्ड/पासफ़्रेज़ जनरेटर और स्थानीय क्रेडेंशियल सुरक्षा जाँच।
 - 21 भाषाओं में समूह, टैग, टेम्पलेट, कस्टम फ़ील्ड और लाइट/डार्क थीम।
 
-*मैं यह रिलीज़ Davide को समर्पित करता हूँ।*
+*Davide का विशेष धन्यवाद।*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1237,7 +1349,7 @@ KeePassMobile की पहली आधिकारिक रिलीज़ �
 - **Rifugio Aurora** डेमो डेटाबेस का विस्तार (रंग, आइकन, पसंदीदा, टेम्पलेट, रीसायकल बिन, पासवर्ड जाँच); बिना बदलाव के रहने पर स्वतः अपडेट होता है।
 - पुनर्व्यवस्थित सेटिंग्स और फ़्लोटिंग सूचनाएँ।
 
-*मैं यह रिलीज़ Fatima को समर्पित करता हूँ।*
+*Fatima का विशेष धन्यवाद।*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1257,6 +1369,13 @@ KeePassMobile का पहला संस्करण:
 Google Play-তে প্রকাশিত **KeePassGo** (পূর্বে **KeePassMobile**)-এর সংস্করণ ইতিহাস।
 সংস্করণ `1.0.0` থেকে প্রতিটি রিলিজ একটি Git ট্যাগ দিয়ে চিহ্নিত করা হয়।
 
+### 1.1.1 — 2026-12-22
+
+- Android ও iOS-এ `.key`-এর পাশাপাশি `.keyx` কী ফাইল নির্বাচনের ত্রুটি ঠিক করা হয়েছে এবং সংশ্লিষ্ট বার্তাটি ২১টি ভাষাতেই হালনাগাদ করা হয়েছে।
+- কী ফাইল তৈরি করলে এখন পুরোনো `.key` (XML 1.00)-এর বদলে SHA-256 যাচাইকরণসহ **XML 2.0 (`.keyx`)** (`keepass.keyx`) ফাইল ডিফল্টভাবে তৈরি হয়।
+
+*Paolo-কে বিশেষ ধন্যবাদ।*
+
 ### 1.1.0 — 2026-12-19
 
 - জেনারেটরের জন্য **সেটিংস → নিরাপত্তা**-এ নতুন কনফিগারযোগ্য সীমা: পাসওয়ার্ডের জন্য সর্বোচ্চ ৬৫,৫৩৬ অক্ষর এবং পাসফ্রেজের জন্য সর্বোচ্চ ৩,৮৫৫ শব্দ (সুবিধার জন্য স্লাইডারটি ৬৪-এ থাকে)।
@@ -1264,13 +1383,13 @@ Google Play-তে প্রকাশিত **KeePassGo** (পূর্বে **
 - **কপি করুন** ও **পুনরায় তৈরি করুন** বোতামসহ রঙিন পূর্ণ-স্ক্রিন প্রসারণযোগ্য প্রিভিউ।
 - সেটিংসে দৃশ্যমান উন্নতি (গাঢ়/বোল্ড মান এবং আরও স্পষ্ট লেখা)।
 
-*আমি এই রিলিজটি Bonfra এবং Fatima-কে উৎসর্গ করছি।*
+*Bonfra এবং Fatima-কে বিশেষ ধন্যবাদ।*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile**-এর নতুন নাম এখন **KeePassGo**।
 
-*আমি এই রিলিজটি Dominik-কে উৎসর্গ করছি।*
+*Dominik-কে বিশেষ ধন্যবাদ।*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1283,7 +1402,7 @@ KeePassMobile-এর প্রথম আনুষ্ঠানিক রিলি
 - পাসওয়ার্ড/পাসফ্রেজ জেনারেটর এবং স্থানীয় ক্রেডেনশিয়াল নিরাপত্তা যাচাই।
 - ২১টি ভাষায় গ্রুপ, ট্যাগ, টেমপ্লেট, কাস্টম ফিল্ড এবং লাইট/ডার্ক থিম।
 
-*আমি এই রিলিজটি Davide-কে উৎসর্গ করছি।*
+*Davide-কে বিশেষ ধন্যবাদ।*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1315,7 +1434,7 @@ KeePassMobile-এর প্রথম আনুষ্ঠানিক রিলি
 - বর্ধিত **Rifugio Aurora** ডেমো ডেটাবেস (রঙ, আইকন, প্রিয় তালিকা, টেমপ্লেট, রিসাইকেল বিন, পাসওয়ার্ড যাচাই); অপরিবর্তিত থাকলে স্বয়ংক্রিয়ভাবে আপডেট হয়।
 - পুনর্বিন্যস্ত সেটিংস এবং ভাসমান বিজ্ঞপ্তি।
 
-*আমি এই রিলিজটি Fatima-কে উৎসর্গ করছি।*
+*Fatima-কে বিশেষ ধন্যবাদ।*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1335,6 +1454,13 @@ KeePassMobile-এর প্রথম সংস্করণ:
 在 Google Play 发布的 **KeePassGo**（原名 **KeePassMobile**）版本历史。
 自 `1.0.0` 版本起，每次发布均以 Git 标签标记。
 
+### 1.1.1 — 2026-12-22
+
+- 修复密钥文件选择问题：在 Android 和 iOS 上现在同时支持 `.key` 与 `.keyx` 文件，并更新了全部 21 种语言的相关错误提示。
+- 生成密钥文件时现在默认创建带 SHA-256 完整性校验的 **XML 2.0 (`.keyx`)**（`keepass.keyx`），取代旧版 `.key`（XML 1.00）。
+
+*特别感谢 Paolo。*
+
 ### 1.1.0 — 2026-12-19
 
 - 在**设置 → 安全**中新增生成器可配置上限：密码最多 65,536 个字符，密码短语最多 3,855 个单词（为方便使用，滑块仍停留在 64）。
@@ -1342,13 +1468,13 @@ KeePassMobile-এর প্রথম সংস্করণ:
 - 可全屏展开的彩色编码预览，支持**复制**和**重新生成**。
 - 设置界面视觉优化（数值加粗，文本更易阅读）。
 
-*将此版本献给 Bonfra 和 Fatima。*
+*特别感谢 Bonfra 和 Fatima。*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** 现已更名为 **KeePassGo**。
 
-*将此版本献给 Dominik。*
+*特别感谢 Dominik。*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1361,7 +1487,7 @@ KeePassMobile 首个正式版概要（无遥测，安全管理 KeePass KDBX 3.1�
 - 密码/密码短语生成器与本地凭据安全检查。
 - 支持 21 种语言的分组、标签、模板、自定义字段及浅色/深色主题。
 
-*将此版本献给 Davide。*
+*特别感谢 Davide。*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1393,7 +1519,7 @@ KeePassMobile 首个正式版概要（无遥测，安全管理 KeePass KDBX 3.1�
 - 扩充 **Rifugio Aurora** 演示数据库（颜色、图标、收藏、模板、回收站、密码检查），若未修改则自动更新。
 - 重新组织的设置界面与悬浮通知。
 
-*将此版本献给 Fatima。*
+*特别感谢 Fatima。*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1413,6 +1539,13 @@ KeePassMobile 首个版本：
 在 Google Play 發布的 **KeePassGo**（原名 **KeePassMobile**）版本歷史。
 自 `1.0.0` 版本起，每次發布皆以 Git 標籤標記。
 
+### 1.1.1 — 2026-12-22
+
+- 修正金鑰檔案選取問題：在 Android 與 iOS 上現在同時支援 `.key` 與 `.keyx` 檔案，並更新全部 21 種語言的相關錯誤訊息。
+- 產生金鑰檔案時現在預設建立具備 SHA-256 完整性校驗的 **XML 2.0 (`.keyx`)**（`keepass.keyx`），取代舊版 `.key`（XML 1.00）。
+
+*特別感謝 Paolo。*
+
 ### 1.1.0 — 2026-12-19
 
 - 在**設定 → 安全**中新增產生器可設定上限：密碼最多 65,536 個字元，通行片語最多 3,855 個字詞（為方便操作，滑桿仍維持在 64）。
@@ -1420,13 +1553,13 @@ KeePassMobile 首个版本：
 - 可展開為全螢幕的彩色編碼預覽，附有**複製**與**重新產生**。
 - 設定畫面視覺改善（數值加粗、文字更易閱讀）。
 
-*謹將此版本獻給 Bonfra 與 Fatima。*
+*特別感謝 Bonfra 與 Fatima。*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** 現已更名為 **KeePassGo**。
 
-*謹將此版本獻給 Dominik。*
+*特別感謝 Dominik。*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1439,7 +1572,7 @@ KeePassMobile 首個正式版摘要（無遙測，安全管理 KeePass KDBX 3.1�
 - 密碼/通行片語產生器及本機憑證安全性檢查。
 - 支援 21 種語言的群組、標籤、範本、自訂欄位與淺色/深色主題。
 
-*謹將此版本獻給 Davide。*
+*特別感謝 Davide。*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1471,7 +1604,7 @@ KeePassMobile 首個正式版摘要（無遙測，安全管理 KeePass KDBX 3.1�
 - 擴充 **Rifugio Aurora** 示範資料庫（顏色、圖示、最愛、範本、資源回收筒、密碼檢查），未修改時會自動更新。
 - 重新整理的設定與浮動通知。
 
-*謹將此版本獻給 Fatima。*
+*特別感謝 Fatima。*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1491,6 +1624,13 @@ KeePassMobile 第一個版本：
 Google Play で公開された **KeePassGo**（旧 **KeePassMobile**）のバージョン履歴です。
 バージョン `1.0.0` 以降、各リリースには Git タグが付与されています。
 
+### 1.1.1 — 2026-12-22
+
+- Android と iOS で `.key` に加えて `.keyx` キーファイルも選択できるように修正し、関連するエラーメッセージを全21言語で更新しました。
+- キーファイル生成時、従来の `.key`（XML 1.00）の代わりに SHA-256 整合性チェックサム付きの **XML 2.0（`.keyx`）**（`keepass.keyx`）を既定で作成するようになりました。
+
+*Paolo への特別な感謝を込めて。*
+
 ### 1.1.0 — 2026-12-19
 
 - ジェネレーター用に **設定 → セキュリティ** で上限を設定可能に：パスワードは最大 65,536 文字、パスフレーズは最大 3,855 語（使いやすさのためスライダーは 64 のまま）。
@@ -1498,13 +1638,13 @@ Google Play で公開された **KeePassGo**（旧 **KeePassMobile**）のバー
 - **コピー** と **再生成** を備えた、色分け対応の全画面展開プレビュー。
 - 設定画面の視認性向上（値の太字表示と読みやすいテキスト）。
 
-*このリリースを Bonfra と Fatima に捧げます。*
+*Bonfra と Fatima への特別な感謝を込めて。*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile** は **KeePassGo** に名称変更されました。
 
-*このリリースを Dominik に捧げます。*
+*Dominik への特別な感謝を込めて。*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1517,7 +1657,7 @@ KeePassMobile 初回公式リリースの概要（テレメトリーなしの安
 - パスワード／パスフレーズ生成と認証情報のローカル安全性チェック。
 - 21 言語対応のグループ、タグ、テンプレート、カスタムフィールド、ライト／ダークテーマ。
 
-*このリリースを Davide に捧げます。*
+*Davide への特別な感謝を込めて。*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1549,7 +1689,7 @@ KeePassMobile 初回公式リリースの概要（テレメトリーなしの安
 - デモデータベース **Rifugio Aurora** を拡充（色、アイコン、お気に入り、テンプレート、ごみ箱、パスワードチェック）。未変更の場合は自動更新。
 - 設定画面の再構成とフローティング通知。
 
-*このリリースを Fatima に捧げます。*
+*Fatima への特別な感謝を込めて。*
 
 ### 0.1.0 — 2026-11-27
 
@@ -1569,6 +1709,13 @@ KeePassMobile の初回バージョン：
 Google Play에 출시된 **KeePassGo**(이전 이름 **KeePassMobile**)의 버전 기록입니다.
 `1.0.0` 버전부터 모든 릴리스는 Git 태그로 표시됩니다.
 
+### 1.1.1 — 2026-12-22
+
+- Android와 iOS에서 `.key`와 함께 `.keyx` 키 파일도 선택할 수 있도록 수정하고 관련 오류 메시지를 21개 언어 모두에서 업데이트했습니다.
+- 키 파일 생성 시 이제 기존 `.key`(XML 1.00) 대신 SHA-256 무결성 체크섬이 포함된 **XML 2.0(`.keyx`)**(`keepass.keyx`)을 기본으로 생성합니다.
+
+*Paolo에게 특별한 감사를 전합니다.*
+
 ### 1.1.0 — 2026-12-19
 
 - 생성기를 위해 **설정 → 보안**에 새 구성 가능 제한 추가: 비밀번호 최대 65,536자, 암호문구 최대 3,855단어(편의를 위해 슬라이더는 64로 유지).
@@ -1576,13 +1723,13 @@ Google Play에 출시된 **KeePassGo**(이전 이름 **KeePassMobile**)의 버�
 - **복사** 및 **다시 생성**이 포함된 색상 구분 전체 화면 확장 미리보기.
 - 설정 화면 시각적 개선(굵은 값 표시 및 더 읽기 쉬운 텍스트).
 
-*이 릴리스를 Bonfra와 Fatima에게 바칩니다.*
+*Bonfra와 Fatima에게 특별한 감사를 전합니다.*
 
 ### 1.0.0 — 2026-12-16
 
 - **KeePassMobile**의 이름이 **KeePassGo**로 변경되었습니다.
 
-*이 릴리스를 Dominik에게 바칩니다.*
+*Dominik에게 특별한 감사를 전합니다.*
 
 ### 0.5.0 — 2026-12-11
 
@@ -1595,7 +1742,7 @@ KeePassMobile 첫 공식 릴리스 요약(원격 분석 없는 안전한 KeePass
 - 비밀번호/암호문구 생성기 및 로컬 자격 증명 보안 검사.
 - 21개 언어 지원 그룹, 태그, 템플릿, 사용자 지정 필드 및 라이트/다크 테마.
 
-*이 릴리스를 Davide에게 바칩니다.*
+*Davide에게 특별한 감사를 전합니다.*
 
 ### 0.4.2 — 2026-12-11
 
@@ -1627,7 +1774,7 @@ KeePassMobile 첫 공식 릴리스 요약(원격 분석 없는 안전한 KeePass
 - 데모 데이터베이스 **Rifugio Aurora** 확장(색상, 아이콘, 즐겨찾기, 템플릿, 휴지통, 비밀번호 검사), 수정되지 않은 경우 자동 업데이트.
 - 재구성된 설정 및 플로팅 알림.
 
-*이 릴리스를 Fatima에게 바칩니다.*
+*Fatima에게 특별한 감사를 전합니다.*
 
 ### 0.1.0 — 2026-11-27
 

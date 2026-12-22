@@ -1762,7 +1762,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '.kdbx 확장자의 KeePass 데이터베이스 파일을 선택하세요.';
 
   @override
-  String get errorKeyFileExtensionMismatch => '.key 확장자의 키 파일을 선택하세요.';
+  String get errorKeyFileExtensionMismatch => '.key 또는 .keyx 확장자의 키 파일을 선택하세요.';
 
   @override
   String get settingsGeneratorMaxLength => '\"비밀번호\" 최대 문자 수';

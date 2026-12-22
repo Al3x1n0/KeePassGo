@@ -589,7 +589,7 @@
   "recycleBinEmptyConfirm": "Svuota",
   "errorSaveRecovery": "Il file originale potrebbe essere incompleto o danneggiato. Esporta subito la copia cifrata verificata prima di chiudere. Una copia privata di recupero viene conservata fino a un salvataggio verificato.",
   "errorDatabaseExtensionMismatch": "Seleziona un database KeePass con estensione .kdbx.",
-  "errorKeyFileExtensionMismatch": "Seleziona un file chiave con estensione .key.",
+  "errorKeyFileExtensionMismatch": "Seleziona un file chiave con estensione .key o .keyx.",
   "settingsGeneratorMaxLength": "Massimo numero di caratteri \"Password\"",
   "settingsGeneratorMaxLengthHint": "Tra {min} e {max} caratteri (predefinito: {defaultLength}). I valori oltre {defaultLength} si inseriscono solo da tastiera; lo slider si ferma a {defaultLength}.",
   "settingsGeneratorMaxLengthDialogBody": "Inserisci il numero massimo di caratteri per la password consentiti dal generatore di password (da {min} a {max}).",

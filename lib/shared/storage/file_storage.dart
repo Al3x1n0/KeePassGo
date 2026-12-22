@@ -530,7 +530,7 @@ class FilePickerService {
   final ExternalActivity? _externalActivity;
 
   /// [imagesOnly] abilita il filtro immagini e il limite sorgente di 15 MB.
-  /// [extension] limita la scelta ai documenti KDBX o keyfile.
+  /// [extension] limita la scelta ai documenti KDBX o keyfile (.key, .keyx).
   /// `null` se l'utente annulla.
   Future<PickedFile?> pick({
     bool imagesOnly = false,

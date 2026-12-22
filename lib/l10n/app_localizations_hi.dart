@@ -1825,7 +1825,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      '.key एक्सटेंशन वाली कुंजी फ़ाइल चुनें।';
+      '.key या .keyx एक्सटेंशन वाली कुंजी फ़ाइल चुनें।';
 
   @override
   String get settingsGeneratorMaxLength =>

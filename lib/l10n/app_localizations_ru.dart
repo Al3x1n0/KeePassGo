@@ -1839,7 +1839,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      'Выберите файл ключа с расширением .key.';
+      'Выберите файл ключа с расширением .key или .keyx.';
 
   @override
   String get settingsGeneratorMaxLength =>

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keepass_mobile/features/create_database/create_database_view_model.dart';
@@ -86,17 +87,30 @@ void main() {
   );
 
   test(
-    'file chiave XML generato: riapertura con il materiale salvato',
+    'file chiave XML v2 (.keyx) generato: riapertura con il materiale salvato',
     () async {
       final storage = FakeCreateStorage();
       addTearDown(() => storage.dir.deleteSync(recursive: true));
       final c = await container(storage);
       final picked = (await createKeyFile(storage))!;
+      expect(storage.suggestedName, 'keepass.keyx');
+      expect(picked.ref.name, 'keepass.keyx');
       final saved = (await storage.read(picked.ref)).bytes;
-      final data = RegExp(r'<Data>([^<]+)</Data>')
-          .firstMatch(utf8.decode(saved))!;
-      final raw = base64.decode(data.group(1)!);
+      final xmlText = utf8.decode(saved);
+      expect(xmlText, contains('<Version>2.0</Version>'));
+      final data = RegExp(
+        r'<Data Hash="([0-9A-F]{8})">([^<]+)</Data>',
+      ).firstMatch(xmlText)!;
+      final hexText = data.group(2)!.replaceAll(RegExp(r'\s+'), '');
+      final raw = Uint8List.fromList([
+        for (var i = 0; i < hexText.length; i += 2)
+          int.parse(hexText.substring(i, i + 2), radix: 16),
+      ]);
       expect(raw, hasLength(32));
+      expect(
+        data.group(1),
+        sha256.convert(raw).toString().substring(0, 8).toUpperCase(),
+      );
       await c
           .read(createDatabaseViewModelProvider.notifier)
           .create(password: '', keyFile: picked);

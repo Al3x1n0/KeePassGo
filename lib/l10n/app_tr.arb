@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "Boşalt",
   "errorSaveRecovery": "Asıl dosya eksik veya hasarlı olabilir. Kapatmadan önce doğrulanmış şifreli kopyayı şimdi dışa aktarın. Özel kurtarma kopyası, bir kayıt doğrulanana kadar saklanır.",
   "errorDatabaseExtensionMismatch": ".kdbx uzantılı bir KeePass veritabanı dosyası seçin.",
-  "errorKeyFileExtensionMismatch": ".key uzantılı bir anahtar dosyası seçin.",
+  "errorKeyFileExtensionMismatch": ".key veya .keyx uzantılı bir anahtar dosyası seçin.",
   "settingsGeneratorMaxLength": "Maksimum \"Parola\" karakter sayısı",
   "settingsGeneratorMaxLengthHint": "{min} ile {max} karakter arasında (varsayılan: {defaultLength}). {defaultLength} üzerindeki değerler yalnızca klavyeyle girilebilir; kaydırıcı {defaultLength} değerinde durur.",
   "settingsGeneratorMaxLengthDialogBody": "Parola oluşturucunun parola için izin verdiği maksimum karakter sayısını girin ({min}–{max}).",

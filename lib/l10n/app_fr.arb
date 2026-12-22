@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "Vider",
   "errorSaveRecovery": "Le fichier original peut être incomplet ou endommagé. Exportez la copie chiffrée vérifiée avant de fermer. Une copie privée de récupération est conservée jusqu’à la vérification d’un enregistrement.",
   "errorDatabaseExtensionMismatch": "Sélectionnez une base de données KeePass avec l’extension .kdbx.",
-  "errorKeyFileExtensionMismatch": "Sélectionnez un fichier clé avec l’extension .key.",
+  "errorKeyFileExtensionMismatch": "Sélectionnez un fichier clé avec l’extension .key ou .keyx.",
   "settingsGeneratorMaxLength": "Nombre maximal de caractères « Mot de passe »",
   "settingsGeneratorMaxLengthHint": "Entre {min} et {max} caractères (par défaut : {defaultLength}). Les valeurs supérieures à {defaultLength} se saisissent uniquement au clavier ; le curseur s’arrête à {defaultLength}.",
   "settingsGeneratorMaxLengthDialogBody": "Saisissez le nombre maximal de caractères pour le mot de passe autorisé par le générateur de mots de passe (de {min} à {max}).",

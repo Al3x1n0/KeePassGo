@@ -1823,7 +1823,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get errorKeyFileExtensionMismatch =>
-      '.key ایکسٹینشن والی کلید فائل منتخب کریں۔';
+      '.key یا .keyx ایکسٹینشن والی کلید فائل منتخب کریں۔';
 
   @override
   String get settingsGeneratorMaxLength =>

@@ -1826,7 +1826,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختر قاعدة بيانات KeePass بامتداد .kdbx.';
 
   @override
-  String get errorKeyFileExtensionMismatch => 'اختر ملف مفتاح بامتداد .key.';
+  String get errorKeyFileExtensionMismatch =>
+      'اختر ملف مفتاح بامتداد .key أو .keyx.';
 
   @override
   String get settingsGeneratorMaxLength =>

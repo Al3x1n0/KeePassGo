@@ -536,7 +536,7 @@
   "recycleBinEmptyConfirm": "清空",
   "errorSaveRecovery": "原始檔案可能不完整或已損毀。關閉前請立即匯出已驗證的加密副本。系統會保留私有復原副本，直到儲存通過驗證。",
   "errorDatabaseExtensionMismatch": "請選擇副檔名為 .kdbx 的 KeePass 資料庫檔案。",
-  "errorKeyFileExtensionMismatch": "請選擇副檔名為 .key 的金鑰檔案。",
+  "errorKeyFileExtensionMismatch": "請選擇副檔名為 .key 或 .keyx 的金鑰檔案。",
   "settingsGeneratorMaxLength": "「密碼」最大字元數",
   "settingsGeneratorMaxLengthHint": "介於 {min} 到 {max} 個字元之間（預設：{defaultLength}）。超過 {defaultLength} 的值只能透過鍵盤輸入，滑桿上限為 {defaultLength}。",
   "settingsGeneratorMaxLengthDialogBody": "請輸入密碼產生器允許的密碼最大字元數（{min} 至 {max}）。",
